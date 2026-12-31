@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/formats.scss"><title>Page format fixture</title></head>
+  <body>
+    <h1>Page format fixture</h1>
+    <div class="enc-reader" id="formats" style="width: 1000px">
+      <article class="enc-book" style="--enc-design-width: 1000px">
+        <section class="enc-page enc-format--comic" id="comic" aria-label="Comic stage"><p class="enc-caption">Comic ratio</p></section>
+<section class="enc-page enc-format--graphic-novel" id="graphic-novel" aria-label="Graphic novel stage"><p class="enc-caption">Graphic novel ratio</p></section>
+<section class="enc-page enc-format--manga" id="manga" aria-label="Manga stage"><p class="enc-caption">Manga ratio</p></section>
+<section class="enc-page enc-format--a4" id="a4" aria-label="A4 stage"><p class="enc-caption">A4 ratio</p></section>
+<section class="enc-page enc-format--square" id="square" aria-label="Square stage"><p class="enc-caption">Square ratio</p></section>
+<section class="enc-page enc-format--landscape" id="landscape" aria-label="Landscape stage"><p class="enc-caption">Landscape ratio</p></section>
+<section class="enc-page enc-format--webtoon" id="webtoon" aria-label="Webtoon stage"><p class="enc-caption">Webtoon ratio</p></section>
+        <section class="enc-page enc-format--comic" id="explicit" aria-label="Explicit height" style="--enc-page-height: 420px"><p class="enc-caption">Explicit height</p></section>
+        <section class="enc-page enc-format--webtoon" id="long" aria-label="Custom long canvas" style="--enc-page-ratio: 1 / 5"><p class="enc-caption">Custom long canvas</p></section>
+        <section class="enc-page" id="flow" aria-label="Natural flow">
+          <div class="enc-panel" style="--enc-panel-height: 260px"><p class="enc-caption">First flow panel</p></div>
+          <div class="enc-band" style="--enc-band-height: 180px; --enc-band-gap-before: 80px"><p class="enc-caption">Last flow band</p></div>
+          <div class="enc-panel enc-panel--absolute" style="--enc-panel-x: 700px; --enc-panel-y: 480px; --enc-panel-width: 200px; --enc-panel-height: 100px" aria-label="Absolute overlay does not add flow height"></div>
+        </section>
+      </article>
+    </div>
+    <div class="enc-reader" id="inherited" style="width: 1000px">
+      <article class="enc-book enc-format--comic" style="--enc-design-width: 1000px">
+        <section class="enc-page" id="book-format" aria-label="Inherited comic ratio"><p class="enc-caption">Inherited comic</p></section>
+        <section class="enc-page enc-format--square" id="local-format" aria-label="Local square ratio"><p class="enc-caption">Local square</p></section>
+        <section class="enc-page" id="local-flow" aria-label="Local flow override" style="--enc-page-ratio: auto"><div class="enc-panel" style="--enc-panel-height: 300px"><p class="enc-caption">Flow override</p></div></section>
+        <section class="enc-spread enc-format--landscape" id="panorama" aria-label="True landscape spread"><p class="enc-caption">One shared panoramic stage</p></section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

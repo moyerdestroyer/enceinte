@@ -1,0 +1,52 @@
+.enc-note {
+  --enc-paragraph-indent: 0;
+  --enc-paragraph-gap: 0.45em;
+  --enc-note-x: 0%;
+  --enc-note-y: 0%;
+  --enc-note-width: auto;
+  --enc-note-max-width: 280px;
+  --enc-note-padding: 18px 20px;
+  --enc-note-rotation: -1.5deg;
+
+  position: relative;
+  width: var(--enc-note-width);
+  max-width: var(--enc-note-max-width);
+  margin: 0;
+  padding: var(--enc-note-padding);
+  color: var(--enc-note-ink, var(--enc-ink));
+  font-family: var(--enc-note-font, var(--enc-font-handwritten));
+  font-size: var(--enc-note-size, var(--enc-dialogue-size, 22px));
+  line-height: var(--enc-note-leading, 1.4);
+  background: var(--enc-note-background, #f6e8a6);
+  border: var(--enc-note-border, 1px solid rgb(24 23 21 / 22%));
+  box-shadow: var(--enc-note-shadow, 0 6px 14px rgb(0 0 0 / 22%));
+  rotate: var(--enc-note-rotation);
+  overflow-wrap: break-word;
+}
+
+.enc-prose .enc-note {
+  margin-block: 1.25em;
+  font-size: var(--enc-note-size, 0.95em);
+}
+
+.enc-note--overlay {
+  position: absolute;
+  inset-inline-start: var(--enc-note-x);
+  inset-block-start: var(--enc-note-y);
+  z-index: 2;
+  width: var(--enc-note-width);
+  max-width: var(--enc-note-max-width);
+}
+
+.enc-note--tape::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-start: 50%;
+  width: 68px;
+  height: 20px;
+  margin-inline-start: -34px;
+  background: rgb(245 240 225 / 68%);
+  border: 1px solid rgb(24 23 21 / 14%);
+  pointer-events: none;
+}

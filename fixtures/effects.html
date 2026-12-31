@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enceinte M4 effects, parallax and video fixture</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #141312;
+        color: #eae5db;
+        font-family: system-ui, sans-serif;
+      }
+
+      .fixture-reader {
+        width: 900px;
+        margin: 0 auto;
+      }
+
+      .fixture-book {
+        --enc-design-width: 1000px;
+        --enc-page-margin: 24px;
+      }
+
+      .fixture-stage {
+        --enc-page-height: 920px;
+      }
+
+      .fixture-panel-top {
+        --enc-panel-x: 24px;
+        --enc-panel-y: 24px;
+        --enc-panel-width: 952px;
+        --enc-panel-height: 400px;
+        --enc-panel-background: #232833;
+      }
+
+      .fixture-panel-bottom {
+        --enc-panel-x: 24px;
+        --enc-panel-y: 456px;
+        --enc-panel-width: 952px;
+        --enc-panel-height: 432px;
+        --enc-panel-background: #26221c;
+      }
+
+      .fixture-book .fixture-parallax-art {
+        --enc-art-scale: 1.15;
+        --enc-art-rotation: -4deg;
+        --enc-parallax-range: 50px;
+
+        background: linear-gradient(180deg, #2d3e52 0%, #7d8f75 55%, #d6aa5a 100%);
+      }
+
+      .fixture-book .fixture-parallax-fore {
+        --enc-art-scale: 1.1;
+        --enc-parallax-range: 50px;
+
+        background: radial-gradient(circle at 70% 70%, rgb(255 230 150 / 35%), transparent 60%);
+      }
+
+      .fx-fade { --enc-caption-x: 40px; --enc-caption-y: 40px; }
+      .fx-rise { --enc-balloon-x: 340px; --enc-balloon-y: 48px; --enc-balloon-width: 240px; }
+      .fx-pop { --enc-sfx-x: 640px; --enc-sfx-y: 44px; --enc-sfx-size: 64px; }
+      .fx-flash { --enc-caption-x: 40px; --enc-caption-y: 220px; }
+      .fx-shake { --enc-sfx-x: 360px; --enc-sfx-y: 220px; --enc-sfx-size: 64px; }
+      .fx-wipe { --enc-caption-x: 640px; --enc-caption-y: 220px; }
+      .fx-manual { --enc-balloon-x: 48px; --enc-balloon-y: 48px; --enc-balloon-width: 260px; }
+      .fx-stage-caption { --enc-caption-x: 56px; --enc-caption-y: 780px; }
+      .fx-invalid { --enc-caption-x: 540px; --enc-caption-y: 48px; }
+    </style>
+  </head>
+  <body>
+    <div class="enc-reader fixture-reader" id="fx-reader">
+      <article class="enc-book enc-theme-ink fixture-book" lang="en">
+        <section class="enc-page enc-layout--freeform fixture-stage" id="fx-stage-1">
+          <div class="enc-panel enc-panel--absolute fixture-panel-top" id="fx-panel-1">
+            <div class="enc-effect enc-effect--rain" id="fx-rain" aria-hidden="true"></div>
+            <div class="enc-effect enc-effect--vignette" aria-hidden="true"></div>
+            <p class="enc-caption fx-fade" id="fx-fade" data-enc-effect="fade">Fade caption</p>
+            <div class="enc-balloon enc-balloon--shape-oval fx-rise" id="fx-rise" data-enc-effect="rise">Rise balloon</div>
+            <span class="enc-sfx fx-pop" id="fx-pop" data-enc-effect="pop">POP!</span>
+            <p class="enc-caption fx-flash" id="fx-flash" data-enc-effect="flash">Flash beat</p>
+            <span class="enc-sfx fx-shake" id="fx-shake" data-enc-effect="shake" data-enc-effect-replay>BOOM!</span>
+            <p class="enc-caption fx-wipe" id="fx-wipe" data-enc-effect="wipe">Wipe reveal</p>
+          </div>
+          <div class="enc-panel enc-panel--absolute fixture-panel-bottom" id="fx-panel-2">
+            <div class="enc-effect enc-effect--motes" id="fx-motes" aria-hidden="true"></div>
+            <div class="enc-balloon enc-balloon--shape-oval fx-manual" id="fx-manual" data-enc-effect="pop" data-enc-trigger="manual">Manual beat</div>
+            <p class="enc-caption fx-invalid" id="fx-invalid" data-enc-effect="unknown-preset">Static fallback text</p>
+          </div>
+        </section>
+
+        <section class="enc-page enc-layout--freeform fixture-stage" id="fx-stage-2">
+          <div class="enc-panel enc-panel--absolute fixture-panel-top" id="fx-panel-parallax">
+            <div class="enc-art-frame">
+              <div class="enc-art enc-art--layer fixture-parallax-art" id="fx-parallax-bg" data-enc-parallax="0.6"></div>
+              <div class="enc-art enc-art--layer fixture-parallax-fore" id="fx-parallax-fg" data-enc-parallax="-0.4"></div>
+            </div>
+            <div class="enc-effect enc-effect--sunbeams" aria-hidden="true"></div>
+            <div class="enc-effect enc-effect--mist" aria-hidden="true"></div>
+          </div>
+          <div class="enc-panel enc-panel--absolute fixture-panel-bottom" id="fx-panel-video">
+            <video class="enc-art" id="fx-video" muted loop playsinline preload="none" data-enc-play="visible"></video>
+            <div class="enc-effect enc-effect--halftone" aria-hidden="true"></div>
+          </div>
+          <p class="enc-caption fx-stage-caption" id="fx-stage-caption" data-enc-effect="rise" data-enc-effect-target="stage">Stage-triggered caption</p>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/effects.ts"></script>
+  </body>
+</html>

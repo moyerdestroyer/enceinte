@@ -1,0 +1,40 @@
+// Motion Lab study layout for the built-in balloon hover-reading defaults.
+
+.hover-study-reader {
+  max-width: 720px;
+}
+
+.hover-study-page {
+  --enc-page-margin: 24px;
+  --enc-gutter: 16px;
+  --enc-canvas-bg: #181c22;
+  --enc-panel-border: 3px;
+  --enc-panel-border-color: #36414d;
+  --enc-balloon-tail-length: 30px;
+}
+
+.hover-study-top {
+  --enc-band-height: 280px;
+}
+
+.hover-study-bottom {
+  --enc-band-height: 260px;
+  --enc-band-gap-before: 16px;
+  --enc-cut-tilt: 4%;
+}
+
+.hover-study-panel-a {
+  --enc-panel-background: linear-gradient(155deg, #243547, #15202b);
+}
+
+.hover-study-panel-b {
+  --enc-panel-background: linear-gradient(155deg, #2d3842, #19222a);
+}
+
+.hover-study-panel-c {
+  --enc-panel-background: linear-gradient(155deg, #332e3c, #1c1924);
+}
+
+.hover-study-panel-d {
+  --enc-panel-background: linear-gradient(155deg, #243934, #14221f);
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Composition contract fixture</title></head>
+<body>
+<h1>Composition contract fixture</h1>
+<p>Generic MITNC-1.0 proof of rows, spanning grids, diagonal frames and independent panel proportions. No app styles or private package imports.</p>
+<h2>rows</h2><div class="enc-reader" id="proof-rows-reader" style="width: 1000px"><article class="enc-book proof-book" lang="en"><section class="enc-page proof-page  enc-layout--rows-25-75" id="proof-rows" aria-label="Quarter-height full image above an equal pair">
+  <div class="enc-band  enc-layout--columns-full"><div class="enc-panel " id="proof-row-a"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">A · Full width</p></div></div>
+  <div class="enc-band  enc-layout--columns-50-50"><div class="enc-panel " id="proof-row-b"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">B · Half width</p></div><div class="enc-panel " id="proof-row-c"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">C · Half width</p></div></div>
+</section></article></div>
+<h2>grid</h2><div class="enc-reader" id="proof-grid-reader" style="width: 1000px"><article class="enc-book proof-book" lang="en"><section class="enc-page proof-page enc-layout--grid proof-grid" id="proof-grid" aria-label="Five panels with row and column spans">
+  <div class="enc-panel " id="proof-grid-a" style="--enc-panel-area: a"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">A · Spans two columns</p></div>
+  <div class="enc-panel " id="proof-grid-b" style="--enc-panel-area: b"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">B · Spans two rows</p></div>
+  <div class="enc-panel " id="proof-grid-c" style="--enc-panel-area: c"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">C · Spans two rows</p></div>
+  <div class="enc-panel " id="proof-grid-d" style="--enc-panel-area: d"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">D · One cell</p></div>
+  <div class="enc-panel " id="proof-grid-e" style="--enc-panel-area: e"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">E · Spans two columns</p></div>
+</section></article></div>
+<h2>diagonal</h2><div class="enc-reader" id="proof-diagonal-reader" style="width: 1000px"><article class="enc-book proof-book" lang="en"><section class="enc-page proof-page" id="proof-diagonal" aria-label="Five panels with a shared diagonal gutter">
+  <div class="enc-band enc-layout--freeform proof-diagonal-band">
+    <div class="enc-panel enc-panel--absolute enc-panel--shaped proof-upper" id="proof-diagonal-a"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">A · Sloped lower edge</p></div>
+    <div class="enc-panel enc-panel--absolute enc-panel--shaped proof-left" id="proof-diagonal-b"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">B · Parallel upper edge</p></div>
+    <div class="enc-panel enc-panel--absolute proof-right" id="proof-diagonal-c"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">C · Rectangular bounds</p></div>
+  </div>
+  <div class="enc-band enc-layout--grid proof-bottom">
+    <div class="enc-panel " id="proof-diagonal-d"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">D · One third</p></div>
+    <div class="enc-panel " id="proof-diagonal-e"><img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate."><p class="enc-caption">E · Two thirds</p></div>
+  </div>
+</section></article></div>
+<h2>Nested layout inputs reset</h2>
+<div class="enc-layout--grid proof-nested" id="proof-nested">
+  <div class="enc-band enc-layout--columns-25-75 proof-nested-band" id="proof-nested-band">
+    <div class="enc-panel">First quarter</div><div class="enc-panel">Remaining three quarters</div>
+  </div>
+</div>
+<h2>Independent panel dimensions and alignment</h2>
+<div class="enc-reader" id="proof-flow-reader" style="width:1000px">
+  <article class="enc-book proof-book" lang="en">
+    <section class="enc-page" id="proof-flow" aria-label="Flow width and alignment proof" style="padding:40px">
+      <div class="enc-panel enc-panel--align-left" id="proof-align-left" style="--enc-panel-width:50%;--enc-panel-height:100px"></div>
+      <div class="enc-panel enc-panel--align-center" id="proof-align-center" style="--enc-panel-width:50%;--enc-panel-height:100px"></div>
+      <div class="enc-panel enc-panel--align-right" id="proof-align-right" style="--enc-panel-width:75%;--enc-panel-ratio:21/9;--enc-panel-x:123px;--enc-panel-y:123px">
+        <div class="enc-panel" id="proof-local-defaults" style="--enc-panel-height:40px">Nested panel defaults</div>
+      </div>
+    </section>
+  </article>
+</div>
+<h2>Artwork modes</h2>
+<div class="enc-reader" id="proof-art-reader" style="width:1000px">
+  <article class="enc-book proof-book" lang="en">
+    <section class="enc-page" id="proof-art" aria-label="Artwork mode proof" style="padding:40px">
+      <div class="enc-panel" id="proof-art-intrinsic">
+        <img class="enc-art" id="proof-art-default" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate.">
+      </div>
+      <div class="enc-panel" id="proof-art-flow-panel" style="--enc-panel-gap-before:24px">
+        <img class="enc-art enc-art--flow" id="proof-art-flow" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate.">
+      </div>
+      <div class="enc-panel" id="proof-art-fill-panel" style="--enc-panel-gap-before:24px;--enc-panel-height:300px">
+        <img class="enc-art enc-art--fill enc-fit-contain" id="proof-art-fill" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate.">
+      </div>
+    </section>
+  </article>
+</div>
+<h2>Freeform layout</h2>
+<div class="enc-reader" id="proof-freeform-reader" style="width:1000px">
+  <article class="enc-book proof-book" lang="en">
+    <section class="enc-page" id="proof-freeform-page" aria-label="Freeform layout proof" style="padding:40px">
+      <div class="enc-band enc-layout--freeform" id="proof-freeform" style="--enc-band-height:480px">
+        <div class="enc-panel enc-panel--absolute" id="proof-freeform-a" style="--enc-panel-x:0;--enc-panel-y:0;--enc-panel-width:55%;--enc-panel-height:58.333%">
+          <img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate.">
+          <p class="enc-caption">A · Lower stack</p>
+        </div>
+        <div class="enc-panel enc-panel--absolute" id="proof-freeform-b" style="--enc-panel-x:30%;--enc-panel-y:200px;--enc-panel-width:70%;--enc-panel-height:320px;--enc-panel-z:2">
+          <img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Abstract calibration plate.">
+          <p class="enc-caption">B · Overlap and px tweak</p>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+<script type="module" src="/composition.ts"></script>
+</body></html>

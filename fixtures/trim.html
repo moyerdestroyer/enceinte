@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/trim.scss">
+    <title>Trim, safe area and bleed fixture</title>
+  </head>
+  <body>
+    <h1>Trim, safe area and bleed fixture</h1>
+    <div class="enc-reader" id="trim-reader" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-page-margin: 40px; --enc-page-bleed: 24px; --enc-gutter: 20px">
+        <section class="enc-page enc-format--comic enc-layout--grid-2x2" id="grid-safe" aria-label="Comic grid with safe area and bleed art">
+          <img class="enc-art enc-art--layer" id="grid-bleed-art" src="./assets/plate.svg" width="1200" height="800" alt="Calibration plate extending into the bleed allowance." style="--enc-art-x: calc(-1 * var(--enc-page-bleed)); --enc-art-y: calc(-1 * var(--enc-page-bleed)); --enc-art-width: calc(100% + 2 * var(--enc-page-bleed)); --enc-art-height: calc(100% + 2 * var(--enc-page-bleed))">
+          <div class="enc-panel" id="grid-a" style="--enc-panel-area: a"><p class="enc-caption">A · Safe grid</p></div>
+          <div class="enc-panel" id="grid-b" style="--enc-panel-area: b; --enc-panel-rotation: -3deg">
+            <p class="enc-caption">B · Rotated safe panel</p>
+            <div class="enc-balloon enc-balloon--breakout" id="rotated-margin-breakout" style="--enc-balloon-x: 60%; --enc-balloon-y: 40%; --enc-balloon-width: 46%">Crosses safe area</div>
+          </div>
+          <div class="enc-panel" id="grid-c" style="--enc-panel-area: c"><p class="enc-caption">C · Safe grid</p></div>
+          <div class="enc-panel" id="grid-d" style="--enc-panel-area: d"><p class="enc-caption">D · Safe grid</p></div>
+          <div class="enc-panel enc-panel--absolute" id="trim-abs-panel" style="--enc-panel-x: 0%; --enc-panel-y: 0%; --enc-panel-width: 100%; --enc-panel-height: 120px" aria-label="Full-trim absolute overlay"></div>
+          <p class="enc-caption" id="trim-origin-caption" style="--enc-caption-x: 16px; --enc-caption-y: 16px">Trim origin</p>
+          <span class="enc-anchor" id="trim-anchor" data-enc-ref="grid-b:100,50" aria-hidden="true"></span>
+        </section>
+
+        <section class="enc-page enc-layout--columns-50-50" id="asymmetric-safe" aria-label="Asymmetric safe margins" style="--enc-page-height: 600px; --enc-page-margin: 48px 32px 64px 56px">
+          <div class="enc-panel" id="asym-left"><p class="enc-caption">Left</p></div>
+          <div class="enc-panel" id="asym-right"><p class="enc-caption">Right</p></div>
+        </section>
+
+        <section class="enc-page" id="flow-safe" aria-label="Flow page with inherited safe margin">
+          <div class="enc-panel" id="flow-panel" style="--enc-panel-height: 260px"><p class="enc-caption">Flow panel</p></div>
+          <div class="enc-band" id="flow-band" style="--enc-band-height: 180px; --enc-band-gap-before: 80px">
+            <div class="enc-panel" style="--enc-panel-height: 180px"><p class="enc-caption">Flow band</p></div>
+          </div>
+        </section>
+
+        <section class="enc-page enc-layout--freeform" id="freeform-trim" aria-label="Freeform stage keeps trim clip" style="--enc-page-height: 400px">
+          <div class="enc-panel enc-panel--absolute" id="freeform-full" style="--enc-panel-x: 0%; --enc-panel-y: 0%; --enc-panel-width: 100%; --enc-panel-height: 160px"><p class="enc-caption">Trim width</p></div>
+          <div class="enc-panel enc-panel--absolute" id="freeform-bleed" style="--enc-panel-x: calc(-1 * var(--enc-page-bleed)); --enc-panel-y: 200px; --enc-panel-width: calc(100% + 2 * var(--enc-page-bleed)); --enc-panel-height: 140px"><p class="enc-caption">Bleeds past trim</p></div>
+        </section>
+
+        <section class="enc-page enc-layout--columns-full" id="optout-page" aria-label="Local zero margin override" style="--enc-page-height: 360px; --enc-page-margin: 0px">
+          <div class="enc-panel" id="optout-panel"><p class="enc-caption">Zero margin</p></div>
+        </section>
+      </article>
+    </div>
+
+    <div class="enc-reader" id="spread-trim-reader" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-page-margin: 48px; --enc-page-bleed: 24px; --enc-gutter: 24px">
+        <section id="chapter-override" aria-label="Chapter margin override" style="--enc-page-margin: 60px">
+          <section class="enc-page enc-layout--columns-full" id="chapter-page" aria-label="Chapter-inherited safe margin" style="--enc-page-height: 500px">
+            <div class="enc-panel" id="chapter-panel"><p class="enc-caption">Chapter 60px margin</p></div>
+          </section>
+        </section>
+        <section class="enc-spread enc-layout--split-vertical" id="spread-stage" aria-label="True spread with safe area and bleed art" style="--enc-page-height: 800px">
+          <img class="enc-art enc-art--layer" id="spread-bleed-art" src="./assets/plate.svg" width="1200" height="800" alt="Panoramic calibration plate extending into bleed." style="--enc-art-x: calc(-1 * var(--enc-page-bleed)); --enc-art-y: calc(-1 * var(--enc-page-bleed)); --enc-art-width: calc(100% + 2 * var(--enc-page-bleed)); --enc-art-height: calc(100% + 2 * var(--enc-page-bleed))">
+          <div class="enc-panel" id="spread-left" style="--enc-panel-area: a"><p class="enc-caption">Spread left</p></div>
+          <div class="enc-panel" id="spread-right" style="--enc-panel-area: b"><p class="enc-caption">Spread right</p></div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

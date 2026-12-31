@@ -1,0 +1,104 @@
+.tail-study-figure {
+  margin: 20px 0 40px;
+}
+
+.tail-study-figure figcaption {
+  margin-block-start: 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.tail-study-reader {
+  scrollbar-color: #a8a49c #1d1c1a;
+}
+
+.tail-study-page {
+  --enc-page-height: 560px;
+  --enc-page-margin: 24px;
+}
+
+.tail-study-panel {
+  --enc-panel-x: 40px;
+  --enc-panel-y: 36px;
+  --enc-panel-width: 920px;
+  --enc-panel-height: 488px;
+}
+
+.tail-study-note {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 434px;
+
+  color: var(--enc-muted);
+}
+
+.tail-study-balloon {
+  --enc-balloon-x: 240px;
+  --enc-balloon-y: 168px;
+  --enc-balloon-width: 440px;
+}
+
+.tail-study-balloon[data-tail-translucent] {
+  --enc-balloon-background: rgb(245 240 230 / 74%);
+}
+
+.tail-study-marker {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  background: transparent;
+  border: 2px solid var(--enc-accent);
+  box-shadow: 0 0 0 2px rgb(17 17 16 / 65%);
+}
+
+.tail-scene-page {
+  --enc-page-height: 560px;
+}
+
+.tail-scene-left {
+  --enc-panel-x: 40px;
+  --enc-panel-y: 44px;
+  --enc-panel-width: 430px;
+  --enc-panel-height: 460px;
+}
+
+.tail-scene-right {
+  --enc-panel-x: 524px;
+  --enc-panel-y: 52px;
+  --enc-panel-width: 430px;
+  --enc-panel-height: 452px;
+  --enc-panel-rotation: -4deg;
+}
+
+.tail-scene-label {
+  --enc-caption-x: 22px;
+  --enc-caption-y: 406px;
+
+  color: var(--enc-muted);
+}
+
+.tail-scene-thought {
+  --enc-balloon-x: 34px;
+  --enc-balloon-y: 34px;
+  --enc-balloon-width: 300px;
+}
+
+.tail-scene-breakout {
+  --enc-balloon-x: 170px;
+  --enc-balloon-y: 24px;
+  --enc-balloon-width: 280px;
+}
+
+.tail-scene-shared {
+  --enc-balloon-x: 332px;
+  --enc-balloon-y: 210px;
+  --enc-balloon-width: 336px;
+}
+
+.tail-study-status {
+  min-height: 1.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tail-study-source {
+  margin-block: 0 40px;
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Independent reader modes fixture</title></head>
+  <body>
+    <h1>Independent reader modes fixture</h1>
+    <div class="enc-reader" id="reader-ltr" tabindex="0" style="width: 900px; height: 640px">
+      <article class="enc-book enc-theme-ink enc-format--graphic-novel" lang="en" data-enc-direction="ltr" style="--enc-design-width: 1000px; --enc-page-margin: 32px">
+        <section class="enc-page" id="cover" data-enc-type="cover" aria-label="Cover">
+          <div class="enc-prose"><h2 class="enc-display">Cover Stage</h2></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="p1" data-enc-number="1" aria-label="Page 1">
+          <div class="enc-panel"><p class="enc-caption">Page 1 · left in LTR spread</p></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="p2" data-enc-number="2" aria-label="Page 2">
+          <div class="enc-panel"><p class="enc-caption">Page 2 · right in LTR spread</p></div>
+        </section>
+        <section class="enc-page enc-format--webtoon" id="long-stage" data-enc-placement="standalone" aria-label="Elongated stage">
+          <div class="enc-panel" style="--enc-panel-height: 2800px"><p class="enc-caption">Tall digital stage (1:3)</p></div>
+        </section>
+        <section class="enc-spread enc-layout--columns-50-50" id="spread-01" aria-label="True panoramic spread" style="--enc-page-height: 1000px">
+          <div class="enc-panel"><p class="enc-caption">True spread left half</p></div>
+          <div class="enc-panel"><p class="enc-caption">True spread right half</p></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="p3" data-enc-number="3" aria-label="Page 3">
+          <div class="enc-panel"><p class="enc-caption">Page 3 · left in second spread</p></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="p4" data-enc-number="4" aria-label="Page 4">
+          <div class="enc-panel"><p class="enc-caption">Page 4 · right in second spread</p></div>
+        </section>
+      </article>
+    </div>
+
+    <div class="enc-reader" id="reader-rtl" tabindex="0" data-enc-mode="spread" style="width: 900px; height: 640px; margin-top: 32px">
+      <article class="enc-book enc-theme-ink enc-format--graphic-novel" lang="en" data-enc-direction="rtl" style="--enc-design-width: 1000px; --enc-page-margin: 32px">
+        <section class="enc-page" id="rtl-cover" data-enc-type="cover" aria-label="RTL Cover">
+          <div class="enc-prose"><h2 class="enc-display">RTL Cover</h2></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="rtl-1" data-enc-number="1" aria-label="RTL Page 1">
+          <div class="enc-panel"><p class="enc-caption">RTL 1 · right side visually</p></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="rtl-2" data-enc-number="2" aria-label="RTL Page 2">
+          <div class="enc-panel"><p class="enc-caption">RTL 2 · left side visually</p></div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader-modes.ts"></script>
+  </body>
+</html>

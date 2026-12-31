@@ -1,0 +1,18 @@
+{
+  "prompt": "Origin: User supplied enceinte-butterfly-panel.gif at the repository root on 2026-12-04 as an animated cinemagraph variant of the Scene 6B butterfly panel for the Enceinte docs opening comic. Artist, model and generation prompt not supplied. Used as supplied with no conversion. User-authorized docs presentation; no broad reuse license granted.",
+  "createdAt": "2026-12-04T20:23:00.000Z",
+  "output_sha256": "148f32bd78b33c96c0d2c5d99a2d5af4246cddc94848c07b574c1688075ec263",
+  "origin": "User supplied at repository root for the Enceinte documentation opening comic on 2026-12-04.",
+  "source_file": "enceinte-butterfly-panel.gif",
+  "source_sha256": "148f32bd78b33c96c0d2c5d99a2d5af4246cddc94848c07b574c1688075ec263",
+  "source_dimensions": {
+    "width": 960,
+    "height": 556
+  },
+  "animation": "GIF, 48 frames at 80ms per frame (~3.8s loop), same aspect ratio as the the-butterfly.webp still.",
+  "artist": "Not supplied",
+  "generation_model": "Not supplied",
+  "generation_prompt": "Not supplied; no generation was performed for this task.",
+  "permission": "Created by moyerdestroyer for the Enceinte docs origin comic and released under MITNC-1.0 (SPDX-License-Identifier: LicenseRef-MITNC-1.0).",
+  "conversion": "None; the supplied GIF ships unmodified. The panel serves the the-butterfly.webp still under prefers-reduced-motion."
+}

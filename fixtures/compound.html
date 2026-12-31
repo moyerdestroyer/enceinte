@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Independent compound balloons fixture</title></head>
+  <body>
+    <h1>Independent compound balloons fixture</h1>
+    <div class="enc-reader" id="compound" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-dialogue-size: 26px">
+        <section class="enc-page enc-layout--freeform" id="compound-stage" aria-label="Compound balloons" style="--enc-page-height: 1120px">
+          <div class="enc-panel enc-panel--absolute" id="cp1" style="--enc-panel-x: 40px; --enc-panel-y: 40px; --enc-panel-width: 440px; --enc-panel-height: 360px">
+            <div class="enc-balloon enc-balloon--shape-oval" id="m1" style="--enc-balloon-x: 20px; --enc-balloon-y: 22px; --enc-balloon-width: 240px">
+              Wait a second—
+            </div>
+            <div class="enc-balloon enc-balloon--shape-oval" id="m2" data-enc-connect="m1" data-enc-tail="28,86" style="--enc-balloon-x: 168px; --enc-balloon-y: 92px; --enc-balloon-width: 246px">
+              did you hear that?
+            </div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="cp2" style="--enc-panel-x: 520px; --enc-panel-y: 40px; --enc-panel-width: 440px; --enc-panel-height: 360px">
+            <div class="enc-balloon enc-balloon--shape-oval enc-balloon--whisper" id="br1" data-enc-tail="22,82" style="--enc-balloon-x: 20px; --enc-balloon-y: 20px; --enc-balloon-width: 210px; --enc-balloon-background: rgb(245 240 230 / 0.78)">
+              Keep low—
+            </div>
+            <div class="enc-balloon enc-balloon--shape-rounded-rectangle enc-balloon--whisper" id="br2" data-enc-connect="br1" style="--enc-balloon-x: 196px; --enc-balloon-y: 162px; --enc-balloon-width: 220px; --enc-balloon-background: rgb(245 240 230 / 0.78)">
+              don’t make a sound.
+            </div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="cp3" style="--enc-panel-x: 40px; --enc-panel-y: 440px; --enc-panel-width: 440px; --enc-panel-height: 460px">
+            <div class="enc-balloon enc-balloon--shape-oval" id="c1" style="--enc-balloon-x: 18px; --enc-balloon-y: 20px; --enc-balloon-width: 210px">
+              First beat.
+            </div>
+            <div class="enc-balloon enc-balloon--shape-oval" id="c2" data-enc-connect="c1" style="--enc-balloon-x: 165px; --enc-balloon-y: 78px; --enc-balloon-width: 215px">
+              Second beat.
+            </div>
+            <div class="enc-balloon enc-balloon--shape-capsule" id="c3" data-enc-connect="c2" data-enc-tail="62,88" style="--enc-balloon-x: 120px; --enc-balloon-y: 224px; --enc-balloon-width: 250px">
+              And the punchline!
+            </div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="cp4" style="--enc-panel-x: 520px; --enc-panel-y: 460px; --enc-panel-width: 420px; --enc-panel-height: 360px; --enc-panel-rotation: -5deg">
+            <div class="enc-balloon enc-balloon--shape-oval" id="r1" style="--enc-balloon-x: 20px; --enc-balloon-y: 24px; --enc-balloon-width: 215px">
+              Tilted panel—
+            </div>
+            <div class="enc-balloon enc-balloon--shape-oval" id="r2" data-enc-connect="r1" data-enc-tail="72,82" style="--enc-balloon-x: 165px; --enc-balloon-y: 100px; --enc-balloon-width: 220px">
+              still seamless!
+            </div>
+          </div>
+
+          <span class="enc-anchor" id="ref-m2" data-enc-ref="cp1:28,86" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-br1" data-enc-ref="cp2:22,82" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-c3" data-enc-ref="cp3:62,88" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-r2" data-enc-ref="cp4:72,82" aria-hidden="true"></span>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/compound.ts"></script>
+  </body>
+</html>

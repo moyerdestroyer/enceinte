@@ -1,0 +1,29 @@
+.enc-surface-night {
+  --enc-canvas-bg: #1d1c1a;
+  --enc-text: #eae5db;
+  --enc-muted: #a8a49c;
+
+  color-scheme: dark;
+  color: var(--enc-text);
+  background: var(--enc-canvas-bg);
+}
+
+.enc-surface-paper {
+  --enc-canvas-bg: var(--enc-paper, #f5f0e6);
+  --enc-text: var(--enc-ink, #181715);
+  --enc-muted: var(--enc-stone, #494640);
+
+  color-scheme: light;
+  color: var(--enc-text);
+  background: var(--enc-canvas-bg);
+}
+
+.enc-surface-parchment {
+  --enc-canvas-bg: var(--enc-parchment, #e6d7b5);
+  --enc-text: var(--enc-ink, #181715);
+  --enc-muted: var(--enc-stone, #494640);
+
+  color-scheme: light;
+  color: var(--enc-text);
+  background: var(--enc-canvas-bg);
+}

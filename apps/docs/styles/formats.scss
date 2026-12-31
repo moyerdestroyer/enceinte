@@ -1,0 +1,45 @@
+.format-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+}
+
+.format-comparison figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.format-comparison figcaption {
+  margin-block-end: 16px;
+  line-height: 1.7;
+}
+
+.format-reader {
+  margin-block: 24px;
+}
+
+.format-reader .enc-book {
+  --enc-design-width: 1000px;
+}
+
+.format-reader .enc-caption {
+  --enc-caption-x: 40px;
+  --enc-caption-y: 40px;
+  --enc-caption-width: 90%;
+}
+
+.format-comparison .format-reader {
+  margin-block: 0;
+}
+
+.format-comparison .enc-reader {
+  --enc-page-gap: 0px;
+}
+
+@media (width <= 800px) {
+  .format-comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

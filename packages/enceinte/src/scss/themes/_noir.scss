@@ -1,0 +1,15 @@
+@use 'ink';
+
+.enc-theme-noir {
+  @include ink.defaults;
+
+  --enc-canvas-bg: #0c0c0c;
+  --enc-graphite: #1a1a1a;
+  --enc-stone: #626262;
+  --enc-text: #fff;
+  --enc-muted: #bdbdbd;
+
+  color-scheme: dark;
+  color: var(--enc-text);
+  background: var(--enc-canvas-bg);
+}

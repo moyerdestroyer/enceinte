@@ -1,0 +1,64 @@
+.shape-study-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 28px;
+  margin-block: 28px 56px;
+}
+
+.shape-study-specimen {
+  min-width: 0;
+  margin: 0;
+}
+
+.shape-study-book {
+  --enc-design-width: 500px;
+  --enc-dialogue-size: var(--shape-study-size, 34px);
+  --enc-whisper-size: var(--shape-study-size, 34px);
+  --enc-shout-size: var(--shape-study-size, 34px);
+  --enc-dialogue-leading: 1.2;
+  --enc-whisper-leading: 1.2;
+  --enc-shout-leading: 1.2;
+}
+
+.shape-study-page {
+  --enc-page-height: 310px;
+}
+
+.shape-study-balloon {
+  --enc-balloon-width: var(--shape-study-width, 420px);
+  --enc-balloon-x: calc((500px - var(--shape-study-width, 420px)) / 2);
+  --enc-balloon-y: 40px;
+  --enc-balloon-radius: var(--shape-study-radius, 28px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 230px;
+  padding: 24px 48px;
+}
+
+.shape-study-copy {
+  max-width: none;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.shape-study-specimen figcaption h2 {
+  margin-block: 16px 8px;
+  font-size: 1.5rem;
+}
+
+.shape-study-specimen figcaption p {
+  margin: 0;
+}
+
+.shape-study-status {
+  min-height: 3.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 700px) {
+  .shape-study-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

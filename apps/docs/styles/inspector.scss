@@ -1,0 +1,27 @@
+#inspector-preview {
+  max-width: 1000px;
+  margin-block: 24px;
+}
+
+.enc-balloon.inspector-balloon {
+  --enc-balloon-x: 8%;
+  --enc-balloon-y: 12%;
+  --enc-balloon-aspect: 2;
+  --enc-balloon-max-width: 320px;
+  --enc-lettering-size: 28px;
+}
+
+.inspector-bounds .enc-panel {
+  outline: 3px dashed #6af6ef;
+  outline-offset: -5px;
+}
+
+.inspector-lettering .enc-balloon {
+  --enc-balloon-outline: #ffb454;
+  --enc-balloon-dash: 10 5;
+}
+
+.inspector-lettering .enc-caption {
+  outline: 2px dashed #ffb454;
+  outline-offset: 2px;
+}

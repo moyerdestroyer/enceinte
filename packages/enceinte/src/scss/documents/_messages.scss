@@ -1,0 +1,96 @@
+.enc-messages {
+  --enc-paragraph-indent: 0;
+  --enc-paragraph-gap: 0.5em;
+  --enc-messages-gap: 10px;
+  --enc-messages-padding: 20px;
+  --enc-messages-x: 0%;
+  --enc-messages-y: 0%;
+  --enc-messages-width: auto;
+  --enc-messages-max-width: none;
+  --enc-message-radius: 18px;
+  --enc-message-tail-radius: 4px;
+  --enc-message-max-width: 78%;
+  --enc-message-padding-block: 10px;
+  --enc-message-padding-inline: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--enc-messages-gap);
+  margin: 0;
+  padding: var(--enc-messages-padding);
+  color: var(--enc-text);
+  font-family: var(--enc-messages-font, var(--enc-font-sans));
+  font-size: var(--enc-messages-size, var(--enc-dialogue-size, 22px));
+  line-height: var(--enc-messages-leading, 1.35);
+  list-style: none;
+}
+
+.enc-prose .enc-messages {
+  margin-block: 1.25em;
+  font-size: var(--enc-messages-size, 0.95em);
+}
+
+.enc-messages--overlay {
+  --enc-messages-padding: 0px;
+
+  position: absolute;
+  inset-inline-start: var(--enc-messages-x);
+  inset-block-start: var(--enc-messages-y);
+  z-index: 2;
+  width: var(--enc-messages-width);
+  max-width: var(--enc-messages-max-width);
+}
+
+.enc-messages-header {
+  padding-block-end: 0.5em;
+  margin-block-end: 0.25em;
+  color: var(--enc-text);
+  font-weight: 700;
+  text-align: center;
+  border-block-end: 1px solid var(--enc-stone);
+}
+
+.enc-messages > .enc-timestamp {
+  align-self: center;
+  padding-block: 0.25em;
+  color: var(--enc-muted);
+  font-size: 0.72em;
+  text-align: center;
+}
+
+.enc-message {
+  align-self: flex-start;
+  max-width: var(--enc-message-max-width);
+  margin: 0;
+  padding: var(--enc-message-padding-block) var(--enc-message-padding-inline);
+  color: var(--enc-message-ink, var(--enc-ink));
+  background: var(--enc-message-background, var(--enc-paper));
+  border: var(--enc-message-border, 2px) solid var(--enc-message-outline, var(--enc-ink));
+  border-radius: var(--enc-message-radius);
+  overflow-wrap: break-word;
+}
+
+.enc-message--received {
+  align-self: flex-start;
+  color: var(--enc-message-received-ink, var(--enc-message-ink, var(--enc-ink)));
+  background: var(--enc-message-received-background, var(--enc-message-background, var(--enc-paper)));
+  border-color: var(--enc-message-received-outline, var(--enc-message-outline, var(--enc-ink)));
+  border-end-start-radius: var(--enc-message-tail-radius);
+}
+
+.enc-message--sent {
+  align-self: flex-end;
+  color: var(--enc-message-sent-ink, var(--enc-message-ink, var(--enc-ink)));
+  background: var(--enc-message-sent-background, var(--enc-parchment));
+  border-color: var(--enc-message-sent-outline, var(--enc-message-outline, var(--enc-ink)));
+  border-end-end-radius: var(--enc-message-tail-radius);
+}
+
+.enc-message-meta {
+  align-self: var(--enc-message-meta-align, flex-end);
+  margin: 0;
+  color: var(--enc-muted);
+  font-family: var(--enc-font-mono);
+  font-size: 0.68em;
+  text-transform: none;
+}

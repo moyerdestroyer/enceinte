@@ -1,0 +1,34 @@
+.cuts-study-reader {
+  max-width: var(--cuts-reader-width, 1000px);
+  scrollbar-color: #59687b #e7eefb;
+}
+
+.cuts-study-reader .enc-book {
+  --enc-gutter: 24px;
+}
+
+.cuts-study-page {
+  --enc-page-margin: 32px;
+}
+
+.cuts-study-band {
+  --enc-band-height: 680px;
+  --enc-cuts: 0% 180px, 100% 360px / 50% 100%, 50% 0% meet;
+}
+
+.cuts-study-band > .enc-panel {
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.cuts-study-band .enc-caption {
+  --enc-caption-x: 24px;
+  --enc-caption-y: 24px;
+}
+
+.cuts-study-lower-caption {
+  --enc-caption-y: 220px;
+}
+
+.cuts-study-source code {
+  overflow-wrap: normal;
+}

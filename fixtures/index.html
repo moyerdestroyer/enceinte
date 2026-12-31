@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reader lifecycle fixture</title></head>
+  <body>
+    <h1>Reader lifecycle fixture</h1>
+    <p>This unenhanced generic document is used by browser integration tests.</p>
+    <div class="enc-reader" id="first" style="width: 600px">
+      <article class="enc-book" style="--enc-design-width: 1000px">
+        <section class="enc-page" id="flow-page" aria-label="Flow page">
+          <div class="enc-panel" style="--enc-panel-height: 300px"><p class="enc-caption">First panel</p></div>
+          <div class="enc-band enc-layout--split-vertical" style="--enc-band-height: 200px; --enc-band-gap-before: 100px">
+            <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">Second panel</p></div>
+            <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption">Third panel</p></div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <div class="enc-reader" id="second" style="width: 600px">
+      <article class="enc-book" style="--enc-design-width: 1000px">
+        <section class="enc-page" id="ordinary" aria-label="Ordinary page" style="--enc-page-height: 500px"></section>
+        <section class="enc-spread" id="spread" aria-label="Wide spread" style="--enc-page-ratio: 4 / 1"><p class="enc-caption">A shared panoramic canvas</p></section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

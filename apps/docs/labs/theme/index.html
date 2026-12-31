@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Coordinated surfaces, ink and font roles on one composition.">
+    <title>Theme Lab — Enceinte specimen book</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><a href="../../">Enceinte</a><nav aria-label="Documentation"><a href="../../">Specimen book</a><a href="../../#labs">Labs</a></nav></header>
+    <main id="main">
+      <h1>Theme Lab</h1>
+      <p>Switch between <code>.enc-theme-ink</code> and <code>.enc-theme-noir</code> with Theme default selected to compare their colors. An explicit surface such as <code>.enc-surface-night</code> sets its own palette. The Paper and Parchment sections keep their local surfaces throughout.</p>
+      <nav class="lab-nav" aria-label="Specimen labs"><a href="../layout/">Layout Lab</a><a href="../lettering/">Lettering Lab</a><a href="../editorial/">Editorial Lab</a><a href="../motion/">Motion Lab</a><a href="../theme/" aria-current="page">Theme Lab</a><a href="../reader/">Reader Lab</a></nav>
+      <nav aria-label="Theme Lab sections"><a href="#theme-study">Theme &amp; surfaces</a> · <a href="#stage-background">Stage background</a> · <a href="#host-colors">Host colors</a></nav>
+      <fieldset class="lab-controls" data-lab-controls><legend>Study controls</legend><label for="theme">Artistic theme<select id="theme" data-theme><option value="ink">Ink</option><option value="noir">Noir</option></select></label><label for="surface">Authored surface<select id="surface" data-surface><option value="default">Theme default</option><option value="night">Night</option><option value="paper">Paper</option><option value="parchment">Parchment</option></select></label><label for="format">Prose convention<select id="format" data-format><option value="novel">Novel</option><option value="editorial">Editorial</option></select></label></fieldset>
+      <p class="lab-status"><output data-lab-output>Theme, surface and prose convention are independent.</output></p>
+      <div class="enc-reader enc-reader--endless specimen-reader lab-theme-reader" data-lab-reader>
+  <article class="enc-book enc-theme-ink" lang="en" data-lab-book>
+    <section class="enc-prose enc-prose--novel" data-format-target aria-label="Literary opening">
+      <h1>Displacement</h1>
+      <p>John had assumed there would be an explanation.</p>
+      <p>There was a sound from the next room. He stopped reading.</p>
+    </section>
+    <section class="enc-page enc-layout--hero-top" id="theme-study" aria-label="Comic moment in the selected theme">
+      <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">Three minutes earlier…</p><div class="enc-balloon" style="--enc-balloon-x: 140px; --enc-balloon-y: 170px; --enc-balloon-width: 700px">What’s happening?</div></div>
+      <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption enc-caption--floating">A pause.</p></div>
+      <div class="enc-panel" style="--enc-panel-area: c"><span class="enc-sfx" style="--enc-sfx-x: 36px; --enc-sfx-y: 70px">RUMBLE</span></div>
+    </section>
+    <section class="enc-prose enc-prose--novel enc-surface-paper" data-format-target aria-label="Paper surface">
+      <h2>On paper</h2><p>The letter had been waiting on the desk. A light surface can belong inside the same publication without changing its theme.</p><p>The novel convention keeps the following paragraph indented. Choose Editorial above to compare separated paragraphs.</p>
+    </section>
+    <section class="enc-prose enc-surface-parchment" aria-label="Parchment document"><h2>A personal note</h2><div class="enc-document"><p>I left the page open, just where the light could reach it.</p><p>Some things are easier to write by hand.</p></div></section>
+    <section class="enc-prose enc-prose--editorial" aria-label="Six typography roles"><h2>Six voices, one vocabulary</h2><dl class="ink-voices"><dt>Comic lettering · DeevadHand</dt><dd class="ink-comic-voice">A voice inside a balloon.</dd><dt>Literary · Alegreya</dt><dd>A measured sentence, with room to breathe.</dd><dt>Display · DeevadHand bold, provisional</dt><dd class="ink-display-voice">RUMBLE</dd><dt>Personal · Kalam</dt><dd class="ink-hand-voice">A note in the margin.</dd><dt>Technical · IBM Plex Mono</dt><dd class="ink-mono-voice">23:41:08 / SIGNAL RECEIVED</dd><dt>Digital screens · IBM Plex Sans</dt><dd class="ink-sans-voice">Re: Gate access codes — see you at 07:15.</dd></dl></section>
+    <ul class="ink-palette" aria-label="Ink pigment palette"><li><span aria-hidden="true" style="--swatch: #111110"></span>Obsidian<br>#111110</li><li><span aria-hidden="true" style="--swatch: #1d1c1a"></span>Charcoal<br>#1d1c1a</li><li><span aria-hidden="true" style="--swatch: #2c2a27"></span>Graphite<br>#2c2a27</li><li><span aria-hidden="true" style="--swatch: #494640"></span>Stone<br>#494640</li><li><span aria-hidden="true" style="--swatch: #a8a49c"></span>Ash<br>#a8a49c</li><li><span aria-hidden="true" style="--swatch: #eae5db"></span>Ivory<br>#eae5db</li><li><span aria-hidden="true" style="--swatch: #f5f0e6"></span>Paper<br>#f5f0e6</li><li><span aria-hidden="true" style="--swatch: #e6d7b5"></span>Parchment<br>#e6d7b5</li><li><span aria-hidden="true" style="--swatch: #181715"></span>Ink<br>#181715</li><li><span aria-hidden="true" style="--swatch: #c5a36c"></span>Antique Gold<br>#c5a36c</li></ul>
+  </article>
+</div>
+      <details><summary>View specimen HTML</summary><pre><code>&lt;div class=&quot;enc-reader enc-reader--endless specimen-reader lab-theme-reader&quot; data-lab-reader&gt;
+  &lt;article class=&quot;enc-book enc-theme-ink&quot; lang=&quot;en&quot; data-lab-book&gt;
+    &lt;section class=&quot;enc-prose enc-prose--novel&quot; data-format-target aria-label=&quot;Literary opening&quot;&gt;
+      &lt;h1&gt;Displacement&lt;/h1&gt;
+      &lt;p&gt;John had assumed there would be an explanation.&lt;/p&gt;
+      &lt;p&gt;There was a sound from the next room. He stopped reading.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-page enc-layout--hero-top&quot; id=&quot;theme-study&quot; aria-label=&quot;Comic moment in the selected theme&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Three minutes earlier…&lt;/p&gt;&lt;div class=&quot;enc-balloon&quot; style=&quot;--enc-balloon-x: 140px; --enc-balloon-y: 170px; --enc-balloon-width: 700px&quot;&gt;What’s happening?&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: b&quot;&gt;&lt;p class=&quot;enc-caption enc-caption--floating&quot;&gt;A pause.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: c&quot;&gt;&lt;span class=&quot;enc-sfx&quot; style=&quot;--enc-sfx-x: 36px; --enc-sfx-y: 70px&quot;&gt;RUMBLE&lt;/span&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-prose enc-prose--novel enc-surface-paper&quot; data-format-target aria-label=&quot;Paper surface&quot;&gt;
+      &lt;h2&gt;On paper&lt;/h2&gt;&lt;p&gt;The letter had been waiting on the desk. A light surface can belong inside the same publication without changing its theme.&lt;/p&gt;&lt;p&gt;The novel convention keeps the following paragraph indented. Choose Editorial above to compare separated paragraphs.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-prose enc-surface-parchment&quot; aria-label=&quot;Parchment document&quot;&gt;&lt;h2&gt;A personal note&lt;/h2&gt;&lt;div class=&quot;enc-document&quot;&gt;&lt;p&gt;I left the page open, just where the light could reach it.&lt;/p&gt;&lt;p&gt;Some things are easier to write by hand.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;
+    &lt;section class=&quot;enc-prose enc-prose--editorial&quot; aria-label=&quot;Six typography roles&quot;&gt;&lt;h2&gt;Six voices, one vocabulary&lt;/h2&gt;&lt;dl class=&quot;ink-voices&quot;&gt;&lt;dt&gt;Comic lettering · DeevadHand&lt;/dt&gt;&lt;dd class=&quot;ink-comic-voice&quot;&gt;A voice inside a balloon.&lt;/dd&gt;&lt;dt&gt;Literary · Alegreya&lt;/dt&gt;&lt;dd&gt;A measured sentence, with room to breathe.&lt;/dd&gt;&lt;dt&gt;Display · DeevadHand bold, provisional&lt;/dt&gt;&lt;dd class=&quot;ink-display-voice&quot;&gt;RUMBLE&lt;/dd&gt;&lt;dt&gt;Personal · Kalam&lt;/dt&gt;&lt;dd class=&quot;ink-hand-voice&quot;&gt;A note in the margin.&lt;/dd&gt;&lt;dt&gt;Technical · IBM Plex Mono&lt;/dt&gt;&lt;dd class=&quot;ink-mono-voice&quot;&gt;23:41:08 / SIGNAL RECEIVED&lt;/dd&gt;&lt;dt&gt;Digital screens · IBM Plex Sans&lt;/dt&gt;&lt;dd class=&quot;ink-sans-voice&quot;&gt;Re: Gate access codes — see you at 07:15.&lt;/dd&gt;&lt;/dl&gt;&lt;/section&gt;
+    &lt;ul class=&quot;ink-palette&quot; aria-label=&quot;Ink pigment palette&quot;&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #111110&quot;&gt;&lt;/span&gt;Obsidian&lt;br&gt;#111110&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #1d1c1a&quot;&gt;&lt;/span&gt;Charcoal&lt;br&gt;#1d1c1a&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #2c2a27&quot;&gt;&lt;/span&gt;Graphite&lt;br&gt;#2c2a27&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #494640&quot;&gt;&lt;/span&gt;Stone&lt;br&gt;#494640&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #a8a49c&quot;&gt;&lt;/span&gt;Ash&lt;br&gt;#a8a49c&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #eae5db&quot;&gt;&lt;/span&gt;Ivory&lt;br&gt;#eae5db&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #f5f0e6&quot;&gt;&lt;/span&gt;Paper&lt;br&gt;#f5f0e6&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #e6d7b5&quot;&gt;&lt;/span&gt;Parchment&lt;br&gt;#e6d7b5&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #181715&quot;&gt;&lt;/span&gt;Ink&lt;br&gt;#181715&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden=&quot;true&quot; style=&quot;--swatch: #c5a36c&quot;&gt;&lt;/span&gt;Antique Gold&lt;br&gt;#c5a36c&lt;/li&gt;&lt;/ul&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      <details data-specimen-css><summary>View composition CSS</summary><pre><code>.specimen-reader .enc-caption {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+}
+
+.lab-theme-reader .enc-panel {
+  --enc-panel-background: transparent;
+}
+
+.lab-theme-reader .enc-page {
+  --enc-page-height: 760px;
+}
+
+.ink-voices {
+  margin-block: 24px;
+}
+
+.ink-voices dt {
+  margin-block-start: 24px;
+  color: var(--enc-muted);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.ink-voices dd {
+  margin: 8px 0 0;
+}
+
+.ink-comic-voice {
+  font-family: var(--enc-font-lettering);
+  font-size: 32px;
+  text-transform: uppercase;
+}
+
+.ink-display-voice {
+  font-family: var(--enc-font-display);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.ink-hand-voice {
+  font-family: var(--enc-font-handwritten);
+  font-size: 26px;
+}
+
+.ink-mono-voice {
+  font-family: var(--enc-font-mono);
+  font-size: 16px;
+}
+
+.ink-sans-voice {
+  font-family: var(--enc-font-sans);
+  font-size: 19px;
+}
+
+.ink-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  list-style: none;
+}
+
+.ink-palette li {
+  display: grid;
+  gap: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
+
+.ink-palette span {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: var(--swatch);
+  border: 1px solid var(--enc-stone);
+}</code></pre><p>Load <code>enceinte/style.css</code> before these rules. The HTML and CSS show the initial composition. The lab controls belong to this site.</p></details>
+      <h2>What this study proves</h2>
+      <p>The same book combines reflowing prose, a fixed comic page and independent Paper/Parchment sections. Six locally bundled typography roles remain distinct from the system-font interface. The copy is a generic specimen.</p>
+      <p>Ink and Noir share the six type roles. The swatches are a fixed reference for Ink. Novel and Editorial change paragraph spacing independently of the theme.</p>
+      <h2 id="stage-background">Give a stage its own background</h2>
+      <p>Set <code>--enc-stage-bg</code> on a page or spread for the area behind the panels. The reader carries the background onto its wrapper and across a pair when both pages match. Check the contrast of floating text against that background.</p>
+      <details><summary>View stage colors</summary><pre><code>.enc-page.night-scene {
+  --enc-stage-bg: #182533;
+  --enc-text: #f5f0e6;
+}</code></pre>
+      </details>
+      <h2 id="host-colors">Let the host follow the system palette</h2>
+      <p>Ink and Noir keep their authored colors when a visitor changes system settings. To follow the visitor’s preference, put <code>class="host"</code> on a wrapper outside the reader. Try the rules below on an Ink book. A section with <code>enc-surface-paper</code> stays light in either mode.</p>
+      <details><summary>Light and dark host CSS</summary><pre><code>@media (prefers-color-scheme: light) {
+  .host .enc-book {
+    --enc-canvas-bg: var(--enc-paper);
+    --enc-text: var(--enc-ink);
+    --enc-muted: var(--enc-stone);
+
+    color-scheme: light;
+  }
+}</code></pre></details>
+      <details><summary>Inherited type and color examples</summary>
+        <p>Apply these choices on a book or themed section. Set the display color on a display element for a local exception. A nested theme supplies its own type roles while preserving book geometry.</p>
+        <pre><code>.enc-book {
+  --enc-accent: #c5a36c;
+  --enc-font-prose: Alegreya, Georgia, serif;
+  --enc-lettering-font: var(--enc-font-lettering);
+  --enc-lettering-case: uppercase;
+  --enc-display-color: var(--enc-text);
+  --enc-display-size: 112px;
+  --enc-display-leading: 1;
+  --enc-annotation-size: 15px;
+  --enc-annotation-leading: 1.25;
+  --enc-dialogue-size: 19px;
+  --enc-dialogue-leading: 1.12;
+  --enc-caption-size: 17px;
+  --enc-caption-leading: 1.2;
+  --enc-shout-leading: 1.05;
+  --enc-sfx-size: 96px;
+  --enc-shout-size: 24px;
+  --enc-whisper-size: 15px;
+  --enc-whisper-leading: 1.15;
+  --enc-sfx-leading: 1;
+}</code></pre>
+      </details>
+      <p><a href="../../">Return to the specimen book</a></p>
+    </main>
+    <footer>Enceinte 0.1.0 · Living specimens · Licensed MITNC-1.0</footer>
+    <script type="module" src="/scripts/main.ts"></script>
+  </body>
+</html>

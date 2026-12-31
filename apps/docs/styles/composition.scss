@@ -1,0 +1,142 @@
+@use 'sass:math';
+
+// One authored boundary supplies both sides of the diagonal. Panel boxes are
+// band-relative; Sass derives the parallel edge as local panel percentages.
+$design-width: 1000px;
+$stage-padding: 32px;
+$content-width: $design-width - 2 * $stage-padding;
+$diagonal-run: 468px;
+$diagonal-rise: 200px;
+$diagonal-start: 180px;
+$diagonal-gutter: 24px;
+$diagonal-slope: math.div($diagonal-rise, $diagonal-run);
+$diagonal-offset: $diagonal-gutter * math.sqrt(1 + $diagonal-slope * $diagonal-slope);
+$left-width: math.div($content-width - $diagonal-gutter, 2);
+$left-start: $diagonal-start + $diagonal-offset;
+$left-end: $left-start + $left-width * $diagonal-slope;
+$band-height: 760px;
+$upper-height: 380px;
+
+.composition-controls {
+  margin-block: 24px;
+}
+
+.composition-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 28px;
+  margin-block: 20px 40px;
+}
+
+.composition-reader {
+  max-width: var(--composition-reader-width, 1000px);
+  scrollbar-color: #59687b #e7eefb;
+}
+
+.composition-reader .enc-book {
+  --enc-design-width: #{$design-width};
+  --enc-gutter: #{$diagonal-gutter};
+}
+
+.composition-page {
+  --enc-page-height: 1200px;
+
+  padding: $stage-padding;
+}
+
+.composition-page .enc-caption {
+  --enc-caption-x: 24px;
+  --enc-caption-y: 24px;
+  --enc-caption-width: calc(100% - 48px);
+}
+
+.composition-key {
+  margin: 0;
+}
+
+.composition-key > div {
+  padding-block: 12px;
+  border-bottom: 1px solid #ccd6e4;
+}
+
+.composition-key dt {
+  margin-block-end: 6px;
+  font-weight: 650;
+}
+
+.composition-key dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.composition-grid {
+  --enc-grid-columns: repeat(3, minmax(0, 1fr));
+  --enc-grid-rows: repeat(3, minmax(0, 1fr));
+  --enc-grid-areas: 'a a b' 'c d b' 'c e e';
+}
+
+.composition-diagonal-group {
+  --enc-band-height: #{$band-height};
+}
+
+.composition-diagonal-group > .enc-panel {
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.composition-diagonal-upper {
+  --enc-panel-x: 0;
+  --enc-panel-y: 0;
+  --enc-panel-width: 100%;
+  --enc-panel-height: #{$upper-height};
+  --enc-panel-shape: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    #{math.div($diagonal-run, $content-width) * 100%} 100%,
+    0% #{math.div($diagonal-start, $upper-height) * 100%}
+  );
+}
+
+.composition-diagonal-left {
+  --enc-panel-x: 0;
+  --enc-panel-y: 0;
+  --enc-panel-width: calc((100% - #{$diagonal-gutter}) / 2);
+  --enc-panel-height: 100%;
+  --enc-panel-shape: polygon(
+    0% #{math.div($left-start, $band-height) * 100%},
+    100% #{math.div($left-end, $band-height) * 100%},
+    100% 100%,
+    0% 100%
+  );
+}
+
+.composition-diagonal-right {
+  --enc-panel-x: calc((100% - #{$diagonal-gutter}) / 2 + #{$diagonal-gutter});
+  --enc-panel-y: #{math.div(404px, $band-height) * 100%};
+  --enc-panel-width: calc((100% - #{$diagonal-gutter}) / 2);
+  --enc-panel-height: #{math.div(356px, $band-height) * 100%};
+}
+
+.composition-page .composition-diagonal-left > .enc-caption {
+  --enc-caption-y: #{math.div(460px, $band-height) * 100%};
+}
+
+.composition-diagonal-bottom {
+  --enc-band-height: 352px;
+  --enc-band-gap-before: 24px;
+  --enc-grid-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.composition-source code {
+  overflow-wrap: normal;
+}
+
+@media (width <= 800px) {
+  .composition-plate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

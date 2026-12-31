@@ -1,0 +1,187 @@
+.enc-prose {
+  --enc-paragraph-indent: 1.5em;
+  --enc-paragraph-gap: 0;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--enc-prose-measure, 65ch) + 2 * var(--enc-prose-padding, 24px));
+  margin: 0 auto;
+  padding: var(--enc-prose-padding, 24px);
+  color: var(--enc-text, #181715);
+  font-family: var(--enc-prose-font, var(--enc-font-prose, 'Alegreya', georgia, serif));
+  font-size: var(--enc-prose-size, 19px);
+  line-height: var(--enc-prose-leading, 1.65);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.enc-page .enc-prose,
+.enc-spread .enc-prose {
+  position: relative;
+  max-width: calc(var(--enc-prose-measure, 65ch) + 2 * var(--enc-prose-composition-padding, 48px));
+  padding: var(--enc-prose-composition-padding, 48px);
+  font-size: var(--enc-prose-composition-size, 38px);
+}
+
+.enc-prose--novel {
+  --enc-paragraph-indent: 1.5em;
+  --enc-paragraph-gap: 0;
+}
+
+.enc-prose--editorial {
+  --enc-paragraph-indent: 0;
+  --enc-paragraph-gap: 1em;
+}
+
+.enc-prose--columns {
+  --enc-prose-columns: 2;
+  --enc-prose-column-width: 28ch;
+  --enc-prose-column-gap: 48px;
+  --enc-prose-column-rule: none;
+
+  columns: var(--enc-prose-column-width) var(--enc-prose-columns);
+  column-gap: var(--enc-prose-column-gap);
+  column-rule: var(--enc-prose-column-rule);
+  orphans: 2;
+  widows: 2;
+}
+
+.enc-prose :where(h1, h2, h3) {
+  max-width: var(--_enc-heading-max-width, none);
+  margin: 1.5em 0 0.5em;
+  padding: 0;
+  color: inherit;
+  font-family: var(--enc-font-prose);
+  line-height: 1.15;
+  text-wrap: wrap;
+}
+
+.enc-prose :where(h1, h2) {
+  column-span: all;
+}
+
+.enc-prose :where(h1) {
+  font-size: var(--enc-prose-h1-size, 2.5263em);
+}
+
+.enc-prose :where(h2) {
+  font-size: var(--enc-prose-h2-size, 1.4737em);
+}
+
+.enc-prose :where(h3) {
+  font-size: 1.25em;
+}
+
+:is(.enc-prose, .enc-document) :where(p:not([class])) {
+  margin-inline: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+:is(.enc-prose, .enc-document) :where(p) {
+  max-width: none;
+  margin-block: 0 var(--enc-paragraph-gap);
+  line-height: inherit;
+  text-indent: var(--enc-paragraph-indent);
+}
+
+.enc-prose :where(ul, ol, blockquote) {
+  max-width: none;
+  margin-block: 1em;
+  line-height: inherit;
+}
+
+.enc-prose :where(blockquote) {
+  margin-inline: 1.5em;
+  font-style: italic;
+}
+
+.enc-prose :where(figure) {
+  margin: 1.5em 0;
+  break-inside: avoid;
+}
+
+.enc-prose :where(figure img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.enc-prose :where(figcaption) {
+  margin-block-start: 0.5em;
+  color: var(--enc-muted);
+  font-size: 0.875em;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.enc-prose :where(h1, h2, h3, hr, .enc-scene-break) + :where(p),
+.enc-prose :where(blockquote, aside, figcaption) :where(p),
+.enc-prose > :where(p:first-child) {
+  text-indent: 0;
+}
+
+:is(.enc-prose, .enc-document) > :where(:first-child) {
+  margin-block-start: 0;
+}
+
+:is(.enc-prose, .enc-document) > :where(:last-child) {
+  margin-block-end: 0;
+}
+
+.enc-prose :where(a) {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.enc-footnote {
+  margin-block-start: 1.5em;
+  font-size: 0.7368em;
+  line-height: 1.5;
+}
+
+.enc-scene-break {
+  margin-block: 1.5em;
+  color: var(--enc-muted);
+  text-align: center;
+  border: 0;
+}
+
+.enc-scene-break::before {
+  content: '⁂';
+}
+
+.enc-drop-cap::first-letter {
+  float: inline-start;
+  margin-block-start: var(--_enc-drop-cap-top, 0.06em);
+  margin-inline-end: 0.14em;
+  font-family: var(--enc-font-prose);
+  font-size: var(--_enc-drop-cap-size, 3.2em);
+  font-weight: 700;
+  line-height: 0.85;
+}
+
+.enc-document {
+  --enc-paragraph-indent: 0;
+  --enc-paragraph-gap: 0.75em;
+
+  padding: var(--enc-document-padding, 1.5em);
+  font-family: var(--enc-font-handwritten);
+  font-size: var(--enc-document-size, 1.15em);
+  line-height: 1.6;
+}
+
+.enc-transmission,
+.enc-timestamp {
+  font-family: var(--enc-font-mono);
+  font-size: 1em;
+  font-style: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.enc-transmission {
+  white-space: pre-wrap;
+}

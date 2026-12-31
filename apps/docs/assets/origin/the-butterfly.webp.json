@@ -1,0 +1,17 @@
+{
+  "prompt": "Origin: User supplied BKzeBz-workflow3833v1-0-Z4TYCKIXW.png at the repository root on 2026-12-03 for the extended Enceinte docs opening comic. Artist, model and generation prompt not supplied. Converted at original 1216x704 dimensions with ffmpeg libwebp quality 86, compression_level 6. User-authorized docs presentation; no broad reuse license granted.",
+  "createdAt": "2026-12-03T20:11:30.459Z",
+  "output_sha256": "a439a19bf395ba9f424a914c73c3c745b8bf4a644fc1e6160df7987c423d45ab",
+  "origin": "User supplied at repository root for the extended Enceinte documentation opening comic on 2026-12-03.",
+  "source_file": "BKzeBz-workflow3833v1-0-Z4TYCKIXW.png",
+  "source_sha256": "a12e65bb5f5f59e3d35b5f491932fcf7d4f2bed2f1f9221ab684ebe9a2bd013d",
+  "source_dimensions": {
+    "width": 1216,
+    "height": 704
+  },
+  "artist": "Not supplied",
+  "generation_model": "Not supplied",
+  "generation_prompt": "Not supplied; no generation was performed for this task.",
+  "permission": "Created by moyerdestroyer for the Enceinte docs origin comic and released under MITNC-1.0 (SPDX-License-Identifier: LicenseRef-MITNC-1.0).",
+  "conversion": "ffmpeg libwebp, quality 86, compression_level 6, original 1216x704 dimensions; no content edits."
+}

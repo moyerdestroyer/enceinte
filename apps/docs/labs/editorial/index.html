@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Flowing prose, correspondence, headings and annotations.">
+    <title>Editorial Lab — Enceinte specimen book</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><a href="../../">Enceinte</a><nav aria-label="Documentation"><a href="../../">Specimen book</a><a href="../../#labs">Labs</a></nav></header>
+    <main id="main">
+      <h1>Editorial Lab</h1>
+      <p>Ink gives literary prose its own rhythm. This standalone section reflows at 19px rather than shrinking a 1000px canvas. Novel and editorial paragraph conventions share the same theme.</p>
+      <nav class="lab-nav" aria-label="Specimen labs"><a href="../layout/">Layout Lab</a><a href="../lettering/">Lettering Lab</a><a href="../editorial/" aria-current="page">Editorial Lab</a><a href="../motion/">Motion Lab</a><a href="../theme/">Theme Lab</a><a href="../reader/">Reader Lab</a></nav>
+      <nav aria-label="Editorial Lab sections"><a href="#editorial-study">Prose &amp; correspondence</a> · <a href="#illustrations">Illustrated columns</a> · <a href="#messages">Texting panels</a> · <a href="#notes">Sticky notes</a> · <a href="#email">E-mail</a> · <a href="#post">Social posts</a></nav>
+      <fieldset class="lab-controls" data-lab-controls><legend>Study controls</legend><label for="measure">Prose measure<select id="measure" data-prose-measure><option value="65ch">65 characters</option><option value="46ch">46 characters</option><option value="75ch">75 characters</option></select></label><label for="leading">Line height<input id="leading" data-prose-leading type="range" min="1.4" max="2" step="0.05" value="1.65"></label><label for="format">Prose convention<select id="format" data-format><option value="novel">Novel</option><option value="editorial">Editorial</option></select></label><label for="surface">Authored surface<select id="surface" data-surface><option value="default">Theme default</option><option value="night">Night</option><option value="paper">Paper</option><option value="parchment">Parchment</option></select></label></fieldset>
+      <p class="lab-status"><output data-lab-output for="leading">1.65</output></p>
+      <div class="enc-reader specimen-reader lab-prose-reader" data-lab-reader>
+  <article class="enc-book enc-theme-ink" lang="en" data-lab-book>
+    <section class="enc-prose enc-prose--novel" id="editorial-study" data-format-target aria-label="Reflowable literary specimen">
+      <h1>Displacement</h1>
+      <p class="enc-drop-cap">John had assumed there would be an explanation. For a while, that was enough: a quiet room, an unopened letter, and the ordinary patience of an afternoon.</p>
+      <p>The words were still there when he looked again. Nothing on the page had moved. Even so, he read the first sentence twice, letting its pauses settle before he continued.</p>
+      <p>This is independent specimen copy for evaluating the Ink theme.</p>
+      <hr class="enc-scene-break" aria-label="Scene break">
+      <p>After the pause, the next paragraph starts without an indent. The story can carry on as prose, introduce an illustration, or become a comic panel without changing its theme.</p>
+      <h2>Correspondence</h2>
+      <div class="enc-document enc-surface-parchment"><p>Dear reader,</p><p>Leave enough room for the words to carry their own pace. The next voice might arrive in handwriting, or in a balloon.</p><p>Yours,<br>The specimen book</p></div>
+      <h2>A quieter register</h2>
+      <p>Annotations can remain native references.<sup><a href="#editorial-note" aria-label="Read annotation one">1</a></sup> Literary structure does not require a second document format.</p>
+      <aside class="enc-footnote" id="editorial-note" aria-label="Annotation one"><p>1. Alegreya carries the prose; Kalam carries the letter. Both font files and their license notices ship with the package.</p></aside>
+    </section>
+  </article>
+</div>
+      <details><summary>View specimen HTML</summary><pre><code>&lt;div class=&quot;enc-reader lab-prose-reader&quot; data-lab-reader&gt;
+  &lt;article class=&quot;enc-book enc-theme-ink&quot; lang=&quot;en&quot; data-lab-book&gt;
+    &lt;section class=&quot;enc-prose enc-prose--novel&quot; id=&quot;editorial-study&quot; data-format-target aria-label=&quot;Reflowable literary specimen&quot;&gt;
+      &lt;h1&gt;Displacement&lt;/h1&gt;
+      &lt;p class=&quot;enc-drop-cap&quot;&gt;John had assumed there would be an explanation. For a while, that was enough: a quiet room, an unopened letter, and the ordinary patience of an afternoon.&lt;/p&gt;
+      &lt;p&gt;The words were still there when he looked again. Nothing on the page had moved. Even so, he read the first sentence twice, letting its pauses settle before he continued.&lt;/p&gt;
+      &lt;p&gt;This is independent specimen copy for evaluating the Ink theme, not a chapter or character definition for Squad of Four.&lt;/p&gt;
+      &lt;hr class=&quot;enc-scene-break&quot; aria-label=&quot;Scene break&quot;&gt;
+      &lt;p&gt;After the pause, the next paragraph starts without an indent. The story can carry on as prose, introduce an illustration, or become a comic panel without changing its theme.&lt;/p&gt;
+      &lt;h2&gt;Correspondence&lt;/h2&gt;
+      &lt;div class=&quot;enc-document enc-surface-parchment&quot;&gt;&lt;p&gt;Dear reader,&lt;/p&gt;&lt;p&gt;Leave enough room for the words to carry their own pace. The next voice might arrive in handwriting, or in a balloon.&lt;/p&gt;&lt;p&gt;Yours,&lt;br&gt;The specimen book&lt;/p&gt;&lt;/div&gt;
+      &lt;h2&gt;A quieter register&lt;/h2&gt;
+      &lt;p&gt;Annotations can remain native references.&lt;sup&gt;&lt;a href=&quot;#editorial-note&quot; aria-label=&quot;Read annotation one&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; Literary structure does not require a second document format.&lt;/p&gt;
+      &lt;aside class=&quot;enc-footnote&quot; id=&quot;editorial-note&quot; aria-label=&quot;Annotation one&quot;&gt;&lt;p&gt;1. Alegreya carries the prose; Kalam carries the letter. Both font files and their license notices ship with the package.&lt;/p&gt;&lt;/aside&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      <details data-specimen-css><summary>View composition CSS</summary><pre><code>.lab-prose-reader .enc-prose :where(a) {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}</code></pre><p>Load <code>enceinte/style.css</code> before these rules. The HTML and CSS show the initial composition. The lab controls belong to this site.</p></details>
+      <h2>What this study proves</h2>
+      <p>Standalone prose reflows at viewport width, with native headings, a three-line drop cap where supported, scene break, personal correspondence and a footnote. Comic pages still retain their authored coordinates.</p>
+      <section class="lab-study" id="illustrations">
+        <h2>Illustrated columns</h2>
+        <p>Use <code>figure</code>, <code>img</code> and <code>figcaption</code> inside <code>.enc-prose</code>. Add <code>.enc-prose--columns</code> to let the browser fit up to two columns with a preferred width of 28ch and a 48px gap. The heading spans both.</p>
+        <div class="enc-reader">
+          <article class="enc-book enc-surface-paper" lang="en">
+            <section class="enc-prose enc-prose--editorial enc-prose--columns">
+              <h2>A picture in the text</h2>
+              <p>The same chart appears inside fixed panels in Layout Lab. Here it flows with the surrounding paragraphs.</p>
+              <figure>
+                <img src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration chart with a centered circle and framing marks.">
+                <figcaption>The complete chart fits the width of its column.</figcaption>
+              </figure>
+              <p>Narrow the window until the two columns become one. The illustration grows to fill the wider column, and these words keep their reading size.</p>
+              <p>The caption travels with the illustration. The next paragraph follows it in the same reading order at every width.</p>
+            </section>
+          </article>
+        </div>
+        <details><summary>View illustrated prose HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book enc-surface-paper" lang="en"&gt;
+    &lt;section class="enc-prose enc-prose--editorial enc-prose--columns"&gt;
+      &lt;h2&gt;A picture in the text&lt;/h2&gt;
+      &lt;p&gt;The same chart appears inside fixed panels in Layout Lab. Here it flows with the surrounding paragraphs.&lt;/p&gt;
+      &lt;figure&gt;
+        &lt;img src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration chart with a centered circle and framing marks."&gt;
+        &lt;figcaption&gt;The complete chart fits the width of its column.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;p&gt;Narrow the window until the two columns become one. The illustration grows to fill the wider column, and these words keep their reading size.&lt;/p&gt;
+      &lt;p&gt;The caption travels with the illustration. The next paragraph follows it in the same reading order at every width.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+      <section class="lab-study" id="messages" aria-labelledby="messages-heading">
+        <h2 id="messages-heading">Texting panels</h2>
+        <p><code>.enc-messages</code> arranges an ordinary HTML list into a vertical message thread. Initialize the reader for panel scaling and message effects. Inside a panel it fills the screen as a phone-style log; with <code>.enc-messages--overlay</code> it floats over panel artwork at <code>--enc-messages-x</code> / <code>--enc-messages-y</code>. Sent and received bubbles use logical alignment and corners, so they mirror under HTML <code>dir="rtl"</code>. The reader’s <code>data-enc-direction="rtl"</code> controls page order independently. English chat can stay left-to-right in a right-to-left comic.</p>
+        <div class="enc-reader specimen-reader">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page enc-layout--columns-50-50" aria-label="Texting panel specimens" style="--enc-page-height: 680px; --enc-page-margin: 24px">
+              <div class="enc-panel">
+                <ol class="enc-messages">
+                  <li class="enc-messages-header">Emi</li>
+                  <li class="enc-timestamp">Today 4:07 PM</li>
+                  <li class="enc-message enc-message--received">Are you still coming?</li>
+                  <li class="enc-message enc-message--sent">On my way.</li>
+                  <li class="enc-message enc-message--sent">Five minutes, promise.</li>
+                  <li class="enc-message-meta">Read 4:08 PM</li>
+                </ol>
+              </div>
+              <div class="enc-panel" style="--enc-panel-background: #232220">
+                <p class="enc-caption enc-caption--top-start">Overlay thread with custom sent tokens</p>
+                <ol class="enc-messages enc-messages--overlay" style="--enc-messages-x: 28px; --enc-messages-y: 120px; --enc-messages-width: 390px; --enc-message-sent-background: #2f5d8a; --enc-message-sent-ink: #f5f0e6; --enc-message-sent-outline: #1c3a57">
+                  <li class="enc-message enc-message--received" data-enc-effect="pop">Look outside.</li>
+                  <li class="enc-message enc-message--sent" data-enc-effect="pop" style="--enc-effect-delay: 0.2s">Wait—is that you by the gate?</li>
+                  <li class="enc-message enc-message--received" data-enc-effect="pop" style="--enc-effect-delay: 0.4s">Brought two coffees.</li>
+                </ol>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View texting HTML</summary><pre><code>&lt;div class=&quot;enc-panel&quot;&gt;
+  &lt;ol class=&quot;enc-messages&quot;&gt;
+    &lt;li class=&quot;enc-messages-header&quot;&gt;Emi&lt;/li&gt;
+    &lt;li class=&quot;enc-timestamp&quot;&gt;Today 4:07 PM&lt;/li&gt;
+    &lt;li class=&quot;enc-message enc-message--received&quot;&gt;Are you still coming?&lt;/li&gt;
+    &lt;li class=&quot;enc-message enc-message--sent&quot;&gt;On my way.&lt;/li&gt;
+    &lt;li class=&quot;enc-message enc-message--sent&quot;&gt;Five minutes, promise.&lt;/li&gt;
+    &lt;li class=&quot;enc-message-meta&quot;&gt;Read 4:08 PM&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;!-- Floating over panel artwork --&gt;
+&lt;ol class=&quot;enc-messages enc-messages--overlay&quot;
+    style=&quot;--enc-messages-x: 28px; --enc-messages-y: 120px; --enc-messages-width: 390px&quot;&gt;
+  &lt;li class=&quot;enc-message enc-message--received&quot; data-enc-effect=&quot;pop&quot;&gt;Look outside.&lt;/li&gt;
+  &lt;li class=&quot;enc-message enc-message--sent&quot; data-enc-effect=&quot;pop&quot; style=&quot;--enc-effect-delay: 0.2s&quot;&gt;Wait—is that you?&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+        <details><summary>View texting tokens</summary><pre><code>.enc-messages {
+  --enc-messages-size: 19px;
+  --enc-message-padding-block: 10px;
+  --enc-message-padding-inline: 16px;
+  --enc-messages-gap: 10px;
+  --enc-messages-padding: 20px;
+  --enc-message-radius: 18px;
+  --enc-message-tail-radius: 4px;
+  --enc-message-max-width: 78%;
+  /* Optional per-sender overrides: */
+  --enc-message-received-background: var(--enc-paper);
+  --enc-message-sent-background: var(--enc-parchment);
+  --enc-message-sent-ink: var(--enc-ink);
+}</code></pre></details>
+      </section>
+      <section class="lab-study" id="notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Sticky notes</h2>
+        <p><code>.enc-note</code> styles a short handwritten scrap with its own local <code>--enc-note-rotation</code> (using CSS <code>rotate</code> so it composes cleanly with <code>data-enc-effect</code>). Add <code>.enc-note--overlay</code> to pin it over panel artwork or a document, and <code>.enc-note--tape</code> for a translucent tape strip.</p>
+        <div class="enc-reader specimen-reader">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page enc-layout--columns-50-50" aria-label="Sticky note specimens" style="--enc-page-height: 460px; --enc-page-margin: 24px">
+              <div class="enc-panel" style="--enc-panel-background: #232220">
+                <p class="enc-caption enc-caption--top-start">Overlaid notes on a panel</p>
+                <aside class="enc-note enc-note--overlay enc-note--tape" style="--enc-note-x: 42px; --enc-note-y: 112px; --enc-note-width: 240px; --enc-note-rotation: -3deg">
+                  <p>Spare key is under the blue ceramic pot.</p>
+                  <p>— M.</p>
+                </aside>
+                <aside class="enc-note enc-note--overlay" style="--enc-note-x: 196px; --enc-note-y: 254px; --enc-note-width: 220px; --enc-note-rotation: 2.5deg; --enc-note-background: #d8e9f2">
+                  <p>Don't forget the ferry leaves at 07:15 sharp!</p>
+                </aside>
+              </div>
+              <div class="enc-panel enc-surface-parchment">
+                <div class="enc-document">
+                  <p>Station Log — October 14</p>
+                  <p>North gate sensors cleared at 06:40. Weather holding steady until dusk.</p>
+                </div>
+                <aside class="enc-note enc-note--overlay enc-note--tape" style="--enc-note-x: 184px; --enc-note-y: 230px; --enc-note-width: 230px; --enc-note-rotation: -2deg">
+                  <p>Check bay 3 before locking up tonight.</p>
+                </aside>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View sticky note HTML</summary><pre><code>&lt;aside class=&quot;enc-note enc-note--overlay enc-note--tape&quot;
+       style=&quot;--enc-note-x: 42px; --enc-note-y: 112px; --enc-note-width: 240px; --enc-note-rotation: -3deg&quot;&gt;
+  &lt;p&gt;Spare key is under the blue ceramic pot.&lt;/p&gt;
+  &lt;p&gt;— M.&lt;/p&gt;
+&lt;/aside&gt;</code></pre></details>
+        <details><summary>View sticky note tokens</summary><pre><code>.enc-note {
+  --enc-note-x: 0%;
+  --enc-note-y: 0%;
+  --enc-note-width: auto;
+  --enc-note-max-width: 280px;
+  --enc-note-padding: 18px 20px;
+  --enc-note-rotation: -1.5deg;
+  --enc-note-background: #f6e8a6;
+}</code></pre></details>
+      </section>
+      <section class="lab-study" id="email" aria-labelledby="email-heading">
+        <h2 id="email-heading">E-mail</h2>
+        <p><code>.enc-email</code> formats in-story e-mail correspondence using ordinary semantic HTML: a header with <code>.enc-email-subject</code> and a <code>&lt;dl class=&quot;enc-email-meta&quot;&gt;</code> grid, followed by <code>.enc-email-body</code>. Use <code>.enc-email--overlay</code> to float a message over a panel.</p>
+        <div class="enc-reader specimen-reader">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page enc-layout--columns-50-50" aria-label="E-mail specimens" style="--enc-page-height: 520px; --enc-page-margin: 24px">
+              <div class="enc-panel">
+                <article class="enc-email">
+                  <header class="enc-email-header">
+                    <p class="enc-email-subject">Re: Gate access codes</p>
+                    <dl class="enc-email-meta">
+                      <dt>From</dt><dd>mira@station4.local</dd>
+                      <dt>To</dt><dd>dispatch@station4.local</dd>
+                      <dt>Date</dt><dd class="enc-timestamp">Tue, 14 Oct · 08:12</dd>
+                    </dl>
+                  </header>
+                  <div class="enc-email-body">
+                    <p>The east lock cycled twice overnight without a badge scan.</p>
+                    <p>Hold the courier until we compare the terminal logs.</p>
+                  </div>
+                </article>
+              </div>
+              <div class="enc-panel" style="--enc-panel-background: #232220">
+                <p class="enc-caption enc-caption--top-start">Overlaid e-mail excerpt</p>
+                <article class="enc-email enc-email--overlay" style="--enc-email-x: 28px; --enc-email-y: 108px; --enc-email-width: 400px">
+                  <header class="enc-email-header">
+                    <p class="enc-email-subject">Shipment delayed</p>
+                    <dl class="enc-email-meta">
+                      <dt>From</dt><dd>harbor-ops@port.local</dd>
+                      <dt>Date</dt><dd class="enc-timestamp">09:44</dd>
+                    </dl>
+                  </header>
+                  <div class="enc-email-body">
+                    <p>Fog advisory on berth 7. Next docking window opens at 14:00.</p>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View e-mail HTML</summary><pre><code>&lt;article class=&quot;enc-email&quot;&gt;
+  &lt;header class=&quot;enc-email-header&quot;&gt;
+    &lt;p class=&quot;enc-email-subject&quot;&gt;Re: Gate access codes&lt;/p&gt;
+    &lt;dl class=&quot;enc-email-meta&quot;&gt;
+      &lt;dt&gt;From&lt;/dt&gt;&lt;dd&gt;mira@station4.local&lt;/dd&gt;
+      &lt;dt&gt;To&lt;/dt&gt;&lt;dd&gt;dispatch@station4.local&lt;/dd&gt;
+      &lt;dt&gt;Date&lt;/dt&gt;&lt;dd class=&quot;enc-timestamp&quot;&gt;Tue, 14 Oct · 08:12&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;enc-email-body&quot;&gt;
+    &lt;p&gt;The east lock cycled twice overnight without a badge scan.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></details>
+      </section>
+      <section class="lab-study" id="post" aria-labelledby="post-heading">
+        <h2 id="post-heading">Social posts</h2>
+        <p><code>.enc-post</code> renders a compact social feed card with author, monospace <code>.enc-post-handle</code>, right-aligned <code>.enc-timestamp</code>, body copy and footer engagement metadata. Combine with <code>.enc-post--overlay</code> and local tokens to float posts over artwork or style dark-mode feeds.</p>
+        <div class="enc-reader specimen-reader">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page enc-layout--columns-50-50" aria-label="Social post specimens" style="--enc-page-height: 460px; --enc-page-margin: 24px">
+              <div class="enc-panel" style="padding: 20px">
+                <article class="enc-post">
+                  <header class="enc-post-header">
+                    <span class="enc-post-author">Nadia K.</span>
+                    <span class="enc-post-handle">@nadiak_art</span>
+                    <time class="enc-timestamp">2m</time>
+                  </header>
+                  <div class="enc-post-body">
+                    <p>Rain finally broke over the harbor. Sketching from the ferry deck before the fog rolls back in.</p>
+                  </div>
+                  <footer class="enc-post-meta">
+                    <span>14 replies</span>
+                    <span>82 likes</span>
+                  </footer>
+                </article>
+              </div>
+              <div class="enc-panel" style="--enc-panel-background: #232220">
+                <p class="enc-caption enc-caption--top-start">Dark overlay post</p>
+                <article class="enc-post enc-post--overlay" style="--enc-post-x: 28px; --enc-post-y: 112px; --enc-post-width: 400px; --enc-post-background: #1b1c1f; --enc-post-ink: #f2ede4; --enc-post-outline: #5a5955">
+                  <header class="enc-post-header">
+                    <span class="enc-post-author">Transit Alert</span>
+                    <span class="enc-post-handle">@northline</span>
+                    <time class="enc-timestamp">Just now</time>
+                  </header>
+                  <div class="enc-post-body">
+                    <p>Signal check at East Junction complete. Express trains resuming normal headway.</p>
+                  </div>
+                  <footer class="enc-post-meta">
+                    <span>31 reposts</span>
+                    <span>109 likes</span>
+                  </footer>
+                </article>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View social post HTML</summary><pre><code>&lt;article class=&quot;enc-post&quot;&gt;
+  &lt;header class=&quot;enc-post-header&quot;&gt;
+    &lt;span class=&quot;enc-post-author&quot;&gt;Nadia K.&lt;/span&gt;
+    &lt;span class=&quot;enc-post-handle&quot;&gt;@nadiak_art&lt;/span&gt;
+    &lt;time class=&quot;enc-timestamp&quot;&gt;2m&lt;/time&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;enc-post-body&quot;&gt;
+    &lt;p&gt;Rain finally broke over the harbor.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;footer class=&quot;enc-post-meta&quot;&gt;
+    &lt;span&gt;14 replies&lt;/span&gt;
+    &lt;span&gt;82 likes&lt;/span&gt;
+  &lt;/footer&gt;
+&lt;/article&gt;</code></pre></details>
+      </section>
+      <h2 id="type-settings">Adapting a document to the book</h2>
+      <p>Set prose font and measure on a book or section. Each prose block resets the paragraph convention. In a comic the composition size and padding take over. Set document padding, radius and overlay limits directly on the corresponding component.</p>
+      <details><summary>Prose and heading settings</summary><pre><code>.enc-prose {
+  --enc-prose-font: var(--enc-font-prose);
+  --enc-prose-size: 19px;
+  --enc-prose-padding: 24px;
+  --enc-prose-leading: 1.65;
+  --enc-prose-measure: 65ch;
+  --enc-prose-h1-size: 2.5263em;
+  --enc-prose-h2-size: 1.4737em;
+  --enc-prose-composition-size: 38px;
+  --enc-prose-composition-padding: 48px;
+  --enc-paragraph-indent: 1.5em;
+  --enc-paragraph-gap: 0;
+}
+.enc-prose--columns {
+  --enc-prose-columns: 2;
+  --enc-prose-column-width: 28ch;
+  --enc-prose-column-gap: 48px;
+  --enc-prose-column-rule: 1px solid currentColor;
+}
+.enc-document {
+  --enc-document-padding: 1.5em;
+  --enc-document-size: 1.15em;
+}</code></pre></details>
+      <details><summary>Chat and message colors</summary><pre><code>.enc-messages {
+  --enc-messages-font: var(--enc-font-sans);
+  --enc-messages-leading: 1.35;
+  --enc-messages-max-width: 480px;
+  --enc-message-background: var(--enc-paper);
+  --enc-message-ink: var(--enc-ink);
+  --enc-message-border: 2px;
+  --enc-message-outline: var(--enc-ink);
+  --enc-message-received-ink: #102e34;
+  --enc-message-received-outline: #102e34;
+  --enc-message-meta-align: flex-end;
+}</code></pre></details>
+      <details><summary>Note, email and post examples</summary><pre><code>.enc-note {
+  --enc-note-font: var(--enc-font-handwritten);
+  --enc-note-size: 20px;
+  --enc-note-leading: 1.4;
+  --enc-note-ink: var(--enc-ink);
+  --enc-note-border: 1px solid var(--enc-stone);
+  --enc-note-shadow: 0 6px 14px rgb(0 0 0 / 22%);
+}
+.enc-email {
+  --enc-email-font: var(--enc-font-sans);
+  --enc-email-size: 19px;
+  --enc-email-leading: 1.45;
+  --enc-email-ink: var(--enc-ink);
+  --enc-email-background: var(--enc-paper);
+  --enc-email-border: 2px;
+  --enc-email-outline: var(--enc-ink);
+  --enc-email-max-width: 520px;
+  --enc-email-padding: 20px;
+  --enc-email-radius: 6px;
+}
+.enc-post {
+  --enc-post-font: var(--enc-font-sans);
+  --enc-post-size: 19px;
+  --enc-post-leading: 1.4;
+  --enc-post-max-width: 460px;
+  --enc-post-border: 2px;
+  --enc-post-padding: 18px 20px;
+  --enc-post-radius: 14px;
+}</code></pre></details>
+      <p><a href="../../">Return to the specimen book</a></p>
+    </main>
+    <footer>Enceinte 0.1.0 · Living specimens · Licensed MITNC-1.0</footer>
+    <script type="module" src="/scripts/main.ts"></script>
+  </body>
+</html>

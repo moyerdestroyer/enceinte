@@ -1,0 +1,49 @@
+@use '../tokens';
+
+.enc-book {
+  --enc-design-width: 1000px;
+  --enc-gutter: #{tokens.$gutter};
+  --enc-panel-border: 3px;
+  --enc-panel-radius: 0px;
+}
+
+@mixin defaults {
+  --enc-canvas-bg: #{tokens.$page-background};
+  --enc-graphite: #2c2a27;
+  --enc-stone: #494640;
+  --enc-paper: #f5f0e6;
+  --enc-parchment: #e6d7b5;
+  --enc-ink: #{tokens.$ink};
+  --enc-text: #eae5db;
+  --enc-muted: #a8a49c;
+  --enc-accent: #c5a36c;
+  --enc-font-lettering: 'DeevadHand', cursive;
+  --enc-font-prose: 'Alegreya', georgia, serif;
+  --enc-font-display: var(--enc-font-lettering);
+  --enc-font-handwritten: 'Kalam', cursive;
+  --enc-font-mono: 'IBM Plex Mono', monospace;
+  --enc-font-sans: 'IBM Plex Sans', sans-serif;
+  --enc-dialogue-size: 19px;
+  --enc-whisper-size: 15px;
+  --enc-shout-size: 24px;
+  --enc-caption-size: 17px;
+  --enc-annotation-size: 15px;
+  --enc-sfx-size: 96px;
+  --enc-display-size: 112px;
+  --enc-dialogue-leading: 1.12;
+  --enc-whisper-leading: 1.15;
+  --enc-shout-leading: 1.05;
+  --enc-caption-leading: 1.2;
+  --enc-annotation-leading: 1.25;
+  --enc-sfx-leading: 1;
+  --enc-display-leading: 1;
+}
+
+.enc-book,
+.enc-theme-ink {
+  @include defaults;
+
+  color-scheme: dark;
+  color: var(--enc-text);
+  background: var(--enc-canvas-bg);
+}

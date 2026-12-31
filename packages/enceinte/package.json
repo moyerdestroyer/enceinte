@@ -1,0 +1,108 @@
+{
+  "name": "enceinte",
+  "version": "0.1.0",
+  "description": "HTML-native composition and reading primitives for digital comics.",
+  "type": "module",
+  "author": "moyerdestroyer",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://moyerdestroyer.github.io/enceinte/",
+  "bugs": {
+    "url": "https://github.com/moyerdestroyer/enceinte/issues"
+  },
+  "keywords": [
+    "comics",
+    "digital-comics",
+    "webcomics",
+    "manga",
+    "html",
+    "css",
+    "scss",
+    "reader",
+    "lettering",
+    "speech-balloons"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moyerdestroyer/enceinte.git",
+    "directory": "packages/enceinte"
+  },
+  "files": [
+    "dist",
+    "integrations",
+    "scss",
+    "src/scss",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/enceinte.js",
+  "module": "./dist/enceinte.js",
+  "types": "./dist/api.d.ts",
+  "style": "./dist/enceinte.css",
+  "sass": "./scss/enceinte.scss",
+  "exports": {
+    ".": {
+      "types": "./dist/api.d.ts",
+      "sass": "./scss/enceinte.scss",
+      "import": "./dist/enceinte.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/enceinte.css"
+    },
+    "./lettering": {
+      "types": "./dist/lettering-api.d.ts",
+      "import": "./dist/lettering.js"
+    },
+    "./licenses/pretext/*": "./dist/licenses/pretext/*",
+    "./vite": {
+      "types": "./integrations/vite.d.mts",
+      "import": "./integrations/vite.mjs"
+    },
+    "./fonts.css": {
+      "types": "./dist/fonts.css.d.ts",
+      "default": "./dist/fonts.css"
+    },
+    "./fonts/*": "./dist/fonts/*",
+    "./scss/enceinte": {
+      "sass": "./scss/enceinte.scss",
+      "default": "./scss/enceinte.scss"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "peerDependencies": {
+    "vite": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "dev": "vite build --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@chenglou/pretext": "1.0.0",
+    "@types/node": "^24.0.0",
+    "sass": "1.108.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "enceinte-start": "./integrations/start.mjs"
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/gutters-shapes.scss">
+    <title>Gutters, spine margins, panel bleed and curved shapes fixture</title>
+  </head>
+  <body>
+    <h1>Gutters, spine margins, panel bleed and curved shapes fixture</h1>
+    <div class="enc-reader" id="ltr-spread-reader" data-enc-mode="spread" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-page-margin: 40px; --enc-page-margin-inner: 16px; --enc-page-margin-outer: 56px; --enc-gutter-inline: 12px; --enc-gutter-block: 36px">
+        <section class="enc-page enc-layout--grid-2x2" id="ltr-left" aria-label="LTR left page with anisotropic gutters and left bleed" style="--enc-page-height: 700px">
+          <div class="enc-panel enc-panel--bleed-left" id="grid-bleed-left" style="--enc-panel-area: a"><p class="enc-caption" style="--enc-caption-x: 64px; --enc-caption-y: 20px">Bleeds left</p></div>
+          <div class="enc-panel" id="grid-tr" style="--enc-panel-area: b"><p class="enc-caption" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Safe top-right</p></div>
+          <div class="enc-panel" id="grid-bl" style="--enc-panel-area: c"><p class="enc-caption" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Safe bottom-left</p></div>
+          <div class="enc-panel" id="grid-br" style="--enc-panel-area: d"><p class="enc-caption" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Safe bottom-right</p></div>
+        </section>
+
+        <section class="enc-page" id="ltr-right" aria-label="LTR right page with curved shapes and planar cuts bleed" style="--enc-page-height: 700px">
+          <div class="enc-band enc-layout--columns-50-50" id="curved-band" style="--enc-band-height: 280px">
+            <div class="enc-panel enc-panel--shape-circle" id="panel-circle" style="--enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 35%; --enc-caption-y: 42%">Circle</p>
+              <div class="enc-balloon enc-balloon--breakout" id="circle-breakout" style="--enc-balloon-x: 55%; --enc-balloon-y: 65%; --enc-balloon-width: 65%">Escapes circle <a href="#ltr-right">note</a></div>
+            </div>
+            <div class="enc-panel enc-panel--shape-rounded" id="panel-rounded" style="--enc-panel-radius: 36px; --enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Rounded 36px</p>
+            </div>
+          </div>
+
+          <div class="enc-band enc-layout--cuts" id="cuts-bleed-band" style="--enc-band-height: 304px; --enc-band-gap-before: 36px; --enc-cuts: 0% 140px, 100% 140px / 50% 140px, 50% 100%">
+            <div class="enc-panel enc-panel--bleed-right" id="cuts-bleed-right" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Cuts bleed right</p></div>
+            <div class="enc-panel enc-panel--shape-ellipse" id="cuts-bl" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Cuts bottom-left</p></div>
+            <div class="enc-panel" id="cuts-br" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Cuts bottom-right</p></div>
+          </div>
+        </section>
+
+        <section class="enc-spread" id="true-spread-shapes" aria-label="True spread with ellipse and custom inset" style="--enc-page-height: 500px">
+          <div class="enc-band enc-layout--columns-50-50" style="--enc-band-height: 420px">
+            <div class="enc-panel enc-panel--shape-ellipse" id="true-ellipse" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 38%; --enc-caption-y: 44%">Ellipse</p></div>
+            <div class="enc-panel enc-panel--shaped" id="true-inset" style="--enc-panel-shape: inset(12px round 28px 8px); --enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 32px; --enc-caption-y: 32px">Custom inset</p></div>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <div class="enc-reader" id="rtl-spread-reader" data-enc-mode="spread" data-enc-direction="rtl" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-page-margin: 32px; --enc-page-margin-inner: 14px; --enc-page-margin-outer: 52px">
+        <section class="enc-page enc-layout--columns-full" id="rtl-first-right" aria-label="RTL first page sits on right" style="--enc-page-height: 500px">
+          <div class="enc-panel" id="rtl-p1"><p class="enc-caption">RTL Page 1</p></div>
+        </section>
+        <section class="enc-page enc-layout--columns-full" id="rtl-second-left" aria-label="RTL second page sits on left" style="--enc-page-height: 500px">
+          <div class="enc-panel" id="rtl-p2"><p class="enc-caption">RTL Page 2</p></div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

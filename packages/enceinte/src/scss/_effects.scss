@@ -1,0 +1,438 @@
+// M4 stock effects, atmospheric overlays and scroll parallax.
+// Separate composition channels (translate, scale, opacity, filter, mask-image)
+// never overwrite authored .enc-art--layer transforms, .enc-panel rotations or
+// .enc-panel--shaped polygon clip-paths.
+
+// 1. Panel-clipped atmospheric overlays (.enc-effect + modifiers)
+.enc-effect {
+  --enc-atmosphere-opacity: 1;
+  --enc-atmosphere-speed: 1s;
+  --enc-atmosphere-angle: 104deg;
+  --enc-atmosphere-color: rgb(255 246 214 / 85%);
+  --enc-atmosphere-size: 8px;
+  --enc-atmosphere-mask: none;
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--enc-atmosphere-opacity);
+  mask-image: var(--enc-atmosphere-mask);
+}
+
+.enc-effect[data-enc-effect-paused] {
+  animation-play-state: paused;
+}
+
+.enc-effect--rain {
+  --enc-atmosphere-opacity: 0.56;
+  --enc-atmosphere-speed: 4.4s;
+
+  // Three seamless tapered-drop SVG depth planes sharing a -1/4 wind slant:
+  // light foreground streaks, soft midground drops, and delicate distant drizzle.
+  background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='440' viewBox='0 0 220 440'><defs><linearGradient id='g' x1='1' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23cfe2f7' stop-opacity='0'/><stop offset='72%' stop-color='%23e2effd' stop-opacity='0.65'/><stop offset='100%' stop-color='%23ffffff' stop-opacity='1'/></linearGradient></defs><g fill='url(%23g)'><path opacity='0.72' d='M34 24L20.2 75.8Q20.6 77.5 21.8 76.2Z'/><path opacity='0.62' d='M156 62L143.8 107.8Q144.1 109.5 145.2 108.2Z'/><path opacity='0.76' d='M88 152L73.2 207.8Q73.6 209.5 74.8 208.2Z'/><path opacity='0.64' d='M194 224L181.3 271.8Q181.6 273.5 182.7 272.2Z'/><path opacity='0.7' d='M46 296L31.7 349.8Q32.1 351.5 33.3 350.2Z'/><path opacity='0.66' d='M136 368L122.8 417.8Q123.1 419.5 124.2 418.2Z'/></g></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='360' viewBox='0 0 180 360'><defs><linearGradient id='g' x1='1' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23cfe2f7' stop-opacity='0'/><stop offset='72%' stop-color='%23e2effd' stop-opacity='0.65'/><stop offset='100%' stop-color='%23ffffff' stop-opacity='1'/></linearGradient></defs><g fill='url(%23g)'><path opacity='0.44' d='M22 18L12.9 51.9Q13.1 53.5 14.1 52.1Z'/><path opacity='0.36' d='M108 42L100 71.9Q100.1 73.5 101 72.1Z'/><path opacity='0.46' d='M164 96L154.4 131.9Q154.6 133.5 155.6 132.1Z'/><path opacity='0.4' d='M62 134L53.5 165.9Q53.6 167.5 54.5 166.1Z'/><path opacity='0.44' d='M138 188L128.9 221.9Q129.1 223.5 130.1 222.1Z'/><path opacity='0.38' d='M34 232L26 261.9Q26.1 263.5 27 262.1Z'/><path opacity='0.46' d='M98 276L88.4 311.9Q88.6 313.5 89.6 312.1Z'/><path opacity='0.4' d='M156 322L147.5 353.9Q147.6 355.5 148.5 354.1Z'/></g></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='280' viewBox='0 0 140 280'><defs><linearGradient id='g' x1='1' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23cfe2f7' stop-opacity='0'/><stop offset='72%' stop-color='%23e2effd' stop-opacity='0.65'/><stop offset='100%' stop-color='%23ffffff' stop-opacity='1'/></linearGradient></defs><g fill='url(%23g)'><path opacity='0.26' d='M16 14L10.6 33.9Q10.6 35.5 11.4 34.1Z'/><path opacity='0.22' d='M76 32L71.1 49.9Q71.1 51.5 71.9 50.1Z'/><path opacity='0.28' d='M122 68L116.1 89.9Q116.1 91.5 116.9 90.1Z'/><path opacity='0.22' d='M44 94L39.1 111.9Q39.1 113.5 39.9 112.1Z'/><path opacity='0.28' d='M98 128L92.1 149.9Q92.1 151.5 92.9 150.1Z'/><path opacity='0.24' d='M24 158L18.6 177.9Q18.6 179.5 19.4 178.1Z'/><path opacity='0.22' d='M82 188L77.1 205.9Q77.1 207.5 77.9 206.1Z'/><path opacity='0.28' d='M128 214L122.1 235.9Q122.1 237.5 122.9 236.1Z'/><path opacity='0.26' d='M52 238L46.6 257.9Q46.6 259.5 47.4 258.1Z'/><path opacity='0.24' d='M10 -20L4.6 -0.1Q4.6 1.5 5.4 0.1Z'/><path opacity='0.24' d='M10 260L4.6 279.9Q4.6 281.5 5.4 280.1Z'/></g></svg>");
+  background-size: 220px 440px, 180px 360px, 140px 280px;
+  animation: enc-atmosphere-rain var(--enc-atmosphere-speed) linear infinite;
+}
+
+.enc-effect--snow {
+  --enc-atmosphere-opacity: 0.72;
+  --enc-atmosphere-speed: 7s;
+
+  background-image:
+    radial-gradient(circle 2px at 18px 24px, rgb(255 255 255 / 88%), transparent 100%),
+    radial-gradient(circle 3px at 78px 64px, rgb(255 255 255 / 72%), transparent 100%),
+    radial-gradient(circle 1.5px at 132px 110px, rgb(255 255 255 / 80%), transparent 100%);
+  background-size: 160px 180px, 220px 240px, 140px 160px;
+  animation: enc-atmosphere-snow var(--enc-atmosphere-speed) linear infinite;
+}
+
+.enc-effect--motes {
+  --enc-atmosphere-opacity: 0.78;
+  --enc-atmosphere-speed: 8.5s;
+  --enc-atmosphere-color: rgb(255 246 206 / 88%);
+
+  background-image:
+    radial-gradient(circle 4px at 28px 48px, var(--enc-atmosphere-color), transparent 72%),
+    radial-gradient(circle 5px at 118px 136px, var(--enc-atmosphere-color), transparent 72%),
+    radial-gradient(circle 3px at 184px 72px, var(--enc-atmosphere-color), transparent 72%),
+    radial-gradient(circle 4.5px at 66px 192px, var(--enc-atmosphere-color), transparent 72%);
+  background-size: 220px 240px, 260px 280px, 200px 210px, 240px 260px;
+  animation: enc-atmosphere-motes var(--enc-atmosphere-speed) ease-in-out infinite alternate;
+}
+
+.enc-effect--sunbeams {
+  --enc-atmosphere-opacity: 0.56;
+  --enc-atmosphere-speed: 9s;
+  --enc-atmosphere-angle: 138deg;
+
+  background-image:
+    linear-gradient(
+      var(--enc-atmosphere-angle),
+      transparent 16%,
+      rgb(255 244 198 / 24%) 24%,
+      transparent 34%,
+      rgb(255 240 185 / 16%) 46%,
+      transparent 56%,
+      rgb(255 246 210 / 20%) 66%,
+      transparent 76%
+    );
+  background-size: 130% 130%;
+  mix-blend-mode: screen;
+  animation: enc-atmosphere-sunbeams var(--enc-atmosphere-speed) ease-in-out infinite alternate;
+}
+
+.enc-effect--mist {
+  --enc-atmosphere-opacity: 0.65;
+  --enc-atmosphere-speed: 12s;
+
+  background-image:
+    radial-gradient(ellipse 38% 28% at 24% 38%, rgb(244 250 255 / 26%), transparent 72%),
+    radial-gradient(ellipse 46% 32% at 68% 58%, rgb(244 250 255 / 22%), transparent 72%),
+    radial-gradient(ellipse 42% 30% at 44% 82%, rgb(244 250 255 / 28%), transparent 72%);
+  background-size: 130% 130%;
+  animation: enc-atmosphere-mist var(--enc-atmosphere-speed) ease-in-out infinite alternate;
+}
+
+.enc-effect--vignette {
+  --enc-atmosphere-opacity: 0.55;
+  --enc-atmosphere-color: rgb(14 12 10 / 85%);
+
+  background: radial-gradient(ellipse at center, transparent 52%, var(--enc-atmosphere-color) 100%);
+}
+
+.enc-effect--halftone {
+  --enc-atmosphere-opacity: 0.16;
+  --enc-atmosphere-color: var(--enc-ink);
+  --enc-atmosphere-size: 6px;
+
+  background-image: radial-gradient(var(--enc-atmosphere-color) 28%, transparent 32%);
+  background-size: var(--enc-atmosphere-size) var(--enc-atmosphere-size);
+}
+
+.enc-effect--lightning {
+  --enc-atmosphere-opacity: 0.28;
+  --enc-atmosphere-speed: 7.5s;
+  --enc-atmosphere-color: rgb(236 246 255 / 85%);
+
+  background: var(--enc-atmosphere-color);
+  mix-blend-mode: screen;
+  animation: enc-atmosphere-lightning var(--enc-atmosphere-speed) ease-in-out infinite;
+}
+
+.enc-effect--speed-lines {
+  --enc-atmosphere-opacity: 0.45;
+  --enc-atmosphere-speed: 0.9s;
+  --enc-atmosphere-mask: radial-gradient(ellipse 44% 52% at 50% 50%, rgb(0 0 0 / 22%) 0%, #000 100%);
+
+  background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'><defs><linearGradient id='s' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%23f5f0e6' stop-opacity='0'/><stop offset='55%' stop-color='%23f5f0e6' stop-opacity='0.85'/><stop offset='100%' stop-color='%23ffffff' stop-opacity='0'/></linearGradient></defs><g fill='url(%23s)'><path d='M8 14L268 12.5L268 15.5Z'/><path d='M70 36L314 35L314 37.5Z'/><path d='M0 62L210 60.2L210 63.8Z'/><path d='M110 88L320 87L320 89Z'/><path d='M24 114L286 112.2L286 115.8Z'/><path d='M84 142L308 141L308 143.5Z'/><path d='M12 166L242 164.5L242 167.5Z'/></g></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'><defs><linearGradient id='s2' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%23f5f0e6' stop-opacity='0'/><stop offset='60%' stop-color='%23f5f0e6' stop-opacity='0.55'/><stop offset='100%' stop-color='%23ffffff' stop-opacity='0'/></linearGradient></defs><g fill='url(%23s2)'><path d='M14 22L218 21L218 23Z'/><path d='M52 54L236 53.2L236 54.8Z'/><path d='M6 88L192 87L192 89Z'/><path d='M42 120L234 119L234 121Z'/></g></svg>");
+  background-size: 320px 180px, 240px 140px;
+  animation: enc-atmosphere-speed-lines var(--enc-atmosphere-speed) linear infinite;
+}
+
+.enc-effect--focus-lines {
+  --enc-atmosphere-opacity: 0.42;
+  --enc-atmosphere-speed: 1.8s;
+  --enc-atmosphere-color: rgb(245 240 230 / 82%);
+  --enc-atmosphere-mask: radial-gradient(ellipse 36% 36% at 50% 50%, transparent 0%, transparent 58%, #000 96%);
+
+  background-image:
+    repeating-conic-gradient(
+      from 3deg at 50% 50%,
+      var(--enc-atmosphere-color) 0deg 1.1deg,
+      transparent 1.1deg 11deg,
+      var(--enc-atmosphere-color) 11deg 11.6deg,
+      transparent 11.6deg 19deg
+    ),
+    repeating-conic-gradient(
+      from 9deg at 50% 50%,
+      var(--enc-atmosphere-color) 0deg 0.7deg,
+      transparent 0.7deg 13.5deg
+    );
+  animation: enc-atmosphere-focus-lines var(--enc-atmosphere-speed) ease-in-out infinite alternate;
+}
+
+// 2. Declarative viewport & stage reveal / impact effects ([data-enc-effect])
+// Elements stay 100% visible without JS or under reduced motion; only armed
+// elements waiting for their trigger carry [data-enc-effect-state='armed'].
+// Active rules use finite animations and opacity transitions without locking translate/scale/filter/opacity
+// to non-none values, so completed reveals leave zero stacking context and compose
+// cleanly with [data-enc-parallax] and .enc-effect (--enc-atmosphere-opacity).
+[data-enc-effect] {
+  --enc-effect-duration: 0.65s;
+  --enc-effect-delay: 0s;
+  --enc-effect-distance: 18px;
+  --enc-effect-intensity: 1;
+}
+
+[data-enc-effect-children] {
+  --enc-effect-stagger: 0s;
+}
+
+@media not print {
+  [data-enc-effect='fade'][data-enc-effect-state='armed'] {
+    opacity: 0;
+  }
+
+  [data-enc-effect='rise'][data-enc-effect-state='armed'] {
+    opacity: 0;
+    translate: 0 var(--enc-effect-distance);
+  }
+
+  // A reveal on the parallax layer starts relative to its current resting position.
+  [data-enc-effect='rise'][data-enc-effect-state='armed']:where([data-enc-parallax]) {
+    translate: var(--_enc-parallax-x) calc(var(--_enc-parallax-y) + var(--enc-effect-distance));
+  }
+
+  [data-enc-effect='pop'][data-enc-effect-state='armed'] {
+    opacity: 0;
+    scale: 0.86;
+  }
+
+  [data-enc-effect='flash'][data-enc-effect-state='armed'] {
+    opacity: 0;
+    filter: brightness(1.85);
+  }
+
+  [data-enc-effect='wipe'][data-enc-effect-state='armed'] {
+    mask-image: linear-gradient(90deg, #000 0 50%, transparent 50% 100%);
+    mask-size: 220% 100%;
+    mask-position: 100% 0;
+    mask-repeat: no-repeat;
+  }
+
+  [data-enc-effect='fade'][data-enc-effect-state='active'] {
+    transition:
+      opacity var(--enc-effect-duration) ease-out var(--enc-effect-delay),
+      var(--_enc-balloon-hover-transition, scale 0s);
+  }
+
+  // The animation contributes only the reveal offset. Parallax remains live
+  // throughout the delay and animation, and hover keeps its own transitions.
+  [data-enc-effect='rise'][data-enc-effect-state='active'] {
+    transition:
+      opacity var(--enc-effect-duration) ease-out var(--enc-effect-delay),
+      var(--_enc-balloon-hover-transition, scale 0s);
+    animation: enc-effect-rise var(--enc-effect-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--enc-effect-delay) backwards;
+    animation-composition: add;
+  }
+
+  [data-enc-effect='pop'][data-enc-effect-state='active'] {
+    animation: enc-effect-pop var(--enc-effect-duration) cubic-bezier(0.34, 1.4, 0.64, 1) var(--enc-effect-delay) backwards;
+  }
+
+  [data-enc-effect='flash'][data-enc-effect-state='active'] {
+    animation: enc-effect-flash var(--enc-effect-duration) ease-out var(--enc-effect-delay) backwards;
+  }
+
+  [data-enc-effect='wipe'][data-enc-effect-state='active'] {
+    mask-image: linear-gradient(90deg, #000 0 50%, transparent 50% 100%);
+    mask-size: 220% 100%;
+    mask-position: 0 0;
+    mask-repeat: no-repeat;
+    transition:
+      mask-position var(--enc-effect-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--enc-effect-delay),
+      var(--_enc-balloon-hover-transition, scale 0s);
+  }
+
+  [data-enc-effect='shake'][data-enc-effect-state='active'] {
+    animation: enc-effect-shake var(--enc-effect-duration) ease-out var(--enc-effect-delay) 1;
+    animation-composition: add;
+  }
+
+  // 3. Layered scroll parallax ([data-enc-parallax])
+  [data-enc-parallax] {
+    --enc-parallax-range: 64px;
+    --_enc-parallax-x: 0px;
+    --_enc-parallax-y: 0px;
+
+    translate: var(--_enc-parallax-x, 0) var(--_enc-parallax-y, 0);
+  }
+
+  [data-enc-parallax][data-enc-parallax-active] {
+    will-change: translate;
+  }
+}
+
+// 4. Reduced motion (OS preference or explicit reader.setMotion('reduced'))
+[data-enc-motion='reduced'] .enc-effect {
+  animation: none;
+}
+
+[data-enc-motion='reduced'] [data-enc-effect] {
+  animation: none;
+  transition: none;
+}
+
+[data-enc-motion='reduced'] [data-enc-parallax] {
+  translate: none;
+  will-change: auto;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .enc-effect {
+    animation: none;
+  }
+
+  [data-enc-effect] {
+    animation: none;
+    transition: none;
+  }
+
+  [data-enc-parallax] {
+    translate: none;
+    will-change: auto;
+  }
+}
+
+@keyframes enc-atmosphere-rain {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: -660px 2640px, -360px 1440px, -140px 560px;
+  }
+}
+
+@keyframes enc-atmosphere-snow {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 42px 180px, -32px 240px, 24px 160px;
+  }
+}
+
+@keyframes enc-atmosphere-motes {
+  from {
+    background-position: 0 18px, 12px 0, -10px 14px, 6px -12px;
+    opacity: calc(var(--enc-atmosphere-opacity) * 0.55);
+  }
+
+  to {
+    background-position: 18px -22px, -16px -26px, 20px -18px, -12px -28px;
+    opacity: var(--enc-atmosphere-opacity);
+  }
+}
+
+@keyframes enc-atmosphere-sunbeams {
+  from {
+    opacity: calc(var(--enc-atmosphere-opacity) * 0.72);
+    background-position: 0% 0%;
+  }
+
+  to {
+    opacity: var(--enc-atmosphere-opacity);
+    background-position: 100% 35%;
+  }
+}
+
+@keyframes enc-atmosphere-mist {
+  from {
+    opacity: calc(var(--enc-atmosphere-opacity) * 0.65);
+    background-position: 0% 100%;
+  }
+
+  to {
+    opacity: var(--enc-atmosphere-opacity);
+    background-position: 100% 0%;
+  }
+}
+
+@keyframes enc-atmosphere-lightning {
+  0%,
+  84%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+
+  86% {
+    opacity: var(--enc-atmosphere-opacity);
+  }
+
+  89% {
+    opacity: calc(var(--enc-atmosphere-opacity) * 0.35);
+  }
+}
+
+@keyframes enc-atmosphere-speed-lines {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: -640px 0, -480px 0;
+  }
+}
+
+@keyframes enc-atmosphere-focus-lines {
+  from {
+    opacity: calc(var(--enc-atmosphere-opacity) * 0.78);
+    scale: 1;
+  }
+
+  to {
+    opacity: var(--enc-atmosphere-opacity);
+    scale: 1.04;
+  }
+}
+
+@keyframes enc-effect-shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  18% {
+    translate: calc(-6px * var(--enc-effect-intensity)) calc(2px * var(--enc-effect-intensity));
+  }
+
+  36% {
+    translate: calc(5px * var(--enc-effect-intensity)) calc(-3px * var(--enc-effect-intensity));
+  }
+
+  54% {
+    translate: calc(-4px * var(--enc-effect-intensity)) calc(2px * var(--enc-effect-intensity));
+  }
+
+  74% {
+    translate: calc(3px * var(--enc-effect-intensity)) calc(-1px * var(--enc-effect-intensity));
+  }
+}
+
+@keyframes enc-effect-rise {
+  from {
+    translate: 0 var(--enc-effect-distance);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes enc-effect-pop {
+  from {
+    opacity: 0;
+    scale: 0.86;
+  }
+}
+
+@keyframes enc-effect-flash {
+  0% {
+    opacity: 0;
+    filter: brightness(1.85);
+  }
+
+  45% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/gallery/index.html",
+          "apps/docs/guides/getting-started/index.html",
+          "apps/docs/index.html"
+        ],
+        "createdAt": "2026-12-01T15:34:34.443Z",
+        "reason": "Agent: browser measurements on all three routes at 390px and 1440px confirm body 16px, h2 24px and h1 32–48px. The static HTML detector reports 16px for every role because styles are imported through scripts/main.ts; preserve the existing shared Sass hierarchy."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/editorial/index.html",
+          "apps/docs/labs/layout/index.html",
+          "apps/docs/labs/lettering/index.html",
+          "apps/docs/labs/motion/index.html",
+          "apps/docs/labs/reader/index.html",
+          "apps/docs/labs/theme/index.html"
+        ],
+        "createdAt": "2026-12-01T16:25:20.594Z",
+        "reason": "Agent: confirmed browser-computed interface hierarchy on all six lab routes is body 16px, section headings 24px and page titles 32–48px. The static HTML scanner does not resolve Sass imported through the Vite TypeScript entry; keep the established documentation hierarchy."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "fixture sans",
+        "files": [
+          "tests/visual/layouts.spec.ts"
+        ],
+        "createdAt": "2026-12-01T17:28:49.630Z",
+        "reason": "Agent: Playwright injects this local DejaVuSans alias only for deterministic geometry snapshots at 1000/600/400px; it is not a shipped publication font."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/reader/anatomy/index.html"
+        ],
+        "createdAt": "2026-12-01T22:42:02.575Z",
+        "reason": "Agent verified rendered styles: page heading 48px, section headings 24px, body 16px; specimen heading 28px and body 19px. Detector reports every heading as 16px because it does not resolve stylesheets imported by scripts/main.ts. Preserve the existing documented typography hierarchy."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/layout/rows/index.html"
+        ],
+        "createdAt": "2026-12-01T23:23:07.560Z",
+        "reason": "Agent: rendered browser measurements on the row study are body 16px, section headings 24px and page heading 48px. Static detector reports all roles at 16px because Sass is imported through scripts/main.ts. Preserve the established documentation hierarchy."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/layout/composition/index.html"
+        ],
+        "createdAt": "2026-12-01T23:58:46.569Z",
+        "reason": "Agent: browser verified body 16px, section headings 24px and title 48px on the annotated composition study. Static HTML detector incorrectly reports all roles as 16px because Sass is imported through scripts/main.ts. Preserve the existing documentation typography."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "fixtures/composition.html"
+        ],
+        "createdAt": "2026-12-02T01:28:14.609Z",
+        "reason": "agent: composition contract fixture is a geometry proof page, not designed reading chrome; same sanctioned pattern as other lab/fixture HTML ignores"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/lettering/appearance/index.html"
+        ],
+        "createdAt": "2026-12-02T13:05:55.862Z",
+        "reason": "Agent: browser-computed body/h2/h1 sizes are 16/24/48px at desktop and 16/24/32px at 390px. Static detection reports all roles as 16px because it does not resolve Sass imported through scripts/main.ts. Preserve the established docs typography."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/layout/formats/index.html"
+        ],
+        "createdAt": "2026-12-02T22:20:34.702Z",
+        "reason": "Agent verified computed browser sizes: h1 48px, h2 24px, body 16px. The static detector reports all three as 16px because it misses Sass loaded through the TypeScript entry. Preserve the existing docs hierarchy."
+      },
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/layout/index.html"
+        ],
+        "createdAt": "2026-12-04T16:45:28.976Z",
+        "reason": "Codex review: rewrote the newly added repetitive paragraph. Remaining matches describe optional CSS ratios and required sizing bounds in existing technical specimens, rather than manufactured rhetorical contrasts."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "test-results/tests-integration-starter--20626-upports-keyboard-page-turns-firefox/my-comic/index.html"
+        ],
+        "createdAt": "2026-12-23T12:38:20.763Z",
+        "reason": "Codex reviewed the Firefox starter render. The sharp 12% disc depicts the sun in the sunrise panel described in DESIGN.md."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "test-results/tests-integration-starter--20626-upports-keyboard-page-turns-firefox/my-comic/index.html"
+        ],
+        "createdAt": "2026-12-23T14:39:57.392Z",
+        "reason": "Codex verified both generated Firefox fixture pages at 375px. Buttons have 10px 16px padding, prose 24px, and the balloon deliberately scales its 15px 20px padding with the comic."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "apps/docs/labs/reader/index.html"
+        ],
+        "createdAt": "2026-12-23T17:26:16.164Z",
+        "reason": "Framework specimen: .enc-balloon (#f5f0e6 paper) and .enc-caption (#e6d7b5 parchment) supply opaque light backgrounds via enceinte/style.css over the #283754 panel gradient"
+      }
+    ]
+  },
+  "buildPath": "code"
+}

@@ -1,0 +1,15 @@
+@use 'enceinte/scss/enceinte';
+
+body {
+  margin: 0;
+  color: canvastext;
+  background: canvas;
+  font: 24px/2 monospace;
+}
+
+.host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1000px;
+  margin: auto;
+}

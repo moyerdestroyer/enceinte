@@ -1,0 +1,513 @@
+// The docs opening is an authored mixed-format story; fixed stages never
+// follow a responsive breakpoint while the prose bridges reflow naturally.
+.origin-jump {
+  max-width: none;
+  margin-block: 0 20px;
+  text-align: right;
+}
+
+.origin-opening {
+  margin: 0 0 56px;
+}
+
+.origin-reader {
+  --enc-page-gap: 0px;
+
+  scrollbar-color: #a8a49c #1d1c1a;
+}
+
+// Experimental window-scroll edge fade (Motion Lab study): each edge appears
+// only while more comic lies beyond it. The gradient dissolves into the dark
+// reader background and is masked to the reader column, since the surrounding
+// docs page is light.
+.origin-edge-fade {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 5;
+  width: min(100% - 40px, 1040px);
+  height: clamp(56px, 10vh, 120px);
+  margin-inline: auto;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+  background: linear-gradient(var(--origin-fade-angle, to bottom),
+    color-mix(in srgb, #111110 92%, transparent) 0%,
+    color-mix(in srgb, #111110 76%, transparent) 28%,
+    color-mix(in srgb, #111110 52%, transparent) 52%,
+    color-mix(in srgb, #111110 26%, transparent) 74%,
+    color-mix(in srgb, #111110 8%, transparent) 89%,
+    transparent 100%);
+}
+
+.origin-edge-fade--top {
+  --origin-fade-angle: to bottom;
+
+  inset-block-start: 0;
+}
+
+.origin-edge-fade--bottom {
+  --origin-fade-angle: to top;
+
+  inset-block-end: 0;
+}
+
+.origin-edge-fade--visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .origin-edge-fade {
+    transition: none;
+  }
+}
+
+@media print {
+  .origin-edge-fade {
+    display: none;
+  }
+}
+
+.origin-book {
+  --enc-page-margin: 24px;
+  --enc-panel-border: 4px;
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+// Scene 1: Storm and wall
+.origin-storm-panel {
+  --enc-panel-shape: polygon(0 0, 100% 0, 100% 94%, 94% 100%, 0 100%);
+}
+
+.origin-world {
+  --enc-caption-x: 48px;
+  --enc-caption-y: 48px;
+  --enc-caption-size: 32px;
+}
+
+.origin-told {
+  --enc-caption-x: 684px;
+  --enc-caption-y: 188px;
+}
+
+.origin-thunder {
+  --enc-sfx-x: 34px;
+  --enc-sfx-y: 332px;
+  --enc-sfx-size: 76px;
+  --enc-sfx-color: var(--enc-paper);
+  --enc-sfx-outline-width: 5px;
+  --enc-sfx-rotation: -12deg;
+}
+
+.origin-defiance {
+  --enc-balloon-x: 644px;
+  --enc-balloon-y: 344px;
+  --enc-balloon-tail-width: 18px;
+  --enc-balloon-tail-length: 28px;
+  --enc-balloon-tail-curve: -0.16;
+  --enc-lettering-size: 28px;
+}
+
+// Reflowing editorial prose interludes
+.origin-prose {
+  --enc-prose-padding: 36px;
+
+  padding-block: 44px;
+  border-block: 1px solid var(--enc-stone);
+}
+
+.origin-prose--stairs {
+  padding-block: 52px;
+  text-align: center;
+}
+
+.origin-prose--stairs p {
+  max-width: 34ch;
+  margin-inline: auto;
+  font-style: italic;
+}
+
+.origin-prose--closing {
+  padding-block: 56px;
+}
+
+.origin-prose--closing p {
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+// Scene 2 & 3: Motivation and climb
+.origin-crossing {
+  --enc-page-height: 864px;
+}
+
+.origin-passage {
+  --enc-band-height: 820px;
+}
+
+.origin-motivation-panel {
+  --enc-panel-x: 0px;
+  --enc-panel-y: 12px;
+  --enc-panel-width: 460px;
+  --enc-panel-height: 550px;
+  --enc-panel-shape: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+}
+
+.origin-motivation-art {
+  --enc-art-position: 50% 8%;
+  --enc-art-scale: 1.26;
+  --enc-art-rotation: -11deg;
+}
+
+.origin-curious {
+  --enc-balloon-x: 382px;
+  --enc-balloon-y: 182px;
+  --enc-balloon-tail-width: 16px;
+  --enc-balloon-tail-length: 26px;
+  --enc-balloon-tail-curve: 0.16;
+}
+
+.origin-resolve-panel {
+  --enc-panel-x: 484px;
+  --enc-panel-y: 64px;
+  --enc-panel-width: 468px;
+  --enc-panel-height: 744px;
+}
+
+.origin-resolve-art {
+  --enc-art-position: 62% 24%;
+  --enc-art-scale: 1.12;
+  --enc-art-rotation: -3.5deg;
+  --enc-art-origin: 55% 45%;
+}
+
+.origin-decision {
+  --enc-balloon-x: 42px;
+  --enc-balloon-y: 590px;
+  --enc-balloon-bridge-width: 22px;
+}
+
+// Scene 4: The Summit (4A ledge, 4B sitting, 4C overlapping silent reaction)
+.origin-summit {
+  --enc-page-height: 1536px;
+}
+
+.origin-ledge-panel {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 16px;
+  --enc-panel-width: 952px;
+  --enc-panel-height: 364px;
+}
+
+.origin-ledge-art {
+  --enc-art-position: 50% 42%;
+}
+
+.origin-nngh {
+  --enc-sfx-x: 244px;
+  --enc-sfx-y: 330px;
+  --enc-sfx-size: 78px;
+  --enc-sfx-color: #f4ebe0;
+  --enc-sfx-outline-width: 6px;
+  --enc-sfx-rotation: -8deg;
+}
+
+.origin-seat-panel {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 422px;
+  --enc-panel-width: 840px;
+  --enc-panel-height: 816px;
+}
+
+.origin-seat-art {
+  --enc-art-position: 50% 48%;
+}
+
+.origin-undignified {
+  --enc-balloon-x: 492px;
+  --enc-balloon-y: 472px;
+  --enc-balloon-tail-width: 18px;
+  --enc-balloon-tail-length: 30px;
+  --enc-balloon-tail-curve: 0.16;
+}
+
+.origin-gaze-panel {
+  --enc-panel-x: 528px;
+  --enc-panel-y: 1106px;
+  --enc-panel-width: 448px;
+  --enc-panel-height: 396px;
+  --enc-panel-border: 5px;
+  --enc-panel-border-color: #e8cfa0;
+
+  z-index: 10;
+  box-shadow: 0 18px 44px rgb(12 10 8 / 72%);
+}
+
+.origin-gaze-art {
+  --enc-art-position: 50% 40%;
+}
+
+// Scene 5: The Other Side (borderless full-width square centerpiece)
+.origin-valley {
+  --enc-page-margin: 0px;
+}
+
+.origin-valley-panel {
+  --enc-panel-border: 0px;
+  --enc-panel-background: transparent;
+}
+
+.origin-valley-art {
+  --enc-art-scale: 1.24;
+  --enc-parallax-range: 110px;
+}
+
+.origin-didnt {
+  --enc-caption-x: 56px;
+  --enc-caption-y: 862px;
+  --enc-caption-size: 38px;
+  --enc-effect-duration: 0.9s;
+  --enc-effect-delay: 0.55s;
+
+  padding: 14px 26px;
+  box-shadow: 0 10px 28px rgb(16 14 12 / 38%);
+}
+
+// Scene 6: The Discovery (6A meadow + butterflies + breakout foliage, 6B butterfly)
+.origin-discovery {
+  --enc-page-height: 1320px;
+}
+
+.origin-meadow-panel {
+  --enc-panel-x: 76px;
+  --enc-panel-y: 36px;
+  --enc-panel-width: 628px;
+  --enc-panel-height: 628px;
+}
+
+.origin-meadow-art {
+  --enc-art-position: 50% 50%;
+}
+
+.origin-meadow-foliage {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 2000;
+  width: 760px;
+  height: 700px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.origin-rustle {
+  --enc-sfx-x: 274px;
+  --enc-sfx-y: 596px;
+  --enc-sfx-size: 36px;
+  --enc-sfx-color: #fbf5e6;
+  --enc-sfx-font: var(--enc-font-handwritten);
+  --enc-sfx-outline-width: 4px;
+  --enc-sfx-rotation: -6deg;
+  --enc-lettering-case: none;
+
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.origin-butterfly-panel {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 726px;
+  --enc-panel-width: 952px;
+  --enc-panel-height: 551px;
+  --enc-panel-border-color: #f3dfad;
+}
+
+.origin-butterfly-art {
+  --enc-art-position: 50% 50%;
+}
+
+.origin-hello {
+  --enc-balloon-x: 660px;
+  --enc-balloon-y: 760px;
+  --enc-balloon-tail-width: 16px;
+  --enc-balloon-tail-length: 28px;
+  --enc-balloon-tail-curve: 0.15;
+}
+
+// Closing colophon
+.origin-finale {
+  --enc-page-height: 332px;
+}
+
+.origin-colophon {
+  --enc-panel-x: 60px;
+  --enc-panel-y: 44px;
+  --enc-panel-width: 880px;
+  --enc-panel-height: 240px;
+  --enc-panel-rotation: -1.5deg;
+  --enc-panel-background: var(--enc-parchment);
+  --enc-panel-border-color: var(--enc-ink);
+}
+
+.origin-title {
+  position: absolute;
+  top: 76px;
+  left: 44px;
+  margin: 0;
+  color: var(--enc-ink);
+  font-size: 88px;
+  line-height: 1;
+}
+
+.origin-promise {
+  --enc-balloon-x: 52%;
+  --enc-balloon-y: 54%;
+  --enc-balloon-width: 50%;
+  --enc-balloon-radius: 26px;
+  --enc-lettering-size: 26px;
+}
+
+// Scene 4B token override for fading rain across the clearing sky
+.origin-rain-fading {
+  --enc-atmosphere-opacity: 0.26;
+  --enc-atmosphere-speed: 6.4s;
+  --enc-atmosphere-mask: linear-gradient(102deg, rgb(0 0 0 / 85%) 0%, rgb(0 0 0 / 35%) 48%, transparent 82%);
+}
+
+// Scene 6A story-specific foreground butterflies (drawn SVG props)
+.origin-butterflies {
+  position: absolute;
+  top: 24px;
+  left: 60px;
+  z-index: 2500;
+  width: 890px;
+  height: 650px;
+  pointer-events: none;
+}
+
+.origin-butterfly-fly {
+  position: absolute;
+  width: 44px;
+  height: 36px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgb(20 18 14 / 24%));
+}
+
+.origin-butterfly-fly--1 {
+  top: 210px;
+  left: 418px;
+  width: 48px;
+  height: 40px;
+  animation: origin-butterfly-path-1 11s ease-in-out infinite alternate;
+}
+
+.origin-butterfly-fly--2 {
+  top: 344px;
+  left: 618px;
+  width: 40px;
+  height: 33px;
+  animation: origin-butterfly-path-2 9.5s ease-in-out infinite alternate;
+}
+
+.origin-butterfly-fly--3 {
+  top: 122px;
+  left: 724px;
+  width: 44px;
+  height: 36px;
+  animation: origin-butterfly-path-3 13s ease-in-out infinite alternate;
+}
+
+.origin-wing {
+  transform-box: fill-box;
+  animation: origin-wing-flap 0.42s ease-in-out infinite alternate;
+}
+
+.origin-wing--left {
+  transform-origin: 100% 50%;
+}
+
+.origin-wing--right {
+  transform-origin: 0% 50%;
+}
+
+[data-enc-motion='reduced'] :is(.origin-butterfly-fly, .origin-wing) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .origin-butterfly-fly,
+  .origin-wing {
+    animation: none;
+  }
+}
+
+@keyframes origin-butterfly-path-1 {
+  0% {
+    translate: -18px 16px;
+    rotate: -10deg;
+  }
+
+  50% {
+    translate: 44px -26px;
+    rotate: 8deg;
+  }
+
+  100% {
+    translate: 112px 10px;
+    rotate: -6deg;
+  }
+}
+
+@keyframes origin-butterfly-path-2 {
+  0% {
+    translate: -46px 24px;
+    rotate: 12deg;
+  }
+
+  50% {
+    translate: 18px -20px;
+    rotate: -9deg;
+  }
+
+  100% {
+    translate: 72px 26px;
+    rotate: 6deg;
+  }
+}
+
+@keyframes origin-butterfly-path-3 {
+  0% {
+    translate: 12px -10px;
+    rotate: -12deg;
+  }
+
+  50% {
+    translate: -54px 36px;
+    rotate: 10deg;
+  }
+
+  100% {
+    translate: 28px 64px;
+    rotate: -5deg;
+  }
+}
+
+@keyframes origin-wing-flap {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.32);
+  }
+}
+
+.origin-opening figcaption {
+  margin-block-start: 16px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.origin-source {
+  margin-block: 0 48px;
+}

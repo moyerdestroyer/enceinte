@@ -1,0 +1,192 @@
+// M0 geometry: freeform placement, panel transforms, shapes, masks and
+// breakout layer bands. Shapes use one --enc-panel-shape geometry for both
+// the CSS mask and the enhanced SVG frame; rectangular panels need no
+// enhancement.
+.enc-page,
+.enc-spread {
+  isolation: isolate;
+}
+
+.enc-band--safe {
+  position: absolute;
+  inset:
+    var(--_enc-stage-pad-top, 0)
+    var(--_enc-stage-pad-right, 0)
+    var(--_enc-stage-pad-bottom, 0)
+    var(--_enc-stage-pad-left, 0);
+}
+
+.enc-panel--clip {
+  overflow: clip;
+}
+
+.enc-band--absolute {
+  --enc-band-z: auto;
+
+  position: absolute;
+  inset-inline-start: var(--enc-band-x, 0);
+  inset-block-start: var(--enc-band-y, 0);
+  z-index: var(--enc-band-z);
+}
+
+.enc-panel--absolute {
+  --enc-panel-z: auto;
+
+  position: absolute;
+  inset-inline-start: var(--enc-panel-x, 0);
+  inset-block-start: var(--enc-panel-y, 0);
+  z-index: var(--enc-panel-z);
+}
+
+.enc-panel--full {
+  --enc-panel-z: auto;
+
+  position: absolute;
+  inset: 0;
+  z-index: var(--enc-panel-z);
+  width: 100%;
+  height: 100%;
+}
+
+.enc-panel--inset {
+  --enc-panel-z: 2;
+
+  position: absolute;
+  inset-inline-start: var(--enc-panel-x, 0);
+  inset-block-start: var(--enc-panel-y, 0);
+  z-index: var(--enc-panel-z);
+  clip-path: var(--enc-panel-shape);
+  outline: var(--enc-panel-inset-halo, 4px) solid var(--enc-panel-inset-halo-color, var(--enc-canvas-bg));
+  box-shadow: var(--enc-panel-inset-shadow, 0 8px 20px rgb(0 0 0 / 32%));
+}
+
+.enc-panel--shaped {
+  clip-path: var(--enc-panel-shape);
+}
+
+.enc-panel--shape-circle {
+  --enc-panel-shape: circle(closest-side at 50% 50%);
+
+  clip-path: var(--enc-panel-shape);
+}
+
+.enc-panel--shape-ellipse {
+  --enc-panel-shape: ellipse(50% 50% at 50% 50%);
+
+  clip-path: var(--enc-panel-shape);
+}
+
+.enc-panel--shape-rounded {
+  --enc-panel-radius: 24px;
+  --enc-panel-shape: inset(0 round var(--enc-panel-radius));
+
+  clip-path: var(--enc-panel-shape);
+}
+
+.enc-art-frame {
+  --enc-art-x: 0%;
+  --enc-art-y: 0%;
+  --enc-art-width: 100%;
+  --enc-art-height: 100%;
+
+  position: absolute;
+  inset-inline-start: var(--enc-art-x);
+  inset-block-start: var(--enc-art-y);
+  width: var(--enc-art-width);
+  height: var(--enc-art-height);
+  overflow: hidden;
+}
+
+// Enhanced frame for shaped panels. The stroke is doubled because the
+// panel's own clip-path masks its outer half against the same geometry.
+.enc-panel-frame {
+  position: absolute;
+
+  // clip-path uses the border box; absolute children use the padding box.
+  // Expand the SVG back to the border box so both use identical coordinates.
+  inset: calc(-1 * var(--enc-panel-border, 3px));
+  z-index: 1;
+  width: calc(100% + 2 * var(--enc-panel-border, 3px));
+  height: calc(100% + 2 * var(--enc-panel-border, 3px));
+  pointer-events: none;
+}
+
+.enc-panel-frame path {
+  fill: none;
+  stroke: var(--enc-panel-border-color, var(--enc-ink));
+  stroke-width: calc(var(--enc-panel-border, 3px) * 2);
+}
+
+// Unclipped SVG halo and drop-shadow backdrop generated behind shaped .enc-panel--inset panels
+// (whose own CSS clip-path would otherwise clip CSS outline and box-shadow).
+.enc-panel-halo {
+  position: absolute;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--_enc-halo-color, var(--enc-canvas-bg));
+  stroke: var(--_enc-halo-color, var(--enc-canvas-bg));
+  stroke-width: var(--_enc-halo-stroke, 8px);
+  stroke-linejoin: round;
+  filter: var(--_enc-halo-filter, none);
+}
+
+// Generated SVG zoom callout connecting a target region to an inset panel.
+// Fallbacks live on the painted SVG primitives so --enc-zoom-* tokens set on
+// the book, page, target panel or inset panel CSS rules inherit cleanly.
+.enc-zoom-callout {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.enc-zoom-callout :where(.enc-zoom-cone) {
+  fill: var(--enc-zoom-fill, rgb(255 255 255 / 14%));
+  stroke: none;
+}
+
+.enc-zoom-callout :where(.enc-zoom-line, .enc-zoom-target) {
+  fill: none;
+  stroke: var(--enc-zoom-stroke, var(--enc-panel-border-color, var(--enc-ink)));
+  stroke-width: var(--enc-zoom-width, 2.5px);
+  stroke-dasharray: var(--enc-zoom-dash, none);
+}
+
+// Layer bands: stage art 0, panel groups auto, foreground 2000,
+// lettering 3000. Breakout is additive: it re-bands an element without
+// changing placement mode or coordinates.
+.enc-art--breakout {
+  z-index: 2000;
+}
+
+.enc-balloon--breakout {
+  z-index: 3000;
+}
+
+// Page-level lettering joins the lettering band alongside breakouts.
+:where(.enc-page) > .enc-balloon-group,
+:where(.enc-spread) > .enc-balloon-group,
+:where(.enc-page) > .enc-balloon,
+:where(.enc-spread) > .enc-balloon,
+.enc-page > .enc-caption,
+.enc-spread > .enc-caption,
+.enc-page > .enc-sfx,
+.enc-spread > .enc-sfx {
+  z-index: 3000;
+}
+
+// Decorative reference marker for data-enc-ref points. The reader positions
+// it in stage space; it carries no narrative content.
+.enc-anchor {
+  position: absolute;
+  z-index: 3000;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--enc-accent);
+}

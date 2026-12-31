@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Isolated specimen consumer</title>
+  <body>
+    <script type="module">
+      import 'enceinte/style.css';
+      import { createReader } from 'enceinte';
+      window.mountedReaders = [];
+      window.mount = () => {
+        window.mountedReaders.forEach((reader) => reader.destroy());
+        window.mountedReaders = [...document.querySelectorAll('.enc-reader')].map((root) => createReader(root));
+        return window.mountedReaders[0];
+      };
+    </script>
+  </body>
+</html>

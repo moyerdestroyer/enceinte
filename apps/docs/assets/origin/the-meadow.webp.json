@@ -1,0 +1,17 @@
+{
+  "prompt": "Origin: User supplied G0yMkb-workflow3833v1-2-ZVGP1216P.png at the repository root on 2026-12-03 for the extended Enceinte docs opening comic (replacing earlier brown-boot meadow derivative for black-boot continuity). Artist, model and generation prompt not supplied. Converted at original 1024x1024 dimensions with ffmpeg libwebp quality 86, compression_level 6. User-authorized docs presentation; no broad reuse license granted.",
+  "createdAt": "2026-12-03T20:45:18.508Z",
+  "output_sha256": "6ce3fad1051fe5353f7299bdd7183cef11c68196e458ea03d71ec22a352e408d",
+  "origin": "User supplied at repository root for the extended Enceinte documentation opening comic on 2026-12-03.",
+  "source_file": "G0yMkb-workflow3833v1-2-ZVGP1216P.png",
+  "source_sha256": "70d82e394fa8cf1d56b776acd79804f8d60278a3d56f04d5af971607b485c151",
+  "source_dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "artist": "Not supplied",
+  "generation_model": "Not supplied",
+  "generation_prompt": "Not supplied; no generation was performed for this task.",
+  "permission": "Created by moyerdestroyer for the Enceinte docs origin comic and released under MITNC-1.0 (SPDX-License-Identifier: LicenseRef-MITNC-1.0).",
+  "conversion": "ffmpeg libwebp, quality 86, compression_level 6, original 1024x1024 dimensions; no content edits."
+}

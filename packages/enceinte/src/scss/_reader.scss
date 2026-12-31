@@ -1,0 +1,121 @@
+.enc-reader {
+  --enc-reader-bg: #111110;
+  --enc-page-gap: 24px;
+  --enc-spread-gap: 0px;
+
+  min-width: 0;
+  overflow: auto;
+  background: var(--enc-reader-bg);
+}
+
+.enc-reader--endless {
+  --enc-page-gap: 0px;
+}
+
+.enc-reader .enc-page,
+.enc-reader .enc-spread {
+  margin-inline: auto;
+  margin-block-end: var(--enc-page-gap);
+}
+
+[data-enc-enhanced] .enc-stage-slot {
+  position: relative;
+  margin-inline: auto;
+  margin-block-end: var(--enc-page-gap);
+}
+
+.enc-prose[data-enc-hidden],
+.enc-stage-slot[data-enc-hidden] {
+  display: none;
+}
+
+.enc-spread-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--enc-spread-gap);
+  margin-block-end: var(--enc-page-gap);
+}
+
+.enc-spread-row > .enc-stage-slot {
+  flex: none;
+  margin: 0;
+}
+
+[data-enc-mode='page'] .enc-stage-slot,
+[data-enc-mode='spread'] .enc-stage-slot,
+[data-enc-mode='panel'] .enc-stage-slot,
+[data-enc-mode='spread'] .enc-spread-row {
+  margin-block-end: 0;
+}
+
+[data-enc-enhanced] .enc-stage-slot > :where(.enc-page, .enc-spread) {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+}
+
+@media not print {
+  [data-enc-mode='panel'] .enc-stage-slot {
+    overflow: hidden;
+  }
+}
+
+[data-enc-mode='panel'] .enc-page,
+[data-enc-mode='panel'] .enc-spread {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-enc-motion='reduced'] .enc-page,
+[data-enc-motion='reduced'] .enc-spread {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enc-mode='panel'] .enc-page,
+  [data-enc-mode='panel'] .enc-spread {
+    transition: none;
+  }
+}
+
+@media print {
+  .enc-reader {
+    /* stylelint-disable declaration-no-important -- Release screen scrollports with inline host sizing for print. */
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    /* stylelint-enable declaration-no-important */
+  }
+
+  .enc-prose[data-enc-hidden],
+  .enc-stage-slot[data-enc-hidden] {
+    display: block;
+  }
+
+  .enc-spread-row {
+    display: block;
+  }
+
+  [data-enc-enhanced] .enc-stage-slot {
+    /* stylelint-disable-next-line declaration-no-important -- Print must override the reader's inline scaled width. */
+    width: auto !important;
+    /* stylelint-disable-next-line declaration-no-important -- Print must override the reader's inline scaled height. */
+    height: auto !important;
+    container-type: inline-size;
+    break-inside: avoid;
+  }
+
+  [data-enc-enhanced] .enc-stage-slot > :where(.enc-page, .enc-spread) {
+    position: relative;
+    /* stylelint-disable-next-line declaration-no-important -- Print must remove the reader's inline scale transform. */
+    transform: none !important;
+    transition: none;
+    zoom: min(1, tan(atan2(100cqw, var(--enc-design-width))));
+  }
+
+  [data-enc-enhanced] .enc-stage-slot > :where(.enc-spread) {
+    zoom: min(1, tan(atan2(50cqw, var(--enc-design-width))));
+  }
+}

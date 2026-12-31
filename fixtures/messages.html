@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/messages.scss">
+    <title>Texting and message thread fixture</title>
+  </head>
+  <body>
+    <h1>Texting and message thread fixture</h1>
+    <div class="enc-reader" id="messages-reader" style="width: 1000px">
+      <article class="enc-book enc-theme-ink" lang="en" style="--enc-design-width: 1000px">
+        <section class="enc-page enc-layout--columns-50-50" id="messages-stage" aria-label="Texting panels" style="--enc-page-height: 760px">
+          <div class="enc-panel" id="panel-phone">
+            <ol class="enc-messages" id="thread-phone">
+              <li class="enc-messages-header" id="phone-header">Emi</li>
+              <li class="enc-timestamp" id="phone-timestamp">Today 4:07 PM</li>
+              <li class="enc-message enc-message--received" id="phone-received">Are you still coming?</li>
+              <li class="enc-message enc-message--sent" id="phone-sent">On my way. Five minutes.</li>
+              <li class="enc-message-meta" id="phone-meta">Read 4:08 PM</li>
+            </ol>
+          </div>
+          <div class="enc-panel" id="panel-overlay">
+            <ol class="enc-messages enc-messages--overlay" id="thread-overlay"
+                style="--enc-messages-x: 40px; --enc-messages-y: 80px; --enc-messages-width: 380px; --enc-message-sent-background: #2f5d8a; --enc-message-sent-ink: #f5f0e6">
+              <li class="enc-message enc-message--received" id="overlay-received">Look outside.</li>
+              <li class="enc-message enc-message--sent" id="overlay-sent" data-enc-effect="pop">Already there.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="enc-page" id="rtl-stage" dir="rtl" aria-label="RTL texting panel" style="--enc-page-height: 400px">
+          <div class="enc-panel" id="panel-rtl" style="--enc-panel-height: 360px">
+            <ol class="enc-messages" id="thread-rtl">
+              <li class="enc-message enc-message--received" id="rtl-received">Reached the station.</li>
+              <li class="enc-message enc-message--sent" id="rtl-sent">Wait by the north gate.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="enc-prose enc-prose--novel" id="prose-stage" aria-label="Prose with embedded messages">
+          <p>The phone buzzed twice on the table.</p>
+          <ol class="enc-messages" id="thread-prose">
+            <li class="enc-timestamp">4:12 PM</li>
+            <li class="enc-message enc-message--received" id="prose-received"><p>Left the key under the mat.</p></li>
+            <li class="enc-message enc-message--sent" id="prose-sent"><p>Got it, thanks.</p></li>
+          </ol>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+.art-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 28px;
+  margin-block: 24px 40px;
+}
+
+.art-study-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.art-study-figure figcaption {
+  margin-block-start: 12px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.art-study-reader {
+  --enc-page-gap: 0px;
+
+  scrollbar-color: #59687b #e7eefb;
+}
+
+.art-study-book {
+  --enc-page-margin: 60px;
+  --enc-panel-border: 4px;
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.art-study-page {
+  --enc-page-height: 700px;
+}
+
+.art-study-panel {
+  --enc-panel-background: var(--enc-graphite);
+}
+
+.art-study-target {
+  --enc-art-rotation: -8deg;
+  --enc-art-scale: 1.15;
+}
+
+.art-origin-marker {
+  position: absolute;
+  inset-inline-start: var(--art-marker-x, 50%);
+  inset-block-start: var(--art-marker-y, 50%);
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  pointer-events: none;
+  border: 3px solid #c5a36c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(17 17 16 / 75%);
+}
+
+.art-study-caption {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+}
+
+.art-study-balloon {
+  --enc-balloon-x: 560px;
+  --enc-balloon-y: 420px;
+  --enc-balloon-width: 290px;
+}
+
+.art-study-controls {
+  display: grid;
+  gap: 14px;
+  margin-block: 0;
+}
+
+.art-study-controls label {
+  gap: 6px;
+}
+
+.art-study-controls :where(input[type='range'], select) {
+  width: 100%;
+}
+
+.art-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.art-presets button {
+  padding: 6px 10px;
+  font-size: 0.875rem;
+}
+
+.art-mirror-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.art-study-controls .art-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.art-study-status {
+  margin-block: 16px 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+}
+
+.art-compare-reader {
+  margin-block: 24px;
+}
+
+.art-compare-book {
+  --enc-page-margin: 32px;
+  --enc-gutter: 24px;
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.art-compare-page {
+  --enc-page-height: 700px;
+}
+
+.art-compare-polygon {
+  --enc-panel-shape: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+}
+
+.art-compare-caption {
+  --enc-caption-x: 20px;
+  --enc-caption-y: 20px;
+  --enc-caption-width: calc(100% - 40px);
+}
+
+@media (width <= 860px) {
+  .art-study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

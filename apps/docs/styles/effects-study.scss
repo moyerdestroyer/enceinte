@@ -1,0 +1,250 @@
+.fx-study-reader {
+  margin-block: 24px 32px;
+}
+
+.fx-study-book {
+  --enc-page-margin: 24px;
+}
+
+.fx-study-stage {
+  --enc-page-height: 760px;
+}
+
+.fx-study-hero {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 24px;
+  --enc-panel-width: 952px;
+  --enc-panel-height: 412px;
+  --enc-panel-background: #202632;
+}
+
+.fx-study-backdrop {
+  --enc-art-scale: 1.12;
+  --enc-parallax-range: 42px;
+
+  background:
+    radial-gradient(circle at 24% 26%, rgb(245 206 128 / 38%), transparent 46%),
+    linear-gradient(180deg, #273447 0%, #3d4f5f 55%, #23282e 100%);
+}
+
+.fx-study-caption {
+  --enc-caption-x: 36px;
+  --enc-caption-y: 36px;
+}
+
+.fx-study-balloon {
+  --enc-balloon-x: 560px;
+  --enc-balloon-y: 132px;
+  --enc-balloon-width: 310px;
+  --enc-balloon-tail-length: 30px;
+  --enc-balloon-tail-width: 18px;
+}
+
+.fx-study-sfx {
+  --enc-sfx-x: 68px;
+  --enc-sfx-y: 256px;
+  --enc-sfx-size: 74px;
+  --enc-sfx-color: #f6efe2;
+  --enc-sfx-outline-width: 5px;
+  --enc-sfx-rotation: -8deg;
+}
+
+.fx-study-side {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 464px;
+  --enc-panel-width: 464px;
+  --enc-panel-height: 272px;
+  --enc-panel-background: #2f3b32;
+}
+
+.fx-study-side-b {
+  --enc-panel-x: 512px;
+  --enc-panel-y: 464px;
+  --enc-panel-width: 464px;
+  --enc-panel-height: 272px;
+  --enc-panel-background: #41372c;
+}
+
+.fx-study-note {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+  --enc-caption-width: 400px;
+}
+
+.px-study-reader {
+  margin-block: 24px 32px;
+}
+
+.px-study-book {
+  --enc-page-margin: 24px;
+  --px-study-range: 96px;
+  --px-pan-range: 230px;
+}
+
+.px-layer {
+  --enc-parallax-range: var(--px-study-range, 96px);
+}
+
+.px-pan-layer {
+  --enc-parallax-range: var(--px-pan-range, 230px);
+}
+
+.px-study-stage {
+  --enc-page-height: 796px;
+}
+
+.px-study-diorama {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 24px;
+  --enc-panel-width: 952px;
+  --enc-panel-height: 480px;
+  --enc-panel-background: #19263c;
+}
+
+.px-layer--sky {
+  --enc-art-y: -32%;
+  --enc-art-height: 164%;
+}
+
+.px-layer--far {
+  --enc-art-y: -22%;
+  --enc-art-height: 144%;
+}
+
+.px-layer--mid {
+  --enc-art-y: -12%;
+  --enc-art-height: 124%;
+}
+
+.px-layer--near {
+  --enc-art-y: -15%;
+  --enc-art-height: 130%;
+}
+
+.px-layer--fore {
+  --enc-art-y: -28%;
+  --enc-art-height: 156%;
+}
+
+.px-study-caption {
+  --enc-caption-x: 34px;
+  --enc-caption-y: 30px;
+}
+
+.px-study-pan {
+  --enc-panel-x: 24px;
+  --enc-panel-y: 528px;
+  --enc-panel-width: 952px;
+  --enc-panel-height: 244px;
+  --enc-panel-background: #223146;
+}
+
+.px-pan-layer--bg {
+  --enc-art-x: -22%;
+  --enc-art-width: 144%;
+}
+
+.px-pan-layer--fg {
+  --enc-art-x: -36%;
+  --enc-art-width: 172%;
+}
+
+.px-pan-caption {
+  --enc-caption-x: 34px;
+  --enc-caption-y: 24px;
+}
+
+.ef-study-frame {
+  --lab-fade-size: 72px;
+
+  position: relative;
+  margin-block: 24px 32px;
+}
+
+.ef-study-reader {
+  height: 560px;
+}
+
+.ef-study-book {
+  --enc-page-margin: 24px;
+}
+
+.ef-study-page {
+  --enc-page-height: 640px;
+}
+
+.ef-study-panel {
+  --enc-panel-height: 592px;
+  --enc-panel-background: #26303e;
+}
+
+.ef-study-panel--b {
+  --enc-panel-background: #3a3040;
+}
+
+.ef-study-panel--c {
+  --enc-panel-background: #2e3b33;
+}
+
+.ef-study-caption-top {
+  --enc-caption-x: 36px;
+  --enc-caption-y: 30px;
+  --enc-caption-width: 560px;
+}
+
+.ef-study-caption-bottom {
+  --enc-caption-x: 36px;
+  --enc-caption-y: 500px;
+  --enc-caption-width: 620px;
+}
+
+.ef-study-balloon {
+  --enc-balloon-x: 470px;
+  --enc-balloon-y: 396px;
+  --enc-balloon-width: 340px;
+}
+
+.ef-study-sfx {
+  --enc-sfx-x: 96px;
+  --enc-sfx-y: 424px;
+  --enc-sfx-size: 96px;
+  --enc-sfx-color: #f2e9d8;
+  --enc-sfx-outline-width: 5px;
+  --enc-sfx-rotation: -6deg;
+}
+
+.ef-study-fade {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--lab-fade-size);
+  pointer-events: none;
+  background: linear-gradient(var(--lab-fade-angle, to bottom),
+    var(--enc-reader-bg, #111110) 0%,
+    color-mix(in srgb, var(--enc-reader-bg, #111110) 78%, transparent) 26%,
+    color-mix(in srgb, var(--enc-reader-bg, #111110) 48%, transparent) 48%,
+    color-mix(in srgb, var(--enc-reader-bg, #111110) 24%, transparent) 70%,
+    color-mix(in srgb, var(--enc-reader-bg, #111110) 8%, transparent) 88%,
+    color-mix(in srgb, var(--enc-reader-bg, #111110) 0%, transparent) 100%);
+}
+
+.ef-study-fade--top {
+  --lab-fade-angle: to bottom;
+
+  inset-block-start: 0;
+}
+
+.ef-study-fade--bottom {
+  --lab-fade-angle: to top;
+
+  inset-block-end: 0;
+}
+
+.ef-study-frame--linear .ef-study-fade {
+  background: linear-gradient(var(--lab-fade-angle, to bottom),
+    var(--enc-reader-bg, #111110),
+    color-mix(in srgb, var(--enc-reader-bg, #111110) 0%, transparent));
+}
+
+.ef-study-frame--off .ef-study-fade {
+  display: none;
+}

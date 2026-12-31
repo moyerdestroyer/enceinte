@@ -1,0 +1,333 @@
+.enc-balloon,
+.enc-caption,
+.enc-sfx {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--enc-lettering-font, var(--enc-font-lettering));
+  text-transform: var(--enc-lettering-case, uppercase);
+}
+
+.enc-balloon-group {
+  --enc-balloon-x: 40px;
+  --enc-balloon-y: 40px;
+
+  position: absolute;
+  inset-inline: var(--enc-balloon-x) 0;
+  inset-block-start: var(--enc-balloon-y);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.enc-balloon {
+  --enc-balloon-shape: auto;
+  --enc-balloon-fit: auto;
+  --enc-balloon-dash: none;
+  --enc-balloon-x: 0%;
+  --enc-balloon-y: 0%;
+  --enc-balloon-width: auto;
+  --enc-balloon-max-width: none;
+  --enc-balloon-height: auto;
+  --enc-balloon-aspect: auto;
+  --enc-balloon-vertical-align: normal;
+
+  inset-inline-start: var(--enc-balloon-x);
+  inset-block-start: var(--enc-balloon-y);
+  width: var(--enc-balloon-width);
+  max-width: var(--enc-balloon-max-width);
+  height: var(--enc-balloon-height);
+  align-content: var(--enc-balloon-vertical-align);
+  padding: var(
+    --enc-balloon-padding,
+    calc(var(--enc-balloon-padding-block) + var(--_enc-balloon-optical-y, 0px))
+    var(--enc-balloon-padding-inline)
+    calc(var(--enc-balloon-padding-block) - var(--_enc-balloon-optical-y, 0px))
+  );
+  color: var(--enc-balloon-ink, var(--enc-ink));
+  font-size: var(--enc-lettering-size, var(--enc-dialogue-size));
+  line-height: var(--enc-dialogue-leading);
+  text-align: var(--enc-balloon-align, center);
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+  background: var(--enc-balloon-background, var(--enc-paper));
+  border: var(--enc-balloon-border, 2px) solid var(--enc-balloon-outline, var(--enc-ink));
+  box-shadow: var(--enc-balloon-shadow, none);
+}
+
+.enc-balloon-group > .enc-balloon {
+  position: relative;
+  inset: auto;
+  flex: none;
+  pointer-events: auto;
+}
+
+.enc-balloon-group > :where(.enc-balloon:nth-child(even)) {
+  margin-inline-start: min(44px, 12%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(.enc-balloon-group, .enc-balloon:not(.enc-balloon-group > .enc-balloon)) {
+    --_enc-balloon-hover-transition:
+      scale var(--enc-balloon-hover-duration) ease-out,
+      filter var(--enc-balloon-hover-duration) ease-out;
+
+    transform-origin: var(--enc-balloon-hover-origin, var(--_enc-balloon-hover-origin, 50% 50%));
+    transition: var(--_enc-balloon-hover-transition);
+  }
+
+  :is(.enc-balloon-group, .enc-balloon):hover:where(:not(
+    .enc-balloon-group > .enc-balloon,
+    [data-enc-effect-state='armed'],
+    :has([data-enc-effect-state='armed']),
+    [data-enc-motion='reduced'] *
+  )) {
+    --_enc-balloon-shadow-override: none;
+
+    z-index: 3001;
+    scale: var(--enc-balloon-hover-scale);
+    filter: var(--enc-balloon-hover-shadow);
+    transition: var(--_enc-balloon-hover-transition);
+  }
+
+  [data-enc-motion='reduced'] :where(.enc-balloon-group, .enc-balloon) {
+    transition: none;
+  }
+
+  [data-enc-motion='reduced'] :where(.enc-balloon-group, .enc-balloon):hover {
+    scale: none;
+    filter: none;
+  }
+}
+
+.enc-balloon--whisper {
+  --enc-balloon-dash: 8 6;
+
+  font-size: var(--enc-lettering-size, var(--enc-whisper-size));
+  font-style: italic;
+  line-height: var(--enc-whisper-leading);
+}
+
+// A stable, semantic text block for opt-in measurement. Generated decoration
+// stays a sibling, so emphasis, links, selection and source order remain native.
+.enc-balloon > .enc-balloon-text {
+  --enc-balloon-text-width: 100%;
+
+  display: block;
+  width: var(--enc-balloon-text-width);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+  text-indent: 0;
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+}
+
+.enc-balloon--shout {
+  --enc-balloon-padding-block: 18px;
+  --enc-balloon-padding-inline: 28px;
+
+  font-size: var(--enc-lettering-size, var(--enc-shout-size));
+  font-weight: 700;
+  line-height: var(--enc-shout-leading);
+}
+
+.enc-balloon--thought {
+  --enc-balloon-padding-block: 18px;
+  --enc-balloon-padding-inline: 28px;
+}
+
+.enc-balloon--electronic {
+  --enc-balloon-padding-block: 18px;
+  --enc-balloon-padding-inline: 28px;
+
+  font-family: var(--enc-font-mono);
+}
+
+.enc-balloon[data-enc-outlined] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.enc-balloon-rail {
+  pointer-events: none;
+  user-select: none;
+}
+
+// Shape is independent of voice, font size, placement and padding.
+.enc-balloon--shape-oval {
+  --enc-balloon-shape: oval;
+}
+
+.enc-balloon--shape-rounded-rectangle {
+  --enc-balloon-shape: rounded-rectangle;
+}
+
+.enc-balloon--shape-capsule {
+  --enc-balloon-shape: capsule;
+}
+
+.enc-balloon--shape-cloud {
+  --enc-balloon-shape: cloud;
+}
+
+.enc-balloon--shape-burst {
+  --enc-balloon-shape: burst;
+}
+
+.enc-balloon--shape-angular {
+  --enc-balloon-shape: angular;
+}
+
+.enc-balloon-shape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--enc-balloon-background, var(--enc-paper));
+  fill-opacity: var(--enc-balloon-fill-opacity, 1);
+  stroke: var(--enc-balloon-outline, var(--enc-ink));
+  stroke-width: var(--enc-balloon-border, 2px);
+  stroke-linejoin: round;
+  stroke-dasharray: var(--enc-balloon-dash);
+  filter: var(--_enc-balloon-shadow-override, var(--_enc-balloon-filter, none));
+}
+
+.enc-caption {
+  --enc-caption-x: 0%;
+  --enc-caption-y: 0%;
+  --enc-caption-width: auto;
+  --enc-caption-max-width: none;
+  --enc-caption-padding: initial;
+  --enc-caption-padding-block: 8px;
+  --enc-caption-padding-inline: 14px;
+  --enc-caption-inset: 16px;
+
+  inset-inline-start: var(--enc-caption-x);
+  inset-block-start: var(--enc-caption-y);
+  width: var(--enc-caption-width);
+  max-width: var(--enc-caption-max-width);
+  padding: var(--enc-caption-padding, var(--enc-caption-padding-block) var(--enc-caption-padding-inline));
+  color: var(--enc-caption-ink, var(--enc-ink));
+  font-size: var(--enc-lettering-size, var(--enc-caption-size));
+  line-height: var(--enc-caption-leading);
+  text-align: var(--enc-caption-align, start);
+  background: var(--enc-caption-background, var(--enc-parchment));
+  border: var(--enc-caption-border, 2px) solid var(--enc-caption-outline, var(--enc-ink));
+  border-radius: var(--enc-caption-radius, 0);
+  box-shadow: var(--enc-caption-shadow, none);
+}
+
+.enc-caption--floating {
+  padding: 0;
+  color: var(--enc-caption-ink, var(--enc-text));
+  font-size: var(--enc-lettering-size, var(--enc-annotation-size));
+  line-height: var(--enc-annotation-leading);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.enc-caption--literary {
+  font-family: var(--enc-font-prose);
+  text-transform: none;
+}
+
+.enc-caption--narration {
+  font-style: italic;
+}
+
+.enc-caption--inverted {
+  color: var(--enc-caption-ink, var(--enc-paper));
+  background: var(--enc-caption-background, var(--enc-ink));
+  border-color: var(--enc-caption-outline, var(--enc-paper));
+}
+
+.enc-caption--top-start {
+  inset-block: var(--enc-caption-inset) auto;
+  inset-inline: var(--enc-caption-inset) auto;
+}
+
+.enc-caption--top-end {
+  inset-block: var(--enc-caption-inset) auto;
+  inset-inline: auto var(--enc-caption-inset);
+}
+
+.enc-caption--bottom-start {
+  inset-block: auto var(--enc-caption-inset);
+  inset-inline: var(--enc-caption-inset) auto;
+}
+
+.enc-caption--bottom-end {
+  inset-block: auto var(--enc-caption-inset);
+  inset-inline: auto var(--enc-caption-inset);
+}
+
+.enc-caption--top {
+  inset-block: var(--enc-caption-inset) auto;
+  inset-inline: var(--enc-caption-inset);
+  width: auto;
+}
+
+.enc-caption--bottom {
+  inset-block: auto var(--enc-caption-inset);
+  inset-inline: var(--enc-caption-inset);
+  width: auto;
+}
+
+.enc-caption--flush {
+  --enc-caption-inset: 0px;
+}
+
+.enc-sfx {
+  --enc-sfx-x: 0%;
+  --enc-sfx-y: 0%;
+  --enc-sfx-width: auto;
+  --enc-sfx-rotation: none;
+  --enc-sfx-arc: 0deg;
+
+  inset-inline-start: var(--enc-sfx-x);
+  inset-block-start: var(--enc-sfx-y);
+  width: var(--enc-sfx-width);
+  color: var(--enc-sfx-color, var(--enc-text));
+  font-family: var(--enc-sfx-font, var(--enc-font-display));
+  font-size: var(--enc-lettering-size, var(--enc-sfx-size));
+  font-weight: 700;
+  line-height: var(--enc-sfx-leading);
+  text-shadow: var(--enc-sfx-shadow, none);
+  -webkit-text-stroke: var(--enc-sfx-outline-width, 0) var(--enc-sfx-outline-color, var(--enc-ink));
+  paint-order: stroke fill;
+  rotate: var(--enc-sfx-rotation);
+}
+
+.enc-sfx-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-text-stroke: 0;
+  overflow: visible;
+  fill: currentcolor;
+  stroke: var(--enc-sfx-outline-color, var(--enc-ink));
+  stroke-width: var(--enc-sfx-outline-width, 0);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.enc-display {
+  color: var(--enc-display-color, var(--enc-text));
+  font-family: var(--enc-font-display);
+  font-size: var(--enc-display-size);
+  font-weight: 700;
+  line-height: var(--enc-display-leading);
+}

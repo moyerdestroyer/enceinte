@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #243345;
+  background: #f8fafc;
+  accent-color: #235cc3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  color: #fff;
+  background: #235cc3;
+}
+
+:focus-visible {
+  outline: 3px solid #235cc3;
+  outline-offset: 5px;
+}
+
+a {
+  color: #235cc3;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: #173f88;
+}
+
+header, main, footer {
+  width: min(100% - 40px, 1040px);
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 28px;
+  border-bottom: 1px solid #ccd6e4;
+}
+
+header > a {
+  font-size: 1.4rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+
+main {
+  padding-block: 48px 72px;
+}
+
+h1 {
+  max-width: 24ch;
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h2 {
+  margin-block: 48px 16px;
+  font-size: 1.5rem;
+}
+
+p, li {
+  max-width: 70ch;
+  line-height: 1.7;
+}
+
+pre {
+  max-width: 100%;
+  padding: 24px;
+  overflow: auto;
+  color: #eef3fb;
+  background: #243345;
+  border-radius: 8px;
+  line-height: 1.65;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+footer {
+  padding-block: 24px;
+  border-top: 1px solid #ccd6e4;
+  font-size: 0.875rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  padding: 12px;
+  background: #fff;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+.example {
+  margin-block: 24px;
+}
+
+.sample-a {
+  --enc-panel-background: var(--enc-graphite);
+}
+
+.sample-b {
+  --enc-panel-background: var(--enc-canvas-bg);
+}
+
+.sample-c {
+  --enc-panel-background: var(--enc-graphite);
+}
+
+.sample-d {
+  --enc-panel-background: var(--enc-canvas-bg);
+}
+
+.sample-label {
+  position: absolute;
+  inset: 24px;
+  margin: 0;
+  color: var(--enc-text);
+  font-size: 28px;
+  line-height: 1.7;
+}
+
+details {
+  margin-block: 20px;
+}
+
+summary {
+  cursor: pointer;
+  color: #235cc3;
+  font-weight: 650;
+}
+
+#reference-list {
+  columns: 2 20rem;
+  overflow-wrap: anywhere;
+}
+
+#reference-list li {
+  break-inside: avoid;
+}
+
+@media (width <= 600px) {
+  header, main, footer {
+    width: calc(100% - 32px);
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  main {
+    padding-block-start: 32px;
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "retrieved": "2026-12-01",
+  "license": "SIL OFL 1.1; see family notices",
+  "modifications": "Lossless WOFF2 compression via fontTools (no glyph, metric or subsetting changes); filenames normalized",
+  "files": [
+    {
+      "file": "deevadhand/DeevadHand-Regular.woff2",
+      "source": "https://www.peppercarrot.com/0_sources/0ther/fonts/Latin/DeevadHand.ttf",
+      "sourceSha256": "69199c5cb7c0a90d3d0496a2c22ab326220b8a581980dfe36c98ed144c53507f",
+      "sha256": "5b923b1e030d4fa1c267574d183c79fb15edc2f1bdea9555741901ffa1a5f6d3",
+      "bytes": 26444
+    },
+    {
+      "file": "deevadhand/DeevadHand-Bold.woff2",
+      "source": "https://www.peppercarrot.com/0_sources/0ther/fonts/Latin/DeevadHand-Bold.ttf",
+      "sourceSha256": "7987c4858164699f5523a418da8ae04783b03319a7f5d13e01cb81702439c34d",
+      "sha256": "1cbc946e7ca0688a8ff4545fe4709885f8932a46622ef89bd59a7a4b33aed003",
+      "bytes": 28112
+    },
+    {
+      "file": "deevadhand/DeevadHand-Italic.woff2",
+      "source": "https://www.peppercarrot.com/0_sources/0ther/fonts/Latin/DeevadHand-Italic.ttf",
+      "sourceSha256": "66f9422b0e6dd9fd264861c04457c42a8395d818308263b5c1c7b325ce8fe0c1",
+      "sha256": "cf8b0ef7927e2109fe94bd8544eb39ba44b6dc9f8558cadfe92f348308d7e50f",
+      "bytes": 27060
+    },
+    {
+      "file": "deevadhand/COPYRIGHT.md",
+      "source": "https://www.peppercarrot.com/0_sources/0ther/fonts/Latin/DeevadHand.COPYRIGHT",
+      "sha256": "7b0824859bbab77040774411a76362e19bb432a66f42c90dec9df97b06d4649b",
+      "bytes": 660
+    },
+    {
+      "file": "deevadhand/LICENSE-REFERENCE.txt",
+      "source": "https://framagit.org/peppercarrot/fonts/-/raw/master/Latin/DeevadHand.LICENSE",
+      "sha256": "1eeece3c1810f7e0a4b63adb24701e5e19678c0bcc0e232c7130ad786bb94e42",
+      "bytes": 18
+    },
+    {
+      "file": "deevadhand/OFL.txt",
+      "source": "https://framagit.org/peppercarrot/fonts/-/raw/master/.licenses/OFL11",
+      "sha256": "e564f06d018e7b95bc3594c96a17f1d41865af4038c375e7aa974dd69df38602",
+      "bytes": 4302
+    },
+    {
+      "file": "alegreya/Alegreya-Variable.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/Alegreya%5Bwght%5D.ttf",
+      "sourceSha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+      "sha256": "e55e0fa2af79900c16cfbdc7ccc5075d9e39a4af86e7e109fd9abe98d6185d3c",
+      "bytes": 161428
+    },
+    {
+      "file": "alegreya/Alegreya-Italic-Variable.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/Alegreya-Italic%5Bwght%5D.ttf",
+      "sourceSha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391",
+      "sha256": "14b4c60535f7b6b46df491a51ea02a1cc843fced2cbd90192820fafff2a44a8d",
+      "bytes": 170732
+    },
+    {
+      "file": "alegreya/OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/OFL.txt",
+      "sha256": "f6f60d5d4cf4f4b1fc4e41353c897a2f5a16e6396c0cd8fa8bdfd2f4586a9a68",
+      "bytes": 4395
+    },
+    {
+      "file": "kalam/Kalam-Regular.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/Kalam-Regular.ttf",
+      "sourceSha256": "57cecb63d4608019371954274ae1d8c397764debd5b19d4a33c1efa4dc923c0b",
+      "sha256": "3ead85e7c28eca46f7d2626a606e1e9f7f0a8ce941231bc9ab9a96f806d870f9",
+      "bytes": 137652
+    },
+    {
+      "file": "kalam/OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/OFL.txt",
+      "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "bytes": 4373
+    },
+    {
+      "file": "ibm-plex-mono/IBMPlexMono-Regular.woff2",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+      "sourceSha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "sha256": "0ce3e6a39064620623033649d6c3432727ff47c24e2c6fc14873635295aed616",
+      "bytes": 39188
+    },
+    {
+      "file": "ibm-plex-mono/OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "bytes": 4456
+    },
+    {
+      "file": "ibm-plex-sans/IBMPlexSans-Regular.woff2",
+      "source": "https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/woff2/IBMPlexSans-Regular.woff2",
+      "sha256": "78efbe80177406a1b80d5925e706e3366290bf0d5309d7b0bd2d7f0d607f3c4c",
+      "bytes": 65080
+    },
+    {
+      "file": "ibm-plex-sans/IBMPlexSans-Bold.woff2",
+      "source": "https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/fonts/complete/woff2/IBMPlexSans-Bold.woff2",
+      "sha256": "0ee7512b5d3b040fe7c0b874df0965b357777d3929f627dfea202ff63834d05d",
+      "bytes": 65012
+    },
+    {
+      "file": "ibm-plex-sans/OFL.txt",
+      "source": "https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "bytes": 4456
+    }
+  ]
+}

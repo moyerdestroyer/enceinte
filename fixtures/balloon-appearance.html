@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/gutters-shapes.scss">
+    <title>Balloon appearance tokens and contour wrapping fixture</title>
+  </head>
+  <body>
+    <h1>Balloon appearance tokens and contour wrapping fixture</h1>
+    <div class="enc-reader" id="balloon-appearance-reader" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-dialogue-size: 30px">
+        <section class="enc-page enc-layout--freeform" id="appearance-stage" aria-label="Balloon contour and appearance specimens" style="--enc-page-height: 920px">
+          <div class="enc-panel enc-panel--absolute" id="host-panel" style="--enc-panel-x: 40px; --enc-panel-y: 40px; --enc-panel-width: 920px; --enc-panel-height: 840px">
+            <div class="enc-balloon enc-balloon--shape-oval" id="oval-contoured"
+                 style="--enc-balloon-x: 24px; --enc-balloon-y: 24px; --enc-balloon-width: 400px; --enc-balloon-shadow: 6px 8px 10px rgb(0 0 0 / 40%); --enc-balloon-fill-opacity: 0.85">
+              Every single word inside this oval speech balloon wraps along the curved contour with <em>live</em> <a href="#appearance-stage">HTML</a> text.
+            </div>
+
+            <div class="enc-balloon enc-balloon--shape-oval" id="oval-box-optout"
+                 style="--enc-balloon-x: 468px; --enc-balloon-y: 24px; --enc-balloon-width: 400px; --enc-balloon-fit: box">
+              Every single word inside this oval speech balloon wraps along the curved contour with <em>live</em> <a href="#appearance-stage">HTML</a> text.
+            </div>
+
+            <div class="enc-balloon enc-balloon--shape-cloud" id="cloud-contoured"
+                 style="--enc-balloon-x: 24px; --enc-balloon-y: 360px; --enc-balloon-width: 400px">
+              Drifting thoughts also taper at the top and bottom arcs while staying widest across the middle lines.
+            </div>
+
+            <div class="enc-balloon enc-balloon--shape-burst" id="burst-contoured"
+                 style="--enc-balloon-x: 468px; --enc-balloon-y: 360px; --enc-balloon-width: 400px">
+              Loud burst shouts shape multi-line exclamations cleanly inside the radiating spikes!
+            </div>
+
+            <div class="enc-balloon" id="plain-shadow-valign"
+                 style="--enc-balloon-shape: none; --enc-balloon-x: 24px; --enc-balloon-y: 640px; --enc-balloon-width: 400px; --enc-balloon-height: 170px; --enc-balloon-vertical-align: center; --enc-balloon-align: left; --enc-balloon-shadow: 4px 6px 8px rgb(0 0 0 / 35%)">
+              Plain box with <em>inline</em> <a href="#appearance-stage">link</a> centered vertically.
+            </div>
+
+            <div class="enc-balloon enc-balloon--shape-oval" id="single-line-oval"
+                 style="--enc-balloon-x: 468px; --enc-balloon-y: 660px; --enc-balloon-width: 340px">
+              Short line.
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

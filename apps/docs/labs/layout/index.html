@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Panels, proportions, gutters and composition presets.">
+    <title>Layout Lab — Enceinte specimen book</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><a href="../../">Enceinte</a><nav aria-label="Documentation"><a href="../../">Specimen book</a><a href="../../#labs">Labs</a></nav></header>
+    <main id="main">
+      <h1>Layout Lab</h1>
+      <p>Change the composition and gutter in design pixels. The same panel markup stays at a fixed design width while the reader scales the complete surface.</p>
+      <nav class="lab-nav" aria-label="Specimen labs"><a href="../layout/" aria-current="page">Layout Lab</a><a href="../lettering/">Lettering Lab</a><a href="../editorial/">Editorial Lab</a><a href="../motion/">Motion Lab</a><a href="../theme/">Theme Lab</a><a href="../reader/">Reader Lab</a></nav>
+      <nav aria-label="Layout Lab sections"><a href="#presets">Presets &amp; geometry</a> · <a href="#recipes">Compose a page</a> · <a href="#portrait">Portrait page</a> · <a href="#pages">Page types</a> · <a href="#artwork">Artwork transforms</a> · <a href="#trim">Trim &amp; bleed</a> · <a href="#formats">Formats &amp; spreads</a> · <a href="#composition">Composition strategies</a> · <a href="#cuts">Planar cuts</a> · <a href="#curved-bleed">Curved shapes &amp; bleed</a> · <a href="#rows">Common rows</a> · <a href="#inset">Inset &amp; zoom</a></nav>
+      <h2 id="presets">Grid presets &amp; gutters</h2>
+      <fieldset class="lab-controls" data-lab-controls>
+        <legend>Study controls</legend>
+        <label for="layout">Composition<select id="layout" data-layout><option value="grid-2x2">Four-panel grid</option><option value="hero-top">Hero top</option><option value="split-vertical">Two-column split</option></select></label>
+<label for="gutter">Gutter<input id="gutter" data-gutter type="range" min="0" max="80" step="4" value="12"></label>
+      </fieldset>
+      <p class="lab-status"><output data-lab-output for="gutter">12 design px</output></p>
+      <div class="enc-reader specimen-reader lab-layout-reader" data-lab-reader>
+  <article class="enc-book" lang="en" data-lab-book>
+    <section class="enc-page enc-layout--grid-2x2" id="layout-study" aria-label="Panel arrangement study">
+      <div class="enc-panel" id="layout-a" style="--enc-panel-area: a"><p class="enc-caption">A · First region</p></div>
+      <div class="enc-panel lab-panel-b" id="layout-b" style="--enc-panel-area: b"><p class="enc-caption">B · Second region</p></div>
+      <div class="enc-panel" id="layout-c" style="--enc-panel-area: c"><p class="enc-caption">C · Third region</p></div>
+      <div class="enc-panel lab-panel-d" id="layout-d" style="--enc-panel-area: d"><p class="enc-caption">D · Fourth region</p></div>
+    </section>
+  </article>
+</div>
+      <details><summary>View specimen HTML</summary><pre><code>&lt;div class=&quot;enc-reader specimen-reader lab-layout-reader&quot; data-lab-reader&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; data-lab-book&gt;
+    &lt;section class=&quot;enc-page enc-layout--grid-2x2&quot; id=&quot;layout-study&quot; aria-label=&quot;Panel arrangement study&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;layout-a&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;A · First region&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel lab-panel-b&quot; id=&quot;layout-b&quot; style=&quot;--enc-panel-area: b&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;B · Second region&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;layout-c&quot; style=&quot;--enc-panel-area: c&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;C · Third region&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel lab-panel-d&quot; id=&quot;layout-d&quot; style=&quot;--enc-panel-area: d&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;D · Fourth region&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      <details data-specimen-css><summary>View composition CSS</summary><pre><code>.lab-layout-reader .enc-page {
+  --enc-page-height: 660px;
+}
+
+.specimen-reader .enc-caption {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+}
+
+.specimen-reader .lab-panel-b {
+  --enc-panel-background: var(--enc-canvas-bg);
+}
+
+.specimen-reader .lab-panel-d {
+  --enc-panel-background: var(--enc-canvas-bg);
+}
+
+.specimen-reader .enc-panel[hidden] {
+  display: none;
+}</code></pre><p>Load <code>enceinte/style.css</code> before these rules. The HTML and CSS show the initial composition. The lab controls belong to this site.</p></details>
+      <section class="lab-section" aria-labelledby="recipes">
+        <h2 id="recipes">Compose a page</h2>
+        <p>Start with one of these complete compositions. Give the page its design height, choose a layout, and assign panels to its named areas. Replace the calibration chart with your artwork; cropping and lettering stay independent of the layout.</p>
+        <h3>Three panels with an establishing view</h3>
+<div class="enc-reader example" data-recipe-scene>
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-layout--hero-top" aria-label="Three-panel composition"
+             style="--enc-page-height: 640px">
+      <div class="enc-panel" style="--enc-panel-area: a">
+        <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800"
+             alt="The complete geometric calibration chart." style="--enc-art-position: center 35%">
+        <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Establish the scene.</p>
+      </div>
+      <div class="enc-panel" style="--enc-panel-area: b">
+        <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800"
+             alt="A closer crop of the left side of the chart." style="--enc-art-position: left">
+        <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Move closer.</p>
+      </div>
+      <div class="enc-panel" style="--enc-panel-area: c">
+        <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800"
+             alt="A closer crop of the right side of the chart." style="--enc-art-position: right">
+        <div class="enc-balloon" data-enc-tail="50,90"
+             style="--enc-balloon-x: 10%; --enc-balloon-y: 20px; --enc-balloon-width: 80%; --enc-balloon-tail-length: 32px">A final detail.</div>
+      </div>
+    </section>
+  </article>
+</div>
+      <details><summary>View three-panel HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en"&gt;
+    &lt;section class="enc-page enc-layout--hero-top" aria-label="Three-panel composition"
+             style="--enc-page-height: 640px"&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: a"&gt;
+        &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800"
+             alt="The complete geometric calibration chart." style="--enc-art-position: center 35%"&gt;
+        &lt;p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px"&gt;Establish the scene.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: b"&gt;
+        &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800"
+             alt="A closer crop of the left side of the chart." style="--enc-art-position: left"&gt;
+        &lt;p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px"&gt;Move closer.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: c"&gt;
+        &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800"
+             alt="A closer crop of the right side of the chart." style="--enc-art-position: right"&gt;
+        &lt;div class="enc-balloon" data-enc-tail="50,90"
+             style="--enc-balloon-x: 10%; --enc-balloon-y: 20px; --enc-balloon-width: 80%; --enc-balloon-tail-length: 32px"&gt;A final detail.&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <p>The example uses the layout’s tracks and gutters, native image dimensions with a crop position, and a balloon with its own placement and optional short stem. All customization is included inline, so you can copy it with the package stylesheet.</p>
+        <h3 id="portrait">A portrait page with short stems</h3>
+        <p>How much of a print-style page can the existing presets express? At the default 1000px width, <code>enc-format--comic</code> gives a 1500px height. A 28px margin leaves 944px for the upper panel. A 16px gutter splits the lower row into two 464px panels.</p>
+<div class="enc-reader">
+  <article class="enc-book portrait-study" lang="en" style="--enc-page-margin: 28px; --enc-gutter: 16px">
+    <section class="enc-page enc-format--comic enc-layout--hero-top" aria-label="Portrait page with two tail lengths">
+      <div class="enc-panel" style="--enc-panel-area: a">
+        <img class="enc-art" src="../../assets/layout/crop-chart.svg" alt="A calibration chart with concentric circles and colored bars.">
+        <p class="enc-caption enc-caption--top-start">A full-width view</p>
+      </div>
+      <div class="enc-panel" style="--enc-panel-area: b">
+        <div class="enc-balloon" data-enc-tail="50,90" style="--enc-balloon-x: 20%; --enc-balloon-y: 30%; --enc-balloon-width: 60%">Follow the longer stem.</div>
+      </div>
+      <div class="enc-panel" style="--enc-panel-area: c">
+        <div class="enc-balloon" data-enc-tail="50,90" style="--enc-balloon-x: 20%; --enc-balloon-y: 30%; --enc-balloon-width: 60%; --enc-balloon-tail-length: 24px">Now half as long.</div>
+      </div>
+    </section>
+  </article>
+</div>
+        <details><summary>View portrait HTML and CSS</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en" style="--enc-page-margin: 28px; --enc-gutter: 16px; --enc-balloon-tail-length: 48px"&gt;
+    &lt;section class="enc-page enc-format--comic enc-layout--hero-top" aria-label="Portrait page with two tail lengths"&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: a"&gt;
+        &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" alt="A calibration chart with concentric circles and colored bars."&gt;
+        &lt;p class="enc-caption enc-caption--top-start"&gt;A full-width view&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: b"&gt;
+        &lt;div class="enc-balloon" data-enc-tail="50,90" style="--enc-balloon-x: 20%; --enc-balloon-y: 30%; --enc-balloon-width: 60%"&gt;Follow the longer stem.&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: c"&gt;
+        &lt;div class="enc-balloon" data-enc-tail="50,90" style="--enc-balloon-x: 20%; --enc-balloon-y: 30%; --enc-balloon-width: 60%; --enc-balloon-tail-length: 24px"&gt;Now half as long.&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <p>The book supplies margins, gutters and balloon tail length through inheritance. The last balloon overrides <code>--enc-balloon-tail-length</code> locally. The targets still come from <code>data-enc-tail</code>.</p>
+        <h3>Four-panel grid</h3>
+      <div class="enc-reader example" data-recipe-grid aria-label="Four-panel composition example">
+        <article class="enc-book" lang="en">
+          <section class="enc-page enc-layout--grid-2x2" id="grid" aria-label="Four-panel grid" style="--enc-page-height: 640px">
+            <div class="enc-panel sample-a" id="grid-a" style="--enc-panel-area: a"><p class="sample-label">Panel A</p><div class="enc-balloon" style="--enc-balloon-x: 40px; --enc-balloon-y: 90px; --enc-balloon-width: 400px">Words scale together.</div></div>
+            <div class="enc-panel sample-b" id="grid-b" style="--enc-panel-area: b"><p class="sample-label">Panel B</p></div>
+            <div class="enc-panel sample-c" id="grid-c" style="--enc-panel-area: c"><p class="sample-label">Panel C</p></div>
+            <div class="enc-panel sample-d" id="grid-d" style="--enc-panel-area: d"><p class="sample-label">Panel D</p></div>
+          </section>
+        </article>
+      </div>
+      <details><summary>View grid markup</summary><pre><code>&lt;div class=&quot;enc-reader&quot; aria-label=&quot;Four-panel composition example&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--grid-2x2&quot; id=&quot;grid&quot; aria-label=&quot;Four-panel grid&quot; style=&quot;--enc-page-height: 640px&quot;&gt;
+      &lt;div class=&quot;enc-panel sample-a&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;p class=&quot;sample-label&quot;&gt;Panel A&lt;/p&gt;&lt;div class=&quot;enc-balloon&quot; style=&quot;--enc-balloon-x: 40px; --enc-balloon-y: 90px; --enc-balloon-width: 400px&quot;&gt;Words scale together.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel sample-b&quot; style=&quot;--enc-panel-area: b&quot;&gt;&lt;p class=&quot;sample-label&quot;&gt;Panel B&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel sample-c&quot; style=&quot;--enc-panel-area: c&quot;&gt;&lt;p class=&quot;sample-label&quot;&gt;Panel C&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel sample-d&quot; style=&quot;--enc-panel-area: d&quot;&gt;&lt;p class=&quot;sample-label&quot;&gt;Panel D&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.sample-a, .sample-c { --enc-panel-background: var(--enc-graphite); }
+.sample-b, .sample-d { --enc-panel-background: var(--enc-canvas-bg); }
+.sample-label {
+  position: absolute; inset: 24px; margin: 0;
+  color: var(--enc-text); font-size: 28px; line-height: 1.7;
+}
+&lt;/style&gt;</code></pre></details>
+        <p>Generic composition examples and the calibration asset are MITNC-1.0 licensed. For an independent row or column arrangement, try <a href="#rows">common panel rows</a>.</p>
+      </section>
+      <h2>Geometry and breakout study</h2>
+      <p>Public freeform placement on a canvas coordinate stage: panel boxes prefer page-relative <code>%</code>, captions keep small <code>px</code> insets, and lettering that breaks out stays panel-owned. The page uses <code>enc-layout--freeform</code> as the positioning context.</p>
+      <div class="enc-reader specimen-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-layout--freeform" id="geometry-study" aria-label="Geometry and breakout study" style="--enc-page-height: 560px">
+      <div class="enc-panel enc-panel--absolute" style="--enc-panel-x: 4%; --enc-panel-y: 40px; --enc-panel-width: 42%; --enc-panel-height: 300px; --enc-panel-rotation: -2.5deg">
+        <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">A rotated panel</p>
+        <div class="enc-balloon enc-balloon--breakout" style="--enc-balloon-x: 50%; --enc-balloon-y: 58%; --enc-balloon-width: 80%">This line escapes its tilted panel.</div>
+      </div>
+      <div class="enc-panel enc-panel--absolute" style="--enc-panel-x: 52%; --enc-panel-y: 60px; --enc-panel-width: 42%; --enc-panel-height: 300px">
+        <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Its neighbor</p>
+      </div>
+      <div class="enc-panel enc-panel--absolute enc-panel--shaped" style="--enc-panel-x: 30%; --enc-panel-y: 380px; --enc-panel-width: 40%; --enc-panel-height: 150px; --enc-panel-border-color: var(--enc-paper); --enc-panel-shape: polygon(6% 0, 100% 0, 100% 70%, 94% 100%, 0 100%, 0 30%)">
+        <p class="enc-caption" style="--enc-caption-x: 48px; --enc-caption-y: 48px">One clip, one frame</p>
+      </div>
+    </section>
+  </article>
+</div>
+      <details><summary>View geometry study HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--freeform&quot; id=&quot;geometry-study&quot; aria-label=&quot;Geometry and breakout study&quot; style=&quot;--enc-page-height: 560px&quot;&gt;
+      &lt;div class=&quot;enc-panel enc-panel--absolute&quot; style=&quot;--enc-panel-x: 4%; --enc-panel-y: 40px; --enc-panel-width: 42%; --enc-panel-height: 300px; --enc-panel-rotation: -2.5deg&quot;&gt;
+        &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px&quot;&gt;A rotated panel&lt;/p&gt;
+        &lt;div class=&quot;enc-balloon enc-balloon--breakout&quot; style=&quot;--enc-balloon-x: 50%; --enc-balloon-y: 58%; --enc-balloon-width: 80%&quot;&gt;This line escapes its tilted panel.&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;enc-panel enc-panel--absolute&quot; style=&quot;--enc-panel-x: 52%; --enc-panel-y: 60px; --enc-panel-width: 42%; --enc-panel-height: 300px&quot;&gt;
+        &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px&quot;&gt;Its neighbor&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;enc-panel enc-panel--absolute enc-panel--shaped&quot; style=&quot;--enc-panel-x: 30%; --enc-panel-y: 380px; --enc-panel-width: 40%; --enc-panel-height: 150px; --enc-panel-border-color: var(--enc-paper); --enc-panel-shape: polygon(6% 0, 100% 0, 100% 70%, 94% 100%, 0 100%, 0 30%)&quot;&gt;
+        &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 48px; --enc-caption-y: 48px&quot;&gt;One clip, one frame&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+            <section class="lab-section" aria-labelledby="pages">
+<h2 id="pages">Page types &amp; stage roles</h2>
+      <p>Format, surface, layout and page type are independent axes. <code>data-enc-type</code> identifies semantic stage roles—<code>ordinary</code> (default), <code>cover</code>, <code>divider</code>, <code>credits</code> and <code>blank</code>—without requiring panels or imposing a theme. A splash is a layout on an ordinary stage, not a page type.</p>
+
+      <section aria-labelledby="sequence">
+        <h3 id="sequence">One publication combining all five types and a spread</h3>
+        <p>Every stage below lives in one <code>enc-format--graphic-novel</code> (3:4) book with a 48px safe margin. Covers, credits, blank stages and dividers participate in source order without printed page numbers. Read the stage metadata from <code>reader.stages</code>. The reader adds temporary wrappers when it fits the stages.</p>
+
+        <div class="enc-reader pages-study-reader" id="pages-study-reader" aria-label="Six-stage page-type sequence">
+          <article class="enc-book enc-format--graphic-novel pages-study-book" lang="en">
+            <section class="enc-page pages-cover" id="study-cover" data-enc-type="cover" aria-label="Cover: Specimen Edition">
+              <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart filling the full trim canvas of the cover.">
+              <header class="enc-prose enc-prose--editorial pages-cover-plate">
+                <p class="pages-eyebrow">Cover · <code>data-enc-type="cover"</code> · standalone by default</p>
+                <h3>Specimen Edition</h3>
+                <p>No panel required. Layered art covers the trim box while authored prose stays readable inside the safe area.</p>
+              </header>
+            </section>
+
+            <section class="enc-page enc-surface-paper" id="study-credits" data-enc-type="credits" data-enc-placement="left" aria-labelledby="study-credits-heading">
+              <div class="enc-prose enc-prose--editorial">
+                <p class="pages-eyebrow">Credits · <code>data-enc-type="credits"</code> · <code>data-enc-placement="left"</code></p>
+                <h3 id="study-credits-heading">Credits &amp; Colophon</h3>
+                <p>A credits stage combines Paper surface tokens and fixed-stage prose typography without forcing comic panels.</p>
+                <p>Set at 1000px design width in Alegreya and DeevadHand. Optional <code>data-enc-placement</code> records intended verso/recto placement for spread pairing.</p>
+              </div>
+            </section>
+
+            <section class="enc-page" id="study-blank" data-enc-type="blank" aria-label="Deliberately blank pacing page"></section>
+
+            <section class="enc-page enc-surface-parchment pages-divider" id="study-divider" data-enc-type="divider" data-enc-placement="right" aria-labelledby="study-divider-heading">
+              <div class="enc-prose enc-prose--editorial">
+                <p class="pages-eyebrow">Divider · <code>data-enc-type="divider"</code> · <code>data-enc-placement="right"</code></p>
+                <h3 id="study-divider-heading">Part One</h3>
+                <p>Section dividers establish a visual beat in the same coordinate sequence without requiring printed numbers.</p>
+              </div>
+            </section>
+
+            <section class="enc-page enc-layout--rows-50-50" id="study-page-1" data-enc-number="1" aria-label="Ordinary story page 1">
+              <div class="enc-panel"><p class="enc-caption pages-caption">Ordinary (default) · <code>data-enc-number="1"</code></p></div>
+              <div class="enc-panel"><p class="enc-caption pages-caption">Numbers are presentation metadata; source order drives sequence.</p></div>
+            </section>
+
+            <section class="enc-spread enc-layout--split-vertical pages-spread" id="study-spread" data-enc-number="2–3" aria-label="True spread, pages 2 to 3">
+              <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Panoramic calibration chart spanning the full 2000px spread.">
+              <div class="enc-panel pages-spread-panel" style="--enc-panel-area: a"><p class="enc-caption pages-caption">True spread · always standalone</p></div>
+              <div class="enc-panel pages-spread-panel" style="--enc-panel-area: b"><p class="enc-caption pages-caption">Shares the book’s reader scale</p></div>
+            </section>
+          </article>
+        </div>
+
+        <details><summary>View sequence HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book enc-format--graphic-novel&quot; lang=&quot;en&quot; style=&quot;--enc-page-margin: 48px&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;cover&quot; data-enc-type=&quot;cover&quot; aria-label=&quot;Cover&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Cover calibration art&quot;&gt;
+      &lt;div class=&quot;enc-prose enc-prose--editorial&quot;&gt;&lt;h1&gt;Specimen&lt;/h1&gt;&lt;p&gt;An illustrated collection.&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-page enc-surface-paper&quot; id=&quot;credits&quot; data-enc-type=&quot;credits&quot; data-enc-placement=&quot;left&quot;&gt;
+      &lt;div class=&quot;enc-prose enc-prose--editorial&quot;&gt;&lt;h2&gt;Credits&lt;/h2&gt;&lt;p&gt;Set in HTML and Enceinte.&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Empty blank stages inherit the book's ratio (or declare height/ratio). --&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;blank-01&quot; data-enc-type=&quot;blank&quot; aria-label=&quot;Blank page&quot;&gt;&lt;/section&gt;
+    &lt;section class=&quot;enc-page enc-surface-parchment&quot; id=&quot;part-1&quot; data-enc-type=&quot;divider&quot; data-enc-placement=&quot;right&quot;&gt;
+      &lt;div class=&quot;enc-prose enc-prose--editorial&quot;&gt;&lt;h2&gt;Part One&lt;/h2&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-page enc-layout--rows-50-50&quot; id=&quot;page-01&quot; data-enc-number=&quot;1&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Top panel&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Bottom panel&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-spread enc-layout--split-vertical&quot; id=&quot;spread-02&quot; data-enc-number=&quot;2–3&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Left page&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Right page&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <section aria-labelledby="reference">
+        <h3 id="reference">Stage metadata contract</h3>
+        <div class="pages-table-wrap" tabindex="0" role="region" aria-label="Page-type metadata contract">
+          <table class="pages-table">
+            <thead><tr><th scope="col">Attribute</th><th scope="col">Accepted values</th><th scope="col">Default &amp; behavior</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>data-enc-type</code></th><td><code>ordinary</code>, <code>cover</code>, <code>divider</code>, <code>credits</code>, <code>blank</code></td><td>Defaults to <code>ordinary</code>. Independent of format, surface, theme and layout. Unknown values (including <code>splash</code>) fall back to <code>ordinary</code> and emit <code>enc:composition-warning</code>.</td></tr>
+              <tr><th scope="row"><code>data-enc-placement</code></th><td><code>auto</code>, <code>standalone</code>, <code>left</code>, <code>right</code>, <code>center</code></td><td>Defaults to <code>standalone</code> on covers and authored spreads, <code>auto</code> on other pages. Spreads remain <code>standalone</code>; incompatible hints emit <code>enc:composition-warning</code>.</td></tr>
+              <tr><th scope="row"><code>data-enc-number</code></th><td>Any display label (optional)</td><td>Presentation metadata only (for example <code>1</code> or <code>iv</code>). Never reorders stages or replaces stable HTML IDs.</td></tr>
+              <tr><th scope="row">Bounds invariant</th><td><code>--enc-page-height</code>, <code>--enc-page-ratio</code>, format preset or flow content</td><td>Panel-less and <code>blank</code> stages must resolve positive height; zero-height stages emit <code>enc:composition-warning</code> (<code>unbounded-stage</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <h3>What remains open</h3>
+      <p>This study establishes the stage authoring and indexing conventions. Try pairing and navigation in <a href="../reader/#modes">Reader Lab</a>. Its code example explains how to opt into hash history. Printed folio overlays remain separate work.</p>
+      
+      </section>
+
+      <section class="lab-section" aria-labelledby="artwork">
+<h2 id="artwork">Artwork transforms inside fixed masks</h2>
+      <p><code>.enc-art--layer</code> composes scale (including mirroring), skew and rotation around <code>--enc-art-origin</code> in one CSS channel: <code>rotate(...) skew(...) scale(...)</code>. Set <code>--enc-art-crop: left% top% right% bottom%</code> on a direct layer of an <code>.enc-panel--clip</code> panel or inside an <code>.enc-art-frame</code> to uniformly fit a source-image rectangle using the image’s natural dimensions. Transforming artwork never resizes its panel, tilts its border or moves sibling lettering.</p>
+
+      <section aria-labelledby="artwork-workbench">
+        <h3 id="artwork-workbench">Single-channel transform workbench</h3>
+        <div class="art-study" data-art-study>
+          <figure class="art-study-figure">
+            <div class="enc-reader art-study-reader" data-artwork-reader aria-label="Interactive artwork transform specimen">
+              <article class="enc-book art-study-book" lang="en" data-artwork-book>
+                <section class="enc-page enc-layout--columns-full art-study-page" id="art-workbench-page" aria-label="Single panel with masked transformed artwork">
+                  <div class="enc-panel art-study-panel" id="art-workbench-panel">
+                    <div class="enc-art-frame" id="art-workbench-frame">
+                      <img class="enc-art enc-art--layer enc-fit-cover art-study-target" id="art-workbench-target" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart transformed inside a fixed rectangular panel frame.">
+                    </div>
+                    <span class="art-origin-marker" data-art-origin-marker aria-hidden="true"></span>
+                    <p class="enc-caption art-study-caption" id="art-workbench-caption">Panel border and caption stay fixed.</p>
+                    <div class="enc-balloon art-study-balloon" id="art-workbench-balloon">Art transforms alone.</div>
+                  </div>
+                </section>
+              </article>
+            </div>
+            <figcaption>Authored 1000 × 700 stage with a 60px safe area and one 880 × 580 panel. The gold crosshair marks <code>--enc-art-origin</code> inside the fixed <code>.enc-art-frame</code> mask.</figcaption>
+          </figure>
+          <div class="art-study-panel-controls">
+            <fieldset class="lab-controls art-study-controls" data-lab-controls disabled>
+              <legend>Artwork controls</legend>
+              <div class="art-presets" role="group" aria-label="Transform presets">
+                <button type="button" data-art-preset="identity">Identity</button>
+                <button type="button" data-art-preset="tilted">Rotate &amp; zoom</button>
+                <button type="button" data-art-preset="mirror">Mirror H</button>
+                <button type="button" data-art-preset="skew">Dynamic skew</button>
+                <button type="button" data-art-preset="pivot">Off-center pivot</button>
+              </div>
+              <label for="art-fit">Fit utility
+                <select id="art-fit" data-art-fit>
+                  <option value="cover">Cover (.enc-fit-cover)</option>
+                  <option value="contain">Contain (.enc-fit-contain)</option>
+                  <option value="stretch">Stretch (.enc-fit-stretch)</option>
+                  <option value="none">None (.enc-fit-none)</option>
+                </select>
+              </label>
+              <label for="art-position">Focal point (--enc-art-position)
+                <select id="art-position" data-art-position>
+                  <option value="center">Center (50% 50%)</option>
+                  <option value="left top">Top left (0% 0%)</option>
+                  <option value="right bottom">Bottom right (100% 100%)</option>
+                  <option value="75% 25%">Upper right (75% 25%)</option>
+                </select>
+              </label>
+              <label for="art-rotation">Rotation (--enc-art-rotation)
+                <input id="art-rotation" data-art-rotation type="range" min="-45" max="45" step="1" value="-8">
+              </label>
+              <label for="art-scale">Uniform scale (--enc-art-scale)
+                <input id="art-scale" data-art-scale type="range" min="0.5" max="2" step="0.05" value="1.15">
+              </label>
+              <label for="art-scale-x">Scale X (--enc-art-scale-x)
+                <input id="art-scale-x" data-art-scale-x type="range" min="0.5" max="1.8" step="0.05" value="1">
+              </label>
+              <label for="art-scale-y">Scale Y (--enc-art-scale-y)
+                <input id="art-scale-y" data-art-scale-y type="range" min="0.5" max="1.8" step="0.05" value="1">
+              </label>
+              <div class="art-mirror-row">
+                <label class="art-check" for="art-mirror-x"><input id="art-mirror-x" data-art-mirror-x type="checkbox">Mirror X (× −1)</label>
+                <label class="art-check" for="art-mirror-y"><input id="art-mirror-y" data-art-mirror-y type="checkbox">Mirror Y (× −1)</label>
+              </div>
+              <label for="art-skew-x">Skew X (--enc-art-skew-x)
+                <input id="art-skew-x" data-art-skew-x type="range" min="-25" max="25" step="1" value="0">
+              </label>
+              <label for="art-skew-y">Skew Y (--enc-art-skew-y)
+                <input id="art-skew-y" data-art-skew-y type="range" min="-25" max="25" step="1" value="0">
+              </label>
+              <label for="art-origin">Transform origin (--enc-art-origin)
+                <select id="art-origin" data-art-origin>
+                  <option value="50% 50%">Center (50% 50%)</option>
+                  <option value="0% 0%">Top left (0% 0%)</option>
+                  <option value="100% 100%">Bottom right (100% 100%)</option>
+                  <option value="20% 80%">Lower left pivot (20% 80%)</option>
+                </select>
+              </label>
+            </fieldset>
+            <p class="art-study-status"><output data-art-output for="art-rotation art-scale art-scale-x art-scale-y art-mirror-x art-mirror-y art-skew-x art-skew-y art-origin">Rotation: -8deg · Scale: 1.15 (1 × 1) · Skew: 0deg, 0deg · Origin: 50% 50%. Panel: 880 × 580 · Caption: (28, 28).</output></p>
+          </div>
+        </div>
+        <details><summary>View artwork workbench HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-page-margin: 60px; --enc-panel-border: 4px; --enc-panel-border-color: var(--enc-paper)&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--columns-full&quot; aria-label=&quot;Artwork transform panel&quot; style=&quot;--enc-page-height: 700px&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 580px; --enc-panel-background: var(--enc-graphite)&quot;&gt;
+        &lt;div class=&quot;enc-art-frame&quot;&gt;
+          &lt;img class=&quot;enc-art enc-art--layer enc-fit-cover&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart transformed inside a fixed rectangular frame&quot;
+               style=&quot;--enc-art-rotation: -8deg; --enc-art-scale: 1.15; --enc-art-scale-x: 1; --enc-art-scale-y: 1; --enc-art-skew-x: 0deg; --enc-art-skew-y: 0deg; --enc-art-origin: 50% 50%&quot;&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 28px; --enc-caption-y: 28px&quot;&gt;Panel border and caption stay fixed.&lt;/p&gt;
+        &lt;div class=&quot;enc-balloon&quot; style=&quot;--enc-balloon-x: 560px; --enc-balloon-y: 420px; --enc-balloon-width: 290px&quot;&gt;Art transforms alone.&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <section aria-labelledby="comparisons">
+        <h3 id="comparisons">Four non-destructive treatments of one source image</h3>
+        <p>Every panel below loads the same calibration chart without preprocessing. Scale applies first (uniform × per-axis), followed by skew, then rotation around <code>--enc-art-origin</code>.</p>
+        <div class="enc-reader art-compare-reader" aria-label="Four non-destructive artwork transform comparisons">
+          <article class="enc-book art-compare-book" lang="en">
+            <section class="enc-page enc-layout--grid-2x2 art-compare-page" aria-label="Four artwork transforms side by side">
+              <div class="enc-panel" style="--enc-panel-area: a">
+                <div class="enc-art-frame">
+                  <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Unmodified calibration chart.">
+                </div>
+                <p class="enc-caption art-compare-caption">1 · Original</p>
+              </div>
+              <div class="enc-panel" style="--enc-panel-area: b">
+                <div class="enc-art-frame">
+                  <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Horizontally mirrored calibration chart." style="--enc-art-scale-x: -1">
+                </div>
+                <p class="enc-caption art-compare-caption">2 · Mirrored (--enc-art-scale-x: -1)</p>
+              </div>
+              <div class="enc-panel enc-panel--shaped art-compare-polygon" style="--enc-panel-area: c">
+                <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Rotated and zoomed calibration chart inside a polygon panel." style="--enc-art-rotation: -12deg; --enc-art-scale: 1.35">
+                <p class="enc-caption art-compare-caption">3 · Rotated &amp; zoomed in polygon mask</p>
+              </div>
+              <div class="enc-panel" style="--enc-panel-area: d">
+                <div class="enc-art-frame">
+                  <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Skewed calibration chart pivoted from lower left." style="--enc-art-skew-x: -10deg; --enc-art-skew-y: 4deg; --enc-art-origin: 20% 80%; --enc-art-scale: 1.25">
+                </div>
+                <p class="enc-caption art-compare-caption">4 · Skewed from 20% 80% origin</p>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View comparison HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; aria-label=&quot;Artwork treatments&quot; style=&quot;--enc-page-height: 1120px; --enc-page-margin: 24px&quot;&gt;
+      &lt;!-- Mirrored horizontally without flipping the panel or caption --&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 330px&quot;&gt;
+        &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Horizontally mirrored calibration chart&quot; style=&quot;--enc-art-scale-x: -1&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Rotated and zoomed inside a polygon-shaped panel --&gt;
+      &lt;div class=&quot;enc-panel enc-panel--shaped&quot; style=&quot;--enc-panel-height: 330px; --enc-panel-gap-before: 24px; --enc-panel-shape: polygon(6% 0, 100% 0, 94% 100%, 0 100%)&quot;&gt;
+        &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Rotated calibration chart inside a polygon panel&quot; style=&quot;--enc-art-rotation: -12deg; --enc-art-scale: 1.35&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Skewed around an off-center pivot --&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 330px; --enc-panel-gap-before: 24px&quot;&gt;
+        &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Skewed calibration chart around an off-center pivot&quot; style=&quot;--enc-art-skew-x: -10deg; --enc-art-skew-y: 4deg; --enc-art-origin: 20% 80%; --enc-art-scale: 1.25&quot;&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <h3>What remains open</h3>
+      <p>Static 2D affine transforms on <code>.enc-art--layer</code> (including <code>&lt;picture&gt;</code> wrappers) compose cleanly alongside separate motion and parallax <code>translate</code> channels in <a href="../motion/">Motion Lab</a>; opacity/blend presets and panel skew remain open.</p>
+      <details><summary>View source-region crop snippet</summary><pre><code>&lt;div class=&quot;enc-panel enc-panel--clip&quot; style=&quot;--enc-panel-height: 420px&quot;&gt;
+  &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot;
+       width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Cropped region of the calibration chart&quot;
+       style=&quot;--enc-art-crop: 15% 12% 72% 76%&quot;&gt;
+&lt;/div&gt;</code></pre><p><code>--enc-art-crop</code> accepts four source-image percentages (<code>left% top% right% bottom%</code>) and scales the layer uniformly to fill its clipped panel or <code>.enc-art-frame</code> using the image’s natural dimensions.</p></details>
+      
+      </section>
+
+      <section class="lab-section" aria-labelledby="trim">
+<h2 id="trim">Trim bounds, safe area &amp; bleed</h2>
+      <p>The stage box is the <strong>trim</strong> canvas. <code>--enc-page-margin</code> reserves an inward <strong>safe area</strong> for flow and grid panels without moving stage-relative coordinates or clipping intentional overlays. Digital views clip painting at the trim edge, even when artwork extends into <code>--enc-page-bleed</code>.</p>
+
+      <section aria-labelledby="trim-workbench-heading">
+        <h3 id="trim-workbench-heading">Trim origin, safe area and bleed</h3>
+        <div class="trim-study" data-trim-study data-trim-guides="true" data-trim-inspect="false">
+          <figure class="trim-study-figure">
+            <div class="enc-reader trim-study-reader" data-trim-reader aria-label="Interactive trim, safe area and bleed specimen">
+              <article class="enc-book trim-study-book" lang="en" data-trim-book>
+                <section class="enc-page enc-layout--hero-top trim-study-page" id="trim-workbench" aria-label="Stage demonstrating trim box, safe area, unclipped margin overlay and bleed art">
+                  <img class="enc-art enc-art--layer trim-bleed-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Full-bleed calibration chart extending past the trim edge by the authored bleed allowance.">
+                  <div class="enc-panel trim-panel" id="trim-panel-a" style="--enc-panel-area: a">
+                    <p class="enc-caption trim-panel-caption">A · Grid track inside safe area</p>
+                  </div>
+                  <div class="enc-panel trim-panel trim-panel-rotated" id="trim-panel-b" style="--enc-panel-area: b">
+                    <p class="enc-caption trim-panel-caption">B · Rotated panel</p>
+                    <div class="enc-balloon enc-balloon--breakout trim-breakout-balloon" id="trim-breakout">Crosses safe area into margin.</div>
+                  </div>
+                  <div class="enc-panel trim-panel" id="trim-panel-c" style="--enc-panel-area: c">
+                    <p class="enc-caption trim-panel-caption">C · Grid track inside safe area</p>
+                  </div>
+                  <p class="enc-caption trim-origin-tag" id="trim-origin-tag">Trim origin · 16, 16</p>
+                  <div class="trim-guide-trim" aria-hidden="true"></div>
+                  <div class="trim-guide-safe" aria-hidden="true"></div>
+                  <div class="trim-guide-bleed" aria-hidden="true"></div>
+                </section>
+              </article>
+            </div>
+            <figcaption>Authored 1000 × 1200 trim box. Changing <code>--enc-page-margin</code> resizes the inner grid without shifting the trim-origin caption or clipping the breakout balloon. The background chart extends outward by <code>--enc-page-bleed</code> and clips cleanly at trim during digital reading.</figcaption>
+          </figure>
+          <div class="trim-study-panel">
+            <fieldset class="lab-controls trim-study-controls" data-lab-controls disabled>
+              <legend>Zone controls</legend>
+              <label for="trim-margin-preset">Safe-area preset
+                <select id="trim-margin-preset" data-trim-preset>
+                  <option value="uniform">Uniform margin</option>
+                  <option value="asymmetric">Asymmetric (72 / 48 / 96 / 64)</option>
+                  <option value="zero">Zero (full trim)</option>
+                </select>
+              </label>
+              <label for="trim-margin">Uniform safe margin
+                <input id="trim-margin" data-trim-margin type="range" min="0" max="96" step="8" value="56">
+              </label>
+              <label for="trim-bleed">Bleed allowance
+                <input id="trim-bleed" data-trim-bleed type="range" min="0" max="48" step="8" value="24">
+              </label>
+              <label class="trim-check" for="trim-guides">
+                <input id="trim-guides" data-trim-guides-toggle type="checkbox" checked>
+                Show zone guides (app overlay)
+              </label>
+              <label class="trim-check" for="trim-inspect">
+                <input id="trim-inspect" data-trim-inspect-toggle type="checkbox">
+                Inspect bleed outside trim (lab preview)
+              </label>
+            </fieldset>
+            <p class="trim-study-status"><output data-trim-output for="trim-margin-preset trim-margin trim-bleed trim-inspect">Trim: 1000 × 1200 design px. Safe area: 888 × 1088 (margin 56px). Trim overlay: (16, 16). Bleed: 24px (clipped at trim).</output></p>
+            <dl class="trim-legend" aria-label="Zone guide key">
+              <div><dt>Trim box</dt><dd>Solid gold outline · <code>0, 0</code> to <code>1000 × 1200</code>. Canonical coordinate origin and default digital clip.</dd></div>
+              <div><dt>Safe area</dt><dd>Dashed ivory outline · inset by <code>--enc-page-margin</code>. Bounds grid tracks and normal flow; never clips.</dd></div>
+              <div><dt>Bleed zone</dt><dd>Dashed blue outline · outset by <code>--enc-page-bleed</code>. Shown only under the local lab inspection toggle.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <details><summary>View trim workbench HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-design-width: 1000px; --enc-page-margin: 56px; --enc-page-bleed: 24px&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--hero-top&quot; aria-label=&quot;Trim, safe area and bleed&quot; style=&quot;--enc-page-height: 1200px&quot;&gt;
+      &lt;!-- Direct stage art extends past trim into bleed; digital views clip at trim. --&gt;
+      &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Calibration chart extending past trim into bleed&quot;
+           style=&quot;--enc-art-x: calc(-1 * var(--enc-page-bleed));
+                  --enc-art-y: calc(-1 * var(--enc-page-bleed));
+                  --enc-art-width: calc(100% + 2 * var(--enc-page-bleed));
+                  --enc-art-height: calc(100% + 2 * var(--enc-page-bleed))&quot;&gt;
+
+      &lt;!-- Grid panels sit inside the safe area reserved by --enc-page-margin. --&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Safe area A&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: b; --enc-panel-rotation: -2deg&quot;&gt;
+        &lt;div class=&quot;enc-balloon enc-balloon--breakout&quot;
+             style=&quot;--enc-balloon-x: -40px; --enc-balloon-y: 55%; --enc-balloon-width: 72%&quot;&gt;
+          Crosses safe area into margin.
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: c&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Safe area C&lt;/p&gt;&lt;/div&gt;
+
+      &lt;!-- Stage-relative coordinates keep the trim origin (0, 0). --&gt;
+      &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 16px; --enc-caption-y: 16px&quot;&gt;Trim origin · 16, 16&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <section aria-labelledby="inheritance">
+        <h3 id="inheritance">Book inheritance, local opt-out and true spread</h3>
+        <p>Declare <code>--enc-page-margin</code> and <code>--enc-page-bleed</code> once on <code>.enc-book</code> (or a chapter). Any stage may override its margin locally—such as <code>0px</code> for a full-trim splash—and a two-width <code>.enc-spread</code> keeps full-trim background art behind safe-area panels.</p>
+        <div class="enc-reader trim-inherit-reader" aria-label="Inherited margin, local opt-out and true spread specimen">
+          <article class="enc-book trim-inherit-book" lang="en">
+            <section class="enc-page enc-layout--split-vertical trim-inherit-page" aria-label="Inherited 48px safe area">
+              <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption trim-panel-caption">Inherited · 48px safe margin</p></div>
+              <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption trim-panel-caption">Trim stays 1000 × 520</p></div>
+            </section>
+            <section class="enc-page enc-layout--columns-full trim-optout-page" aria-label="Full-trim stage overriding inherited margin to zero">
+              <div class="enc-panel"><p class="enc-caption trim-panel-caption">Local override · --enc-page-margin: 0px</p></div>
+            </section>
+            <section class="enc-spread enc-layout--split-vertical trim-inherit-spread" aria-label="True spread with full-trim background and inherited safe area">
+              <img class="enc-art enc-art--layer trim-bleed-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Panoramic calibration chart spanning the full 2000px spread trim.">
+              <div class="enc-panel trim-panel" style="--enc-panel-area: a"><p class="enc-caption trim-panel-caption">Spread left · inside 48px safe area</p></div>
+              <div class="enc-panel trim-panel" style="--enc-panel-area: b"><p class="enc-caption trim-panel-caption">Spread right · 2000px shared trim</p></div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View inheritance HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-page-margin: 48px; --enc-page-bleed: 24px; --enc-gutter: 24px&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--split-vertical&quot; aria-label=&quot;Inherited 48px safe area&quot; style=&quot;--enc-page-height: 520px&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 20px; --enc-caption-y: 20px; --enc-caption-width: calc(100% - 40px)&quot;&gt;Inherited · 48px safe margin&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: b&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 20px; --enc-caption-y: 20px; --enc-caption-width: calc(100% - 40px)&quot;&gt;Trim stays 1000 × 520&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-page enc-layout--columns-full&quot; aria-label=&quot;Full-trim stage overriding inherited margin to zero&quot; style=&quot;--enc-page-height: 400px; --enc-page-margin: 0px&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 20px; --enc-caption-y: 20px; --enc-caption-width: calc(100% - 40px)&quot;&gt;Local override · --enc-page-margin: 0px&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-spread enc-layout--split-vertical&quot; aria-label=&quot;True spread with full-trim background and inherited safe area&quot; style=&quot;--enc-page-height: 760px&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Panoramic calibration chart spanning the full spread trim&quot;
+           style=&quot;--enc-art-x: calc(-1 * var(--enc-page-bleed)); --enc-art-y: calc(-1 * var(--enc-page-bleed)); --enc-art-width: calc(100% + 2 * var(--enc-page-bleed)); --enc-art-height: calc(100% + 2 * var(--enc-page-bleed))&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: a; --enc-panel-background: rgb(29 28 26 / 84%); --enc-panel-border-color: var(--enc-paper)&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 20px; --enc-caption-y: 20px; --enc-caption-width: calc(100% - 40px)&quot;&gt;Spread left · inside 48px safe area&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: b; --enc-panel-background: rgb(29 28 26 / 84%); --enc-panel-border-color: var(--enc-paper)&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 20px; --enc-caption-y: 20px; --enc-caption-width: calc(100% - 40px)&quot;&gt;Spread right · 2000px shared trim&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <h3>What remains open</h3>
+      <p>This study proves the digital trim box, safe-area inset and authored bleed token contract. Physical print dimensions, crop marks and print export profiles remain separate work.</p>
+      
+      </section>
+
+      <section class="lab-section" aria-labelledby="formats">
+<h2 id="formats">Page formats, flow &amp; true spreads</h2>
+      <p>Compare seven page ratios at one authored width. Resizing the browser scales each complete stage.</p>
+      <section aria-labelledby="ratios"><h3 id="ratios">Preferred ratios</h3>
+      <div class="format-comparison"><figure>
+  <figcaption><strong>Comic</strong> · 2:3<br><code>enc-format--comic</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--comic" aria-label="Comic ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure>
+<figure>
+  <figcaption><strong>Graphic novel</strong> · 3:4<br><code>enc-format--graphic-novel</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--graphic-novel" aria-label="Graphic novel ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure>
+<figure>
+  <figcaption><strong>Manga</strong> · 5:8<br><code>enc-format--manga</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--manga" aria-label="Manga ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure>
+<figure>
+  <figcaption><strong>A4</strong> · 210:297<br><code>enc-format--a4</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--a4" aria-label="A4 ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure>
+<figure>
+  <figcaption><strong>Square</strong> · 1:1<br><code>enc-format--square</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--square" aria-label="Square ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure>
+<figure>
+  <figcaption><strong>Landscape</strong> · 3:2<br><code>enc-format--landscape</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--landscape" aria-label="Landscape ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure>
+<figure>
+  <figcaption><strong>Webtoon</strong> · 1:3<br><code>enc-format--webtoon</code></figcaption>
+  <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-format--webtoon" aria-label="Webtoon ratio study">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+    </section>
+  </article>
+</div>
+</figure></div>
+      <p>Each page is 1000 design px wide. The chart uses <code>enc-fit-contain</code>; the surrounding Ink surface reveals the stage bounds. These names choose geometry only, independently of theme, typography or print dimensions.</p>
+      <details><summary>View ratio HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page enc-format--comic&quot; aria-label=&quot;Comic page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;enc-page enc-format--graphic-novel&quot; aria-label=&quot;Graphic novel page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;enc-page enc-format--manga&quot; aria-label=&quot;Manga page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;enc-page enc-format--a4&quot; aria-label=&quot;A4 page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;enc-page enc-format--square&quot; aria-label=&quot;Square page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;enc-page enc-format--landscape&quot; aria-label=&quot;Landscape page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;enc-page enc-format--webtoon&quot; aria-label=&quot;Webtoon page&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre><p>Set the format on a page or spread, or let it inherit from a book or chapter. A stage can override the inherited ratio with its own format or <code>--enc-page-ratio</code>. No preset is required.</p></details>
+      </section>
+      <section aria-labelledby="height"><h3 id="height">Explicit height wins</h3>
+      <p>A Comic book supplies a 2:3 preferred ratio. This stage declares 500px height, so it remains 1000 × 500 design px.</p>
+      <div class="enc-reader format-reader">
+  <article class="enc-book enc-format--comic" lang="en">
+    <section class="enc-page" aria-label="Comic format with explicit height" style="--enc-page-height: 500px">
+      <img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping.">
+      <p class="enc-caption">1000 × 500 · Explicit height wins</p>
+    </section>
+  </article>
+</div>
+      <details><summary>View explicit-height HTML</summary><pre><code>&lt;div class=&quot;enc-reader format-reader&quot;&gt;
+  &lt;article class=&quot;enc-book enc-format--comic&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; aria-label=&quot;Comic format with explicit height&quot; style=&quot;--enc-page-height: 500px&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;
+      &lt;p class=&quot;enc-caption&quot;&gt;1000 × 500 · Explicit height wins&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details></section>
+      <section aria-labelledby="flow"><h3 id="flow">No ratio, natural flow</h3>
+      <p>A 260px panel, an 80px pause and a 180px band produce a 520px stage. No height or ratio is set on the page. This is authored comic flow; standalone prose reflows separately.</p>
+      <div class="enc-reader format-reader">
+  <article class="enc-book" lang="en">
+    <section class="enc-page" aria-label="Natural flow study">
+      <div class="enc-panel" style="--enc-panel-height: 260px"><p class="enc-caption">260px panel</p></div>
+      <div class="enc-band" style="--enc-band-height: 180px; --enc-band-gap-before: 80px">
+        <div class="enc-panel" style="--enc-panel-height: 180px"><p class="enc-caption">80px pause + 180px band</p></div>
+      </div>
+    </section>
+  </article>
+</div>
+      <details><summary>View flow HTML</summary><pre><code>&lt;div class=&quot;enc-reader format-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; aria-label=&quot;Natural flow study&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 260px&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;260px panel&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-band&quot; style=&quot;--enc-band-height: 180px; --enc-band-gap-before: 80px&quot;&gt;
+        &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 180px&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;80px pause + 180px band&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details></section>
+      <section aria-labelledby="spread"><h3 id="spread">A wide page and a true spread</h3>
+      <p>Both inherit Landscape’s 3:2 ratio. The page stays one book width; the spread spans two. In continuous and single-page modes each stage fits the available width cleanly; in spread modes, single pages share the two-page spread scale.</p>
+      <div class="enc-reader format-reader">
+  <article class="enc-book enc-format--landscape" lang="en">
+    <section class="enc-page" aria-label="One-width landscape page"><img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping."><p class="enc-caption">Page · 1000 × 666⅔</p></section>
+    <section class="enc-spread" aria-label="Shared panoramic stage"><img class="enc-art enc-art--layer enc-fit-contain" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric calibration chart, contained without cropping."><p class="enc-caption">True spread · 2000 × 1333⅓</p></section>
+  </article>
+</div>
+      <details><summary>View spread HTML</summary><pre><code>&lt;div class=&quot;enc-reader format-reader&quot;&gt;
+  &lt;article class=&quot;enc-book enc-format--landscape&quot; lang=&quot;en&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; aria-label=&quot;One-width landscape page&quot;&gt;&lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Page · 1000 × 666⅔&lt;/p&gt;&lt;/section&gt;
+    &lt;section class=&quot;enc-spread&quot; aria-label=&quot;Shared panoramic stage&quot;&gt;&lt;img class=&quot;enc-art enc-art--layer enc-fit-contain&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric calibration chart, contained without cropping.&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;True spread · 2000 × 1333⅓&lt;/p&gt;&lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details></section>
+      <details><summary>View study Sass</summary><pre><code data-lang="scss">.format-reader .enc-book {
+  --enc-design-width: 1000px;
+}
+
+// Only the documentation gallery rearranges on narrow screens.
+.format-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+// Chart placement and fitting are independent of stage ratio.
+// The img uses enc-art--layer and enc-fit-contain.</code></pre></details>
+      <h3>What remains open</h3>
+      <p>These are digital aspect ratios, including A4’s proportions. They do not establish physical print sizes or print export profiles; digital trim, safe area and bleed live in <a href="#trim">the trim and bleed study</a>, page types in <a href="#pages">the page-types study</a>, and pagination in <a href="../reader/#modes">Reader Lab</a>.</p>
+      <p>The chart is an <a href="../../assets/layout/crop-chart.svg">original MITNC-1.0 calibration asset</a>, shared with the other layout comparisons.</p>
+      
+      </section>
+
+      <section class="lab-section" data-composition-studies aria-labelledby="composition">
+<h2 id="composition">Composition strategies</h2>
+      <p>The same image and panel model, arranged as rows, a spanning grid and a freeform diagonal. Layout chooses the bounds; shape, artwork and selectable lettering keep their own responsibilities.</p>
+      <section aria-labelledby="rows-heading"><h3 id="rows-heading">Rows</h3><div class="composition-plate"><div class="enc-reader composition-reader" data-composition-reader aria-label="Rows comparison"><article class="enc-book" lang="en"><section class="enc-page composition-page row-study-page enc-layout--rows-25-75" id="comparison-rows" aria-label="Quarter-height full image above an equal pair">
+  <div class="enc-band enc-layout--columns-full"><div class="enc-panel " id="comparison-row-a"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">A · Full width</p></div></div>
+  <div class="enc-band enc-layout--columns-50-50"><div class="enc-panel " id="comparison-row-b"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">B · Half width</p></div><div class="enc-panel " id="comparison-row-c"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">C · Half width</p></div></div>
+</section></article></div><dl class="composition-key"><div><dt>Optional bands</dt><dd>One band per row is useful here. It is a layout choice, not required document structure.</dd></div><div><dt>Height budget</dt><dd>The usable 1112px divides 25/75 into 278px and 834px. Margins and gutters are subtracted first.</dd></div><div><dt>Column budget</dt><dd>The lower pair divides 912px into two 456px boxes after its gutter.</dd></div><div><dt>Public presets</dt><dd><code>enc-layout--rows-*</code> and <code>enc-layout--columns-*</code> own the independent axes. <a href='#rows'>Try all twelve combinations</a>.</dd></div></dl></div><details class="composition-source"><summary>View rows HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot; aria-label=&quot;Rows comparison&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-gutter: 24px&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--rows-25-75&quot; id=&quot;comparison-rows&quot; style=&quot;--enc-page-height: 1200px; --enc-page-margin: 32px&quot; aria-label=&quot;Quarter-height full image above an equal pair&quot;&gt;
+      &lt;div class=&quot;enc-band enc-layout--columns-full&quot;&gt;&lt;div class=&quot;enc-panel&quot; id=&quot;comparison-row-a&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: full-width top band&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;A · Full width&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-band enc-layout--columns-50-50&quot;&gt;&lt;div class=&quot;enc-panel&quot; id=&quot;comparison-row-b&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: lower left&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;B · Half width&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;enc-panel&quot; id=&quot;comparison-row-c&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: lower right&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;C · Half width&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details></section>
+      <section aria-labelledby="grid-heading"><h3 id="grid-heading">Spanning grid</h3><div class="composition-plate"><div class="enc-reader composition-reader" data-composition-reader aria-label="Spanning grid comparison"><article class="enc-book" lang="en"><section class="enc-page composition-page enc-layout--grid composition-grid" id="comparison-grid" aria-label="Five panels with row and column spans">
+  <div class="enc-panel " id="comparison-grid-a" style="--enc-panel-area: a"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">A · Spans two columns</p></div>
+  <div class="enc-panel " id="comparison-grid-b" style="--enc-panel-area: b"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">B · Spans two rows</p></div>
+  <div class="enc-panel " id="comparison-grid-c" style="--enc-panel-area: c"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">C · Spans two rows</p></div>
+  <div class="enc-panel " id="comparison-grid-d" style="--enc-panel-area: d"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">D · One cell</p></div>
+  <div class="enc-panel " id="comparison-grid-e" style="--enc-panel-area: e"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">E · Spans two columns</p></div>
+</section></article></div><dl class="composition-key"><div><dt>One common container</dt><dd>All five panels are direct children of one grid. No row wrappers obstruct the spans.</dd></div><div><dt>Tracks and areas</dt><dd>Three equal columns and rows. A and E span columns; B and C span rows. D occupies one cell.</dd></div><div><dt>Reading order</dt><dd>A → B → C → D → E is both the authored HTML order and the intended visual sequence.</dd></div><div><dt>Shape stays independent</dt><dd>All five panels are rectangles. Spanning changes bounds without changing image fitting or type.</dd></div></dl></div><details class="composition-source"><summary>View grid HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot; aria-label=&quot;Spanning grid comparison&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-gutter: 24px&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--grid&quot; id=&quot;comparison-grid&quot; style=&quot;--enc-grid-columns: repeat(3, minmax(0, 1fr)); --enc-grid-rows: repeat(3, minmax(0, 1fr)); --enc-grid-areas: 'a a b' 'c d b' 'c e e'; --enc-page-height: 1200px; --enc-page-margin: 32px&quot; aria-label=&quot;Five panels with row and column spans&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-grid-a&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart in area A&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;A · Spans two columns&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-grid-b&quot; style=&quot;--enc-panel-area: b&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart in area B&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;B · Spans two rows&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-grid-c&quot; style=&quot;--enc-panel-area: c&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart in area C&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;C · Spans two rows&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-grid-d&quot; style=&quot;--enc-panel-area: d&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart in area D&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;D · One cell&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-grid-e&quot; style=&quot;--enc-panel-area: e&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart in area E&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;E · Spans two columns&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details></section>
+      <section aria-labelledby="diagonal-heading"><h3 id="diagonal-heading">Shared diagonal</h3><div class="composition-plate"><div class="enc-reader composition-reader" data-composition-reader aria-label="Shared diagonal comparison"><article class="enc-book" lang="en"><section class="enc-page composition-page" id="comparison-diagonal" aria-label="Five panels with a shared diagonal gutter">
+  <div class="enc-band enc-layout--freeform composition-diagonal-group">
+    <div class="enc-panel enc-panel--absolute enc-panel--shaped composition-diagonal-upper" id="comparison-diagonal-a"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">A · Sloped lower edge</p></div>
+    <div class="enc-panel enc-panel--absolute enc-panel--shaped composition-diagonal-left" id="comparison-diagonal-b"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">B · Parallel upper edge</p></div>
+    <div class="enc-panel enc-panel--absolute composition-diagonal-right" id="comparison-diagonal-c"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">C · Rectangular bounds</p></div>
+  </div>
+  <div class="enc-band enc-layout--grid composition-diagonal-bottom">
+    <div class="enc-panel " id="comparison-diagonal-d"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">D · One third</p></div>
+    <div class="enc-panel " id="comparison-diagonal-e"><img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle."><p class="enc-caption">E · Two thirds</p></div>
+  </div>
+</section></article></div><dl class="composition-key"><div><dt>One boundary</dt><dd>A and B derive their adjacent edges from one Sass line. Its normal offset supplies a 24px gutter.</dd></div><div><dt>Band-relative boxes</dt><dd>Freeform panel x/y/width/height use <code>%</code> and <code>calc</code> of the band; the gutter stays design <code>px</code>. Changing design width redistributes the composition without rewriting every box.</dd></div><div><dt>Overlapping bounds</dt><dd>A and B have overlapping rectangular boxes; their visible polygons do not overlap. The optional band reserves 760px of flow height.</dd></div><div><dt>Frame and artwork</dt><dd>The same <code>--enc-panel-shape</code> polygon drives clipping and the enhanced SVG frame. The image has its own fitting.</dd></div><div><dt>Safe lettering</dt><dd>B's caption is deliberately below the diagonal. Clipping does not perform automatic text layout.</dd></div><div><dt>Reader setup</dt><dd>CSS clips the artwork to the polygon. Initialize <code>createReader()</code> to fit the stage and draw matching diagonal frame strokes.</dd></div></dl></div><details class="composition-source"><summary>View diagonal HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot; aria-label=&quot;Shared diagonal comparison&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-gutter: 24px&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;comparison-diagonal&quot; style=&quot;--enc-page-height: 1200px; --enc-page-margin: 32px&quot; aria-label=&quot;Five panels with a shared diagonal gutter&quot;&gt;
+      &lt;div class=&quot;enc-band enc-layout--freeform&quot; style=&quot;--enc-band-height: 760px&quot;&gt;
+        &lt;div class=&quot;enc-panel enc-panel--absolute enc-panel--shaped&quot; id=&quot;comparison-diagonal-a&quot; style=&quot;--enc-panel-x: 0px; --enc-panel-y: 0px; --enc-panel-width: 100%; --enc-panel-height: 380px; --enc-panel-shape: polygon(0% 0%, 100% 0%, 100% 100%, 50% 100%, 0% calc(180 / 380 * 100%)); --enc-panel-border-color: var(--enc-paper)&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: sloped upper panel&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;A · Sloped lower edge&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;enc-panel enc-panel--absolute enc-panel--shaped&quot; id=&quot;comparison-diagonal-b&quot; style=&quot;--enc-panel-x: 0px; --enc-panel-y: 0px; --enc-panel-width: calc((100% - 24px) / 2); --enc-panel-height: 100%; --enc-panel-shape: polygon(0% 27.118381%, 100% 52.759406%, 100% 100%, 0% 100%); --enc-panel-border-color: var(--enc-paper)&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: parallel lower left panel&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 60.526316%; --enc-caption-width: calc(100% - 48px)&quot;&gt;B · Parallel upper edge&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;enc-panel enc-panel--absolute&quot; id=&quot;comparison-diagonal-c&quot; style=&quot;--enc-panel-x: calc((100% - 24px) / 2 + 24px); --enc-panel-y: calc(404 / 760 * 100%); --enc-panel-width: calc((100% - 24px) / 2); --enc-panel-height: calc(356 / 760 * 100%); --enc-panel-border-color: var(--enc-paper)&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: rectangular right panel&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;C · Rectangular bounds&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;enc-band enc-layout--grid&quot; style=&quot;--enc-band-height: 352px; --enc-band-gap-before: 24px; --enc-grid-columns: minmax(0, 1fr) minmax(0, 2fr)&quot;&gt;
+        &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-diagonal-d&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: one third&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;D · One third&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;enc-panel&quot; id=&quot;comparison-diagonal-e&quot;&gt;&lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Geometric crop chart: two thirds&quot;&gt;&lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 24px; --enc-caption-y: 24px; --enc-caption-width: calc(100% - 48px)&quot;&gt;E · Two thirds&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details></section>
+      <fieldset class="lab-controls composition-controls" id="comparison-controls" data-lab-controls>
+        <legend>Compare presentation</legend>
+        <label for="composition-width">Available width limit<input id="composition-width" data-composition-width type="range" min="320" max="1000" step="20" value="1000"></label>
+      </fieldset>
+      <p class="lab-status"><output data-composition-output for="composition-width">Width limit: 1000px. Each complete stage fits the available space.</output></p>
+      <h3 id="candidate-names">Composition API, by responsibility</h3>
+      <p>These names are public package API, reviewed on these specimens. The particular grid topology and diagonal geometry remain authored study choices.</p>
+      <dl class="composition-key">
+        <div><dt>Container layout</dt><dd><code>enc-layout--grid</code> with <code>--enc-grid-columns</code>, <code>--enc-grid-rows</code> and <code>--enc-grid-areas</code>. Child panels use <code>--enc-panel-area</code>; child bands use <code>--enc-band-area</code>.</dd></div>
+        <div><dt>Common fractions</dt><dd><code>enc-layout--columns-full</code>, <code>--columns-50-50</code>, <code>--columns-25-75</code>, <code>--columns-75-25</code>; matching <code>--rows-25-75</code>, <code>--rows-50-50</code> and <code>--rows-75-25</code>. Row and column axes compose on a container with definite bounds.</dd></div>
+        <div><dt>Freeform layout</dt><dd><code>enc-layout--freeform</code> on a band or page establishes a local coordinate space. Children use <code>.enc-panel--absolute</code> with <code>--enc-panel-x/y/width/height</code>, optional <code>--enc-panel-z</code> and <code>--enc-panel-rotation</code>, <code>.enc-panel--full</code> for full-stage splash panels, or <code>.enc-band--absolute</code> with <code>--enc-band-x/y/width/height</code> and optional <code>--enc-band-z</code>. Use <code>.enc-band.enc-band--safe</code> directly inside a fixed stage for coordinates measured from its page margins, as in the sibling zoom study. Prefer band-relative <code>%</code> for placement and size; keep <code>px</code> for gutters and fine tweaks. Give the container a definite height or ratio when every child is absolute.</dd></div>
+        <div><dt>Planar cuts</dt><dd><code>enc-layout--cuts</code>, <code>--cuts-row</code> and <code>--cuts-column</code> slice a definite-height band or stage along <code>--enc-cuts</code> (or signed <code>--enc-cut-tilt</code>) with true normal <code>--enc-gutter</code> spacing and matched frames; optional <code>--enc-panel-region</code> overrides reading-order region assignment.</dd></div>
+        <div><dt>Panel proportions and alignment</dt><dd><code>--enc-panel-width</code> and <code>--enc-panel-ratio</code> describe dimensions. <code>enc-panel--align-left</code>, <code>--align-center</code> and <code>--align-right</code> describe physical alignment without selecting width or crop.</dd></div>
+        <div><dt>Shape</dt><dd><code>enc-panel--shaped</code> with <code>--enc-panel-shape</code>. A new silhouette needs geometry, not a new document element.</dd></div>
+        <div><dt>Artwork</dt><dd>Bare <code>.enc-art</code> defaults to fill with cover fitting; <code>--flow</code>, <code>--fill</code>, <code>--layer</code> and additive <code>--breakout</code> compose; <code>.enc-fit-*</code> sets object-fit; <code>--enc-art-position</code> sets the focal point.</dd></div>
+      </dl>
+      <details><summary>View spanning-grid Sass</summary><pre><code>.composition-grid {
+  --enc-grid-columns: repeat(3, minmax(0, 1fr));
+  --enc-grid-rows: repeat(3, minmax(0, 1fr));
+  --enc-grid-areas: 'a a b' 'c d b' 'c e e';
+}</code></pre></details>
+      <details><summary>View shared-diagonal Sass</summary><pre><code data-lang="scss">@use 'sass:math';
+$gutter: 24px;
+$run: 468px;
+$rise: 200px;
+$slope: math.div($rise, $run);
+$offset: $gutter * math.sqrt(1 + $slope * $slope);
+// Panel boxes: width 100% / calc((100% - $gutter) / 2).
+// Polygon points: local % of each panel; parallel edges from one slope.
+// Gutter stays design px; changing design width redistributes % boxes.</code></pre><p>This study keeps its low-level freeform polygon proof intact; see <a href="#cuts">Planar cuts</a> below for container-level shared diagonal gutters without manual slope math. Automatic lettering fitting remains separate.</p></details>
+      
+      </section>
+
+      <section class="lab-section" data-cuts-study aria-labelledby="cuts">
+        <h2 id="cuts">Planar cuts &amp; shared diagonal gutters</h2>
+        <p>Slice a definite-height band or page with slash-separated coordinate lists in <code>--enc-cuts</code>, or use <code>.enc-layout--cuts-row</code> and <code>.enc-layout--cuts-column</code> with signed <code>--enc-cut-tilt</code>. Plain <code>.enc-panel</code> children receive tight bounding boxes, exact perpendicular <code>--enc-gutter</code> separation and matched SVG frames.</p>
+        <fieldset class="lab-controls" data-lab-controls>
+          <legend>Planar cut controls</legend>
+          <label for="cuts-topology">Topology<select id="cuts-topology" data-cuts-topology>
+            <option value="t-meet">Slanted T-junction (meet)</option>
+            <option value="bent">Spanning bent seam</option>
+            <option value="slashes">Parallel manga slashes</option>
+            <option value="cuts-row">Two-panel angled row preset</option>
+            <option value="cuts-column">Two-panel angled column preset</option>
+            <option value="corner">Corner inset cut</option>
+          </select></label>
+          <label for="cuts-gutter">Cut gutter<input id="cuts-gutter" data-cuts-gutter type="range" min="0" max="48" step="4" value="24"></label>
+          <label for="cuts-tilt">Preset tilt<input id="cuts-tilt" data-cuts-tilt type="range" min="-20" max="20" step="2" value="8" disabled></label>
+          <label for="cuts-direction">Reading direction<select id="cuts-direction" data-cuts-direction>
+            <option value="ltr">Left to right (LTR)</option>
+            <option value="rtl">Right to left (RTL)</option>
+          </select></label>
+          <label for="cuts-width">Available width limit<input id="cuts-width" data-cuts-width type="range" min="320" max="1000" step="20" value="1000"></label>
+        </fieldset>
+        <p class="lab-status"><output data-cuts-output for="cuts-topology cuts-gutter cuts-tilt cuts-direction">Slanted T-junction (meet) · 3 panels · Gutter: 24 design px · Direction: LTR.</output></p>
+        <div class="enc-reader cuts-study-reader" data-cuts-reader aria-label="Planar cuts study">
+          <article class="enc-book" lang="en" data-cuts-book>
+            <section class="enc-page cuts-study-page" id="cuts-study-page" aria-label="Shared diagonal planar cuts">
+              <div class="enc-band enc-layout--cuts cuts-study-band" data-cuts-band>
+                <div class="enc-panel" id="cuts-panel-1">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: upper region.">
+                  <p class="enc-caption">1 · First region</p>
+                  <div class="enc-balloon enc-balloon--breakout" data-cuts-breakout data-enc-tail="cuts-panel-2:48,38" style="--enc-balloon-x: 10%; --enc-balloon-y: 148px; --enc-balloon-width: 34%">Breakout crosses the diagonal seam.</div>
+                </div>
+                <div class="enc-panel" id="cuts-panel-2">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: second region.">
+                  <p class="enc-caption cuts-study-lower-caption">2 · Second region</p>
+                </div>
+                <div class="enc-panel" id="cuts-panel-3" data-cuts-third>
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: third region.">
+                  <p class="enc-caption cuts-study-lower-caption">3 · Third region</p>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details class="cuts-study-source"><summary>View planar cuts HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en" style="--enc-gutter: 24px"&gt;
+    &lt;section class="enc-page cuts-study-page" aria-label="Shared diagonal planar cuts"&gt;
+      &lt;div class="enc-band enc-layout--cuts cuts-study-band"&gt;
+        &lt;div class="enc-panel" id="cuts-panel-1"&gt;
+          &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: upper region."&gt;
+          &lt;p class="enc-caption"&gt;1 · First region&lt;/p&gt;
+          &lt;div class="enc-balloon enc-balloon--breakout" data-enc-tail="cuts-panel-2:48,38"
+               style="--enc-balloon-x: 10%; --enc-balloon-y: 148px; --enc-balloon-width: 34%"&gt;Breakout crosses the diagonal seam.&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="enc-panel" id="cuts-panel-2"&gt;
+          &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: second region."&gt;
+          &lt;p class="enc-caption cuts-study-lower-caption"&gt;2 · Second region&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="enc-panel" id="cuts-panel-3"&gt;
+          &lt;img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: third region."&gt;
+          &lt;p class="enc-caption cuts-study-lower-caption"&gt;3 · Third region&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <details class="cuts-study-source"><summary>View planar cuts Sass</summary><pre><code>.cuts-study-page {
+  --enc-page-margin: 32px;
+}
+
+.cuts-study-band {
+  --enc-band-height: 680px;
+  /* Secondary cut walks from (50%, 100%) toward (50%, 0%) and stops on the first cut. */
+  --enc-cuts: 0% 180px, 100% 360px / 50% 100%, 50% 0% meet;
+}
+
+.cuts-study-band &gt; .enc-panel {
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.cuts-study-band .enc-caption {
+  --enc-caption-x: 24px;
+  --enc-caption-y: 24px;
+}
+
+.cuts-study-lower-caption {
+  --enc-caption-y: 220px;
+}</code></pre></details>
+      </section>
+
+      <section class="lab-section" aria-labelledby="curved-bleed">
+        <h2 id="curved-bleed">Curved shapes, per-axis gutters &amp; edge bleed</h2>
+        <p>Use <code>.enc-panel--shape-circle</code>, <code>--shape-ellipse</code>, <code>--shape-rounded</code> (with <code>--enc-panel-radius</code>) or custom <code>circle()</code>, <code>ellipse()</code> and <code>inset(... round ...)</code> values on <code>.enc-panel--shaped</code> for matched SVG frames. Separate horizontal and vertical spacing with <code>--enc-gutter-inline</code> and <code>--enc-gutter-block</code>, mirror spine margins in spread mode with <code>--enc-page-margin-inner</code> and <code>--enc-page-margin-outer</code>, and punch selected panels out to the trim edge with <code>.enc-panel--bleed*</code>.</p>
+        <div class="enc-reader example" aria-label="Curved shapes, per-axis gutters and edge-bleed specimen">
+          <article class="enc-book" lang="en" style="--enc-page-margin: 36px; --enc-gutter-inline: 12px; --enc-gutter-block: 32px">
+            <section class="enc-page enc-layout--grid" aria-label="Curved and bleeding panels">
+              <div class="enc-band enc-layout--columns-50-50" style="--enc-band-height: 300px">
+                <div class="enc-panel enc-panel--bleed-left" style="--enc-panel-border-color: var(--enc-paper)">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration chart bleeding to the left trim edge.">
+                  <p class="enc-caption" style="--enc-caption-x: 48px; --enc-caption-y: 24px">Bleeds left · keeps 12px inline gutter</p>
+                </div>
+                <div class="enc-panel enc-panel--shape-rounded" style="--enc-panel-radius: 36px; --enc-panel-border-color: var(--enc-paper)">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration chart inside a 36px rounded panel.">
+                  <p class="enc-caption" style="--enc-caption-x: 28px; --enc-caption-y: 24px">Rounded 36px</p>
+                </div>
+              </div>
+              <div class="enc-band enc-layout--columns-50-50" style="--enc-band-height: 280px">
+                <div class="enc-panel enc-panel--shape-circle" style="--enc-panel-border-color: var(--enc-paper)">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration chart clipped to a centered circle.">
+                  <p class="enc-caption" style="--enc-caption-x: 34%; --enc-caption-y: 44%">Circle</p>
+                </div>
+                <div class="enc-panel enc-panel--shape-ellipse" style="--enc-panel-border-color: var(--enc-paper)">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration chart clipped to a full-panel ellipse.">
+                  <p class="enc-caption" style="--enc-caption-x: 34%; --enc-caption-y: 44%">Ellipse</p>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View curved shapes &amp; bleed HTML</summary><pre><code>&lt;div class=&quot;enc-reader&quot;&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; style=&quot;--enc-page-margin: 36px; --enc-gutter-inline: 12px; --enc-gutter-block: 32px&quot;&gt;
+    &lt;section class=&quot;enc-page enc-layout--grid&quot; aria-label=&quot;Curved and bleeding panels&quot;&gt;
+      &lt;div class=&quot;enc-band enc-layout--columns-50-50&quot; style=&quot;--enc-band-height: 300px&quot;&gt;
+        &lt;div class=&quot;enc-panel enc-panel--bleed-left&quot; style=&quot;--enc-panel-border-color: var(--enc-paper)&quot;&gt;
+          &lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Calibration chart bleeding to the left trim edge.&quot;&gt;
+          &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 48px; --enc-caption-y: 24px&quot;&gt;Bleeds left · keeps 12px inline gutter&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;enc-panel enc-panel--shape-rounded&quot; style=&quot;--enc-panel-radius: 36px; --enc-panel-border-color: var(--enc-paper)&quot;&gt;
+          &lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Calibration chart inside a 36px rounded panel.&quot;&gt;
+          &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 28px; --enc-caption-y: 24px&quot;&gt;Rounded 36px&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;enc-band enc-layout--columns-50-50&quot; style=&quot;--enc-band-height: 280px&quot;&gt;
+        &lt;div class=&quot;enc-panel enc-panel--shape-circle&quot; style=&quot;--enc-panel-border-color: var(--enc-paper)&quot;&gt;
+          &lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Calibration chart clipped to a centered circle.&quot;&gt;
+          &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 34%; --enc-caption-y: 44%&quot;&gt;Circle&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;enc-panel enc-panel--shape-ellipse&quot; style=&quot;--enc-panel-border-color: var(--enc-paper)&quot;&gt;
+          &lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; width=&quot;1200&quot; height=&quot;800&quot; alt=&quot;Calibration chart clipped to a full-panel ellipse.&quot;&gt;
+          &lt;p class=&quot;enc-caption&quot; style=&quot;--enc-caption-x: 34%; --enc-caption-y: 44%&quot;&gt;Ellipse&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <section class="lab-section" aria-labelledby="rows">
+<h2 id="rows">Common panel rows</h2>
+      <p>One full-width image or two side by side. Choose the split and height separately: four arrangements at three heights give twelve basic combinations, using public Enceinte composition presets.</p>
+      <nav aria-label="Layout studies"><a href="#presets">Layout Lab</a><a href="#row-controls">Try the row controls</a><a href="#row-names">Names and responsibilities</a><a href="../reader/#anatomy">Composition anatomy</a></nav>
+
+      <section class="row-study" data-row-study aria-label="Common row composition study">
+        <figure class="row-study-figure">
+          <div class="enc-reader row-study-reader" data-row-reader aria-label="Two-row image composition">
+            <article class="enc-book row-study-book" lang="en" dir="ltr" data-row-book>
+              <section class="enc-page row-study-page enc-layout--rows-25-75" id="row-study-page" aria-label="Two rows on a fixed 1000 by 1200 design-pixel page">
+                <div class="enc-band enc-layout--columns-full" data-row-first aria-label="First image row">
+                  <div class="enc-panel">
+                    <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle.">
+                    <p class="enc-caption row-study-caption">Row 1 · full width</p>
+                  </div>
+                  <div class="enc-panel" hidden>
+                    <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle.">
+                    <p class="enc-caption row-study-caption">Row 1 · second panel</p>
+                  </div>
+                </div>
+                <div class="enc-band enc-layout--columns-50-50" data-row-second aria-label="Second image row">
+                  <div class="enc-panel">
+                    <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle.">
+                    <p class="enc-caption row-study-caption">Row 2 · 50%</p>
+                  </div>
+                  <div class="enc-panel">
+                    <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Geometric crop chart: four color fields, crosshairs and a circle.">
+                    <p class="enc-caption row-study-caption">Row 2 · 50%</p>
+                  </div>
+                </div>
+              </section>
+            </article>
+          </div>
+          <figcaption>Authored page: 1000 × 1200 design px, with 32px margins. The entire composition scales together. The circle and frame are a crop chart, not story artwork.</figcaption>
+        </figure>
+        <div>
+          <fieldset class="lab-controls row-study-controls" id="row-controls" data-lab-controls>
+            <legend>Arrange the page</legend>
+            <label for="row-first-layout">First row arrangement
+              <select id="row-first-layout" data-row-first-layout data-row-setting>
+                <option value="full">Full width</option><option value="50-50">50 / 50</option><option value="25-75">25 / 75</option><option value="75-25">75 / 25</option>
+              </select>
+            </label>
+            <label for="row-second-layout">Second row arrangement
+              <select id="row-second-layout" data-row-second-layout data-row-setting>
+                <option value="full">Full width</option><option value="50-50" selected>50 / 50</option><option value="25-75">25 / 75</option><option value="75-25">75 / 25</option>
+              </select>
+            </label>
+            <label for="row-height-share">Row heights · first / second
+              <select id="row-height-share" data-row-height-share data-row-setting>
+                <option value="25-75">25% / 75%</option><option value="50-50">50% / 50%</option><option value="75-25">75% / 25%</option>
+              </select>
+            </label>
+            <label for="row-gutter">Gutter · design px<input id="row-gutter" data-row-gutter type="range" min="0" max="80" step="4" value="24"></label>
+            <label for="row-art-fit">Image fitting
+              <select id="row-art-fit" data-row-art-fit data-row-setting><option value="cover">Cover · crop to fill</option><option value="contain">Contain · show whole image</option></select>
+            </label>
+            <label for="row-reader-width">Available width limit<input id="row-reader-width" data-row-width type="range" min="320" max="1000" step="20" value="1000"></label>
+          </fieldset>
+          <p class="row-study-status"><output data-row-output for="row-first-layout row-second-layout row-height-share row-gutter row-art-fit">Row 1: full width, 25% height. Row 2: 50/50, 75% height. Gutter: 24 design px. Usable row heights: 278 / 834 design px.</output></p>
+          <p class="row-study-status"><output data-lab-output for="row-reader-width">Width limit: 1000px. The viewport may be narrower.</output></p>
+          <p><a href="#row-study-page">Return to the composition</a></p>
+        </div>
+      </section>
+
+      <h3 id="row-names">Names describe independent choices</h3>
+      <p>A row is an <code>.enc-band</code> containing one or two <code>.enc-panel</code> elements. The row arranges the panels; the page allocates their height. Artwork keeps its own fit and focal position. A 25/75 split reads in source order, first panel then second panel.</p>
+      <dl class="row-study-reference">
+        <div><dt>Full-width row</dt><dd><code>.enc-layout--columns-full</code> · one image across the usable page width.</dd></div>
+        <div><dt>Equal pair</dt><dd><code>.enc-layout--columns-50-50</code> · two equal image boxes sharing a row.</dd></div>
+        <div><dt>Unequal pairs</dt><dd><code>.enc-layout--columns-25-75</code> or <code>--columns-75-25</code> · first/second shares of horizontal space after the gutter.</dd></div>
+        <div><dt>Row height shares</dt><dd><code>.enc-layout--rows-25-75</code>, <code>--rows-50-50</code> or <code>--rows-75-25</code> · a two-row page allocates the usable vertical space.</dd></div>
+        <div><dt>Image fitting</dt><dd><code>.enc-fit-cover</code> (default) fills the image box; <code>.enc-fit-contain</code>, <code>--stretch</code> and <code>--none</code> are also available. <code>--enc-art-position</code> chooses the focal point. Placement modes (<code>.enc-art--flow</code>, <code>--layer</code>, additive <code>--breakout</code>) are separate from fit. None of these change panel geometry.</dd></div>
+      </dl>
+      <p><strong>Public composition presets:</strong> the <code>enc-layout--columns-*</code> and <code>enc-layout--rows-*</code> classes now come from Enceinte. Their names were reviewed on the <a href="#candidate-names">layout strategies comparison</a>. Remaining <code>row-study-*</code> classes style the docs interface and sample page.</p>
+
+      <h3>Percentages share the usable space</h3>
+      <p>As agreed, subtract page margins and gutters first. On this 1200px page, two 32px margins and a 24px gutter leave <strong>1112px</strong>: a 25/75 height division gives <strong>278px and 834px</strong>. Both rows fit exactly. Increasing the gutter reduces the available track space while preserving the ratio.</p>
+      <p>A split row has 936px of usable width before its own gutter. After a 24px gutter, 25/75 gives <strong>228px and 684px</strong>. A full-width row uses all 936px. Panel borders sit inside these boxes; image fitting uses each panel's interior.</p>
+      <p>This first study requires a fixed page height. An auto-height page needs authored design lengths or another definite sizing reference; a percentage of an unknown page height cannot establish a row height. Additional rows would share the space remaining after all their gutters.</p>
+
+      <details>
+        <summary>View row specimen HTML</summary>
+        <p>Initial composition: one full-width quarter-height row above an equal pair taking the remaining three quarters. The live controls keep a hidden second panel ready for the full-width row; this essential authored example omits that inactive panel and the labels. Replace <code>image-a.webp</code>, <code>image-b.webp</code> and <code>image-c.webp</code> with your own image files.</p>
+        <pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book row-study-book" lang="en"&gt;
+    &lt;section class="enc-page row-study-page enc-layout--rows-25-75"
+             aria-label="Two-row page"&gt;
+      &lt;div class="enc-band enc-layout--columns-full"&gt;
+        &lt;div class="enc-panel"&gt;
+          &lt;img class="enc-art" src="image-a.webp" alt="Describe the first image."&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-band enc-layout--columns-50-50"&gt;
+        &lt;div class="enc-panel"&gt;
+          &lt;img class="enc-art" src="image-b.webp" alt="Describe the second image."&gt;
+        &lt;/div&gt;
+        &lt;div class="enc-panel"&gt;
+          &lt;img class="enc-art" src="image-c.webp" alt="Describe the third image."&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+      </details>
+      <details>
+        <summary>View Sass approach</summary>
+        <p>The app imports the public <code>enceinte/style.css</code>. Row and column presets come from the package; app Sass supplies authored dimensions and spacing.</p>
+        <pre><code>.row-study-book {
+  --enc-design-width: 1000px;
+  --enc-gutter: 24px;
+}
+
+.row-study-page {
+  --enc-page-height: 1200px;
+  padding: 32px;
+}</code></pre>
+      </details>
+      
+      </section>
+      <section class="lab-study" id="inset" aria-labelledby="inset-heading">
+        <h2 id="inset-heading">Inset &amp; zoom callout panels</h2>
+        <p><code>.enc-panel--inset</code> floats a picture-in-picture panel over an establishing shot with a crisp halo and shadow. Add <code>data-enc-callout=&quot;x,y[,r]&quot;</code> (or <code>panelId:x,y[,r]</code> across sibling panels) and the reader draws an SVG leader cone and optional focus reticle in exact design pixels—connecting to silhouette corners on rectangular insets and tangent edges on circular insets.</p>
+        <div class="enc-reader specimen-reader">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page" aria-label="Nested inset and zoom callout specimen" style="--enc-page-height: 580px; --enc-page-margin: 24px">
+              <div class="enc-panel" style="--enc-panel-height: 532px">
+                <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Wide calibration chart establishing panel.">
+                <p class="enc-caption enc-caption--top-start">Nested picture-in-picture insets</p>
+                <div class="enc-panel enc-panel--inset" data-enc-callout="28,62,7" style="--enc-panel-x: 56%; --enc-panel-y: 50%; --enc-panel-width: 38%; --enc-panel-height: 42%; --enc-zoom-stroke: #f5f0e6; --enc-zoom-fill: rgb(245 240 230 / 16%)">
+                  <div class="enc-art-frame">
+                    <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Magnified crop of the lower-left target region." style="--enc-art-scale: 2.2; --enc-art-origin: 28% 62%">
+                  </div>
+                  <p class="enc-caption enc-caption--bottom-end">Detail crop</p>
+                </div>
+                <div class="enc-panel enc-panel--inset enc-panel--shape-circle" data-enc-callout="52,32,5" style="--enc-panel-x: 72%; --enc-panel-y: 8%; --enc-panel-width: 170px; --enc-panel-height: 170px; --enc-zoom-stroke: #f5f0e6; --enc-zoom-dash: 6 4">
+                  <div class="enc-art-frame">
+                    <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Circular magnified crop of the center-top region." style="--enc-art-scale: 2.6; --enc-art-origin: 52% 32%">
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="enc-page enc-layout--freeform" aria-label="Cross-panel sibling zoom callout specimen" style="--enc-page-height: 460px; --enc-page-margin: 24px">
+              <div class="enc-band enc-band--safe">
+                <div class="enc-panel enc-panel--absolute" id="inset-wide" style="--enc-panel-width: 620px; --enc-panel-height: 412px">
+                  <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Establishing panel targeted by a sibling inset.">
+                  <p class="enc-caption enc-caption--top-start">Sibling panel zoom via panelId:x,y,r</p>
+                </div>
+                <div class="enc-panel enc-panel--inset enc-panel--clip" data-enc-callout="inset-wide:42,56,7" style="--enc-panel-x: 664px; --enc-panel-y: 68px; --enc-panel-width: 288px; --enc-panel-height: 276px; --enc-zoom-stroke: #f5f0e6; --enc-zoom-fill: rgb(245 240 230 / 12%)">
+                  <img class="enc-art enc-art--layer" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Sibling callout zoomed into the target panel." style="--enc-art-scale: 2.4; --enc-art-origin: 42% 56%">
+                  <p class="enc-caption enc-caption--bottom-start">Zoomed callout</p>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View inset &amp; zoom HTML</summary><p>Fragment: place this outer panel inside an <code>.enc-page</code> on an <code>.enc-book</code> (it establishes the inset panel’s coordinate space) and initialize with <code>createReader()</code> to draw the callout connector and matching frames.</p><pre><code>&lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 532px&quot;&gt;
+  &lt;img class=&quot;enc-art&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; alt=&quot;Wide shot.&quot;&gt;
+  &lt;div class=&quot;enc-panel enc-panel--inset&quot; data-enc-callout=&quot;28,62,7&quot;
+       style=&quot;--enc-panel-x: 56%; --enc-panel-y: 50%; --enc-panel-width: 38%; --enc-panel-height: 42%&quot;&gt;
+    &lt;div class=&quot;enc-art-frame&quot;&gt;
+      &lt;img class=&quot;enc-art enc-art--layer&quot; src=&quot;../../assets/layout/crop-chart.svg&quot; alt=&quot;Magnified detail.&quot;
+           style=&quot;--enc-art-scale: 2.2; --enc-art-origin: 28% 62%&quot;&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+        <details><summary>View zoom tokens</summary><pre><code>.enc-panel--inset {
+  --enc-zoom-stroke: var(--enc-panel-border-color, var(--enc-ink));
+  --enc-zoom-width: 2.5px;
+  --enc-zoom-fill: rgb(255 255 255 / 14%);
+  --enc-zoom-dash: none;
+}
+/* Set these on the inset panel that carries data-enc-callout. */</code></pre></details>
+      </section>
+      <h2 id="band-settings">Bands, insets and edge bleed</h2>
+      <details><summary>Local band dimensions and inset shadow</summary><pre><code>.enc-band {
+  --enc-band-width: 75%;
+  --enc-band-ratio: 3 / 2;
+}
+.enc-panel--inset {
+  --enc-panel-inset-halo: 4px;
+  --enc-panel-inset-halo-color: var(--enc-canvas-bg);
+  --enc-panel-inset-shadow: 0 4px 10px rgb(0 0 0 / 30%);
+}</code></pre></details>
+      <p>Use a four-value <code>--enc-page-margin</code> for unequal edges. The reader measures each side so a panel can bleed through its own margin and preserve the inner gutter.</p>
+      <details><summary>Asymmetric bleed in a two-panel row</summary><pre><code>&lt;section class="enc-page enc-layout--columns-50-50"
+         style="--enc-page-margin: 20px 32px 24px 40px; --enc-page-height: 420px"&gt;
+  &lt;div class="enc-panel enc-panel--bleed-left"&gt;Left edge at trim&lt;/div&gt;
+  &lt;div class="enc-panel"&gt;Right edge 32px inside trim&lt;/div&gt;
+&lt;/section&gt;</code></pre></details>
+      <p>To keep a left bleed aligned before <code>createReader()</code> runs and after <code>destroy()</code>, share the side margin with a scoped CSS rule. This example uses 20px above and below and 40px on both sides.</p>
+      <details><summary>Preserve bleed during reader setup and teardown</summary><pre><code>.enc-page {
+  --side: 40px;
+  --enc-page-margin: 20px var(--side);
+}
+.enc-reader:not([data-enc-enhanced]) .enc-panel--bleed-left {
+  margin-left: calc(-1 * (var(--side) + var(--enc-page-bleed)));
+}</code></pre></details>
+      <p><a href="../../">Return to the specimen book</a></p>
+    </main>
+    <footer>Enceinte 0.1.0 · Living specimens · Licensed MITNC-1.0</footer>
+    <script type="module" src="/scripts/main.ts"></script>
+  </body>
+</html>

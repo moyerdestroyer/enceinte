@@ -1,0 +1,6 @@
+// Neutralize host section and paragraph fills before theme and surface rules.
+// Keep in-stage prose transparent so artwork remains visible beneath it.
+.enc-prose,
+.enc-prose :where(p:not([class]), h1, h2, h3) {
+  background-color: transparent;
+}

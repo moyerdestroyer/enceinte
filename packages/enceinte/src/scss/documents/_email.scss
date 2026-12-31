@@ -1,0 +1,69 @@
+.enc-email {
+  --enc-paragraph-indent: 0;
+  --enc-paragraph-gap: 0.7em;
+  --enc-email-x: 0%;
+  --enc-email-y: 0%;
+  --enc-email-width: auto;
+  --enc-email-max-width: none;
+  --enc-email-padding: 20px;
+  --enc-email-radius: 6px;
+  --enc-email-border: 2px;
+
+  margin: 0;
+  padding: var(--enc-email-padding);
+  color: var(--enc-email-ink, var(--enc-ink));
+  font-family: var(--enc-email-font, var(--enc-font-sans));
+  font-size: var(--enc-email-size, var(--enc-dialogue-size, 22px));
+  line-height: var(--enc-email-leading, 1.45);
+  background: var(--enc-email-background, var(--enc-paper));
+  border: var(--enc-email-border) solid var(--enc-email-outline, var(--enc-ink));
+  border-radius: var(--enc-email-radius);
+  overflow-wrap: break-word;
+}
+
+.enc-prose .enc-email {
+  margin-block: 1.25em;
+  font-size: var(--enc-email-size, 0.95em);
+}
+
+.enc-email--overlay {
+  position: absolute;
+  inset-inline-start: var(--enc-email-x);
+  inset-block-start: var(--enc-email-y);
+  z-index: 2;
+  width: var(--enc-email-width);
+  max-width: var(--enc-email-max-width);
+}
+
+.enc-email-header {
+  margin-block-end: 0.85em;
+  padding-block-end: 0.75em;
+  border-block-end: 1px solid var(--enc-stone);
+}
+
+.enc-email-subject {
+  margin: 0 0 0.45em;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.enc-email-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2em 0.75em;
+  margin: 0;
+  font-family: var(--enc-font-mono);
+  font-size: 0.72em;
+  line-height: 1.45;
+}
+
+.enc-email-meta :where(dt) {
+  color: var(--enc-muted);
+  font-weight: 700;
+}
+
+.enc-email-meta :where(dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

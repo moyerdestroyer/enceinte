@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/artwork.scss">
+    <title>Artwork transforms fixture</title>
+  </head>
+  <body>
+    <h1>Artwork transforms fixture</h1>
+    <div class="enc-reader" id="artwork-reader" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-page-margin: 40px; --enc-gutter: 20px">
+        <section class="enc-page enc-layout--grid-2x2" id="artwork-stage" aria-label="Artwork transform proofs" style="--enc-page-height: 760px">
+          <div class="enc-panel" id="panel-identity" style="--enc-panel-area: a">
+            <div class="enc-art-frame" id="frame-identity" style="--enc-art-x: 20px; --enc-art-y: 20px; --enc-art-width: 400px; --enc-art-height: 280px">
+              <img class="enc-art enc-art--layer" id="art-identity" src="./assets/plate.svg" width="1200" height="800" alt="Identity calibration plate.">
+            </div>
+            <p class="enc-caption" id="caption-identity" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Identity</p>
+          </div>
+
+          <div class="enc-panel" id="panel-mirror" style="--enc-panel-area: b">
+            <div class="enc-art-frame" style="--enc-art-x: 20px; --enc-art-y: 20px; --enc-art-width: 400px; --enc-art-height: 280px">
+              <img class="enc-art enc-art--layer" id="art-mirror" src="./assets/plate.svg" width="1200" height="800" alt="Mirrored calibration plate." style="--enc-art-scale: 1.2; --enc-art-scale-x: -1; --enc-art-scale-y: -1">
+            </div>
+            <p class="enc-caption" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Mirrored</p>
+          </div>
+
+          <div class="enc-panel" id="panel-composed" style="--enc-panel-area: c">
+            <div class="enc-art-frame" id="frame-composed" style="--enc-art-x: 20px; --enc-art-y: 20px; --enc-art-width: 400px; --enc-art-height: 280px">
+              <img class="enc-art enc-art--layer" id="art-composed" src="./assets/plate.svg" width="1200" height="800" alt="Composed rotate, skew and scale calibration plate." style="--enc-art-rotation: -15deg; --enc-art-skew-x: -10deg; --enc-art-skew-y: 5deg; --enc-art-scale: 1.2; --enc-art-scale-x: 1.1; --enc-art-scale-y: 0.9; --enc-art-origin: 20% 80%">
+            </div>
+            <p class="enc-caption" id="caption-composed" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Composed</p>
+          </div>
+
+          <div class="enc-panel enc-panel--shaped" id="panel-shaped" style="--enc-panel-area: d; --enc-panel-shape: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%)">
+            <picture class="enc-art enc-art--layer enc-fit-contain" id="art-picture" style="--enc-art-rotation: 12deg; --enc-art-scale-x: -1">
+              <img src="./assets/plate.svg" width="1200" height="800" alt="Mirrored and rotated picture element inside a polygon panel.">
+            </picture>
+            <p class="enc-caption" id="caption-shaped" style="--enc-caption-x: 36px; --enc-caption-y: 20px">Picture in polygon</p>
+          </div>
+        </section>
+
+        <section class="enc-page" id="artwork-reset-stage" aria-label="Local artwork transform reset proof" style="--enc-page-height: 360px">
+          <div class="enc-panel" id="panel-reset" style="--enc-panel-height: 280px; --enc-art-rotation: 25deg; --enc-art-skew-x: 12deg; --enc-art-scale-x: -1; --enc-art-origin: 0% 0%">
+            <div class="enc-art-frame">
+              <img class="enc-art enc-art--layer" id="art-reset" src="./assets/plate.svg" width="1200" height="800" alt="Fresh artwork layer resetting ancestor transform tokens.">
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

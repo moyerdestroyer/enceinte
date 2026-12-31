@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/pages.scss">
+    <title>Page types fixture</title>
+  </head>
+  <body>
+    <h1>Page types fixture</h1>
+    <div class="enc-reader" id="pages-reader" style="width: 1000px">
+      <article class="enc-book enc-format--comic" lang="en" style="--enc-design-width: 1000px; --enc-page-margin: 40px">
+        <section class="enc-page" id="cover" data-enc-type="cover" aria-label="Cover">
+          <img class="enc-art enc-art--layer" id="cover-art" src="./assets/plate.svg" width="1200" height="800" alt="Cover calibration plate.">
+          <header class="enc-prose enc-prose--editorial" id="cover-prose">
+            <h2 id="cover-title">Fixture Edition</h2>
+          </header>
+        </section>
+
+        <section class="enc-page enc-surface-paper" id="credits" data-enc-type="credits" data-enc-placement="left" aria-label="Credits">
+          <div class="enc-prose enc-prose--editorial">
+            <h2>Credits</h2>
+            <p>Authored credits stage without comic panels.</p>
+          </div>
+        </section>
+
+        <section class="enc-page" id="blank-01" data-enc-type="blank" aria-label="Blank page"></section>
+
+        <section class="enc-page enc-surface-parchment" id="divider-01" data-enc-type="divider" data-enc-placement="right" aria-label="Part one">
+          <div class="enc-prose enc-prose--editorial">
+            <h2>Part One</h2>
+          </div>
+        </section>
+
+        <section class="enc-page enc-layout--rows-50-50" id="page-01" data-enc-number="1" aria-label="Page one">
+          <div class="enc-panel"><p class="enc-caption">Panel one</p></div>
+          <div class="enc-panel"><p class="enc-caption">Panel two</p></div>
+        </section>
+
+        <section class="enc-spread enc-layout--split-vertical" id="spread-02" data-enc-number="2-3" style="--enc-page-ratio: 3 / 2" aria-label="Spread">
+          <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">Spread left</p></div>
+          <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption">Spread right</p></div>
+        </section>
+      </article>
+    </div>
+
+    <div class="enc-reader" id="diagnostics-reader" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px">
+        <section class="enc-page" id="diag-splash" data-enc-type="splash" style="--enc-page-height: 300px" aria-label="Invalid type fallback">
+          <p class="enc-caption">Splash is a layout, not a page type</p>
+        </section>
+        <section class="enc-page" id="diag-unbounded" data-enc-type="blank" aria-label="Unbounded blank stage"></section>
+        <section class="enc-spread" id="diag-spread" data-enc-placement="left" style="--enc-page-height: 300px" aria-label="Spread with invalid placement hint">
+          <p class="enc-caption">Always standalone</p>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

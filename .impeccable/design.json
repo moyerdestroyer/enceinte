@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T14:39:57Z",
+  "title": "Design System: Enceinte",
+  "extensions": {
+    "colorMeta": {
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian",
+        "canonical": "#111110",
+        "tonalRamp": [
+          "oklch(15.00% 0.00071 106.60)",
+          "oklch(26.43% 0.00131 106.60)",
+          "oklch(37.86% 0.00172 106.60)",
+          "oklch(49.29% 0.00202 106.60)",
+          "oklch(60.71% 0.00202 106.60)",
+          "oklch(72.14% 0.00172 106.60)",
+          "oklch(83.57% 0.00131 106.60)",
+          "oklch(95.00% 0.00050 106.60)"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#1D1C1A",
+        "tonalRamp": [
+          "oklch(15.00% 0.00144 84.59)",
+          "oklch(26.43% 0.00267 84.59)",
+          "oklch(37.86% 0.00349 84.59)",
+          "oklch(49.29% 0.00410 84.59)",
+          "oklch(60.71% 0.00410 84.59)",
+          "oklch(72.14% 0.00349 84.59)",
+          "oklch(83.57% 0.00267 84.59)",
+          "oklch(95.00% 0.00103 84.59)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#2C2A27",
+        "tonalRamp": [
+          "oklch(15.00% 0.00214 78.23)",
+          "oklch(26.43% 0.00398 78.23)",
+          "oklch(37.86% 0.00520 78.23)",
+          "oklch(49.29% 0.00612 78.23)",
+          "oklch(60.71% 0.00612 78.23)",
+          "oklch(72.14% 0.00520 78.23)",
+          "oklch(83.57% 0.00398 78.23)",
+          "oklch(95.00% 0.00153 78.23)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#494640",
+        "tonalRamp": [
+          "oklch(15.00% 0.00374 84.59)",
+          "oklch(26.43% 0.00694 84.59)",
+          "oklch(37.86% 0.00907 84.59)",
+          "oklch(49.29% 0.01067 84.59)",
+          "oklch(60.71% 0.01067 84.59)",
+          "oklch(72.14% 0.00907 84.59)",
+          "oklch(83.57% 0.00694 84.59)",
+          "oklch(95.00% 0.00267 84.59)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#A8A49C",
+        "tonalRamp": [
+          "oklch(15.00% 0.00446 84.59)",
+          "oklch(26.43% 0.00829 84.59)",
+          "oklch(37.86% 0.01082 84.59)",
+          "oklch(49.29% 0.01273 84.59)",
+          "oklch(60.71% 0.01273 84.59)",
+          "oklch(72.14% 0.01082 84.59)",
+          "oklch(83.57% 0.00829 84.59)",
+          "oklch(95.00% 0.00318 84.59)"
+        ]
+      },
+      "ivory": {
+        "role": "primary",
+        "displayName": "Ivory",
+        "canonical": "#EAE5DB",
+        "tonalRamp": [
+          "oklch(15.00% 0.00509 84.59)",
+          "oklch(26.43% 0.00945 84.59)",
+          "oklch(37.86% 0.01233 84.59)",
+          "oklch(49.29% 0.01452 84.59)",
+          "oklch(60.71% 0.01452 84.59)",
+          "oklch(72.14% 0.01233 84.59)",
+          "oklch(83.57% 0.00945 84.59)",
+          "oklch(95.00% 0.00363 84.59)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F5F0E6",
+        "tonalRamp": [
+          "oklch(15.00% 0.00563 84.59)",
+          "oklch(26.43% 0.01044 84.59)",
+          "oklch(37.86% 0.01363 84.59)",
+          "oklch(49.29% 0.01605 84.59)",
+          "oklch(60.71% 0.01605 84.59)",
+          "oklch(72.14% 0.01363 84.59)",
+          "oklch(83.57% 0.01044 84.59)",
+          "oklch(95.00% 0.00402 84.59)"
+        ]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#E6D7B5",
+        "tonalRamp": [
+          "oklch(15.00% 0.01213 84.59)",
+          "oklch(26.43% 0.02253 84.59)",
+          "oklch(37.86% 0.02941 84.59)",
+          "oklch(49.29% 0.03462 84.59)",
+          "oklch(60.71% 0.03462 84.59)",
+          "oklch(72.14% 0.02941 84.59)",
+          "oklch(83.57% 0.02253 84.59)",
+          "oklch(95.00% 0.00866 84.59)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#181715",
+        "tonalRamp": [
+          "oklch(15.00% 0.00055 84.59)",
+          "oklch(26.43% 0.00102 84.59)",
+          "oklch(37.86% 0.00133 84.59)",
+          "oklch(49.29% 0.00156 84.59)",
+          "oklch(60.71% 0.00156 84.59)",
+          "oklch(72.14% 0.00133 84.59)",
+          "oklch(83.57% 0.00102 84.59)",
+          "oklch(95.00% 0.00039 84.59)"
+        ]
+      },
+      "antique-gold": {
+        "role": "primary",
+        "displayName": "Antique Gold",
+        "canonical": "#C5A36C",
+        "tonalRamp": [
+          "oklch(15.00% 0.01631 79.05)",
+          "oklch(26.43% 0.03028 79.05)",
+          "oklch(37.86% 0.03953 79.05)",
+          "oklch(49.29% 0.04654 79.05)",
+          "oklch(60.71% 0.04654 79.05)",
+          "oklch(72.14% 0.03953 79.05)",
+          "oklch(83.57% 0.03028 79.05)",
+          "oklch(95.00% 0.01164 79.05)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display, provisional",
+        "purpose": "DeevadHand bold fills the authored display role; the final comic family is undecided."
+      },
+      "sfx": {
+        "displayName": "Sound effects",
+        "purpose": "Bold DeevadHand for selectable sound effects on fixed stages."
+      },
+      "dialogue": {
+        "displayName": "Dialogue",
+        "purpose": "DeevadHand regular inside speech balloons on fixed stages."
+      },
+      "whisper": {
+        "displayName": "Whisper",
+        "purpose": "Real italic DeevadHand with a dashed outline."
+      },
+      "shout": {
+        "displayName": "Shout",
+        "purpose": "Bold DeevadHand with extra padding and a jagged enhanced silhouette."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Narration boxes on Parchment; literary captions switch to Alegreya in normal case."
+      },
+      "annotation": {
+        "displayName": "Floating annotation",
+        "purpose": "Unboxed lettering that inherits the authored surface text color."
+      },
+      "prose": {
+        "displayName": "Standalone literary prose",
+        "purpose": "Reflows without reader transformation; 65ch text measure."
+      },
+      "composition-prose": {
+        "displayName": "Fixed composition prose",
+        "purpose": "Design pixels scale uniformly with the authored page or spread."
+      },
+      "chapter": {
+        "displayName": "Chapter heading",
+        "purpose": "Em-derived prose hierarchy (~48px at the 19px standalone prose size)."
+      },
+      "section": {
+        "displayName": "Section heading",
+        "purpose": "Em-derived prose subheading (~28px at the 19px standalone prose size)."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Em-derived small prose role (~14px at the 19px standalone prose size)."
+      },
+      "handwritten": {
+        "displayName": "Personal document",
+        "purpose": "Kalam for notes and correspondence."
+      },
+      "technical": {
+        "displayName": "Technical",
+        "purpose": "IBM Plex Mono for transmissions and timestamps."
+      },
+      "sans": {
+        "displayName": "In-story digital UI",
+        "purpose": "IBM Plex Sans for messaging threads, email and social cards."
+      }
+    },
+    "shadows": [
+      {
+        "name": "inset-callout",
+        "value": "0 8px 20px rgb(0 0 0 / 32%)",
+        "purpose": "Default depth cue for .enc-panel--inset zoom callouts above their parent panel."
+      },
+      {
+        "name": "balloon-contour",
+        "value": "drop-shadow(0 4px 6px rgb(0 0 0 / 28%))",
+        "purpose": "Opt-in --enc-balloon-shadow contour shadow; Ink defaults to flat none."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Reveal and wipe transitions on translate, scale and mask-position channels."
+      },
+      {
+        "name": "ease-pop",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+        "purpose": "Gentle overshoot for pop reveals."
+      },
+      {
+        "name": "effect-duration",
+        "value": "0.65s",
+        "purpose": "Default --enc-effect-duration for viewport and stage reveal/impact presets."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "docs-compact",
+        "value": "600px"
+      },
+      {
+        "name": "comic-compact",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Novel prose",
+      "kind": "custom",
+      "refersTo": "prose-novel",
+      "description": "Standalone literary prose with a clear first paragraph and indented following paragraphs.",
+      "html": "<section class=\"ds-prose\"><h1>Novel</h1><p>The first paragraph begins without an indent.</p><p>The next paragraph follows the novel convention.</p></section>",
+      "css": ".ds-prose{width:100%;max-width:calc(65ch + 48px);margin-inline:auto;padding:var(--enc-prose-padding,24px);color:var(--enc-text,#181715);font-family:var(--enc-font-prose,'Alegreya',Georgia,serif);font-size:var(--enc-prose-size,19px);line-height:var(--enc-prose-leading,1.65);text-align:start;overflow-wrap:anywhere}.ds-prose p{max-width:none;margin:0;text-indent:1.5em;line-height:inherit}.ds-prose h1{margin:0 0 .5em;font-family:inherit;font-size:2.5263em;line-height:1.15;text-wrap:balance}.ds-prose h1+p{text-indent:0}.ds-prose a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}.ds-prose a:focus-visible{outline:3px solid var(--enc-accent,#C5A36C);outline-offset:3px}"
+    },
+    {
+      "name": "Editorial prose",
+      "kind": "custom",
+      "refersTo": "prose-editorial",
+      "description": "The same literary family and scale, with paragraph spacing instead of indents.",
+      "html": "<section class=\"ds-prose ds-editorial\"><h1>Editorial</h1><p>The first paragraph opens the section.</p><p>The next paragraph has one em of separation.</p></section>",
+      "css": ".ds-prose{width:100%;max-width:calc(65ch + 48px);margin-inline:auto;padding:var(--enc-prose-padding,24px);color:var(--enc-text,#181715);font-family:var(--enc-font-prose,'Alegreya',Georgia,serif);font-size:var(--enc-prose-size,19px);line-height:var(--enc-prose-leading,1.65);text-align:start;overflow-wrap:anywhere}.ds-prose p{max-width:none;margin:0;text-indent:1.5em;line-height:inherit}.ds-prose h1{margin:0 0 .5em;font-family:inherit;font-size:2.5263em;line-height:1.15;text-wrap:balance}.ds-prose h1+p{text-indent:0}.ds-prose a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}.ds-prose a:focus-visible{outline:3px solid var(--enc-accent,#C5A36C);outline-offset:3px}.ds-editorial p{text-indent:0;margin-block:0 1em}.ds-editorial p:last-child{margin-block-end:0}"
+    },
+    {
+      "name": "Dialogue balloon",
+      "kind": "custom",
+      "refersTo": "balloon",
+      "description": "Static dialogue outline with live text; comic sizes are authored design pixels.",
+      "html": "<p class=\"ds-balloon\">A voice inside a balloon.</p>",
+      "css": ".ds-balloon{display:inline-block;margin:0;padding:var(--enc-balloon-padding,15px 20px);color:var(--enc-balloon-ink,var(--enc-ink,#181715));background:var(--enc-balloon-background,var(--enc-paper,#F5F0E6));border:var(--enc-balloon-border,2px) solid var(--enc-balloon-outline,var(--enc-ink,#181715));border-radius:48% 52% 49% 51% / 47% 48% 52% 53%;font-family:var(--enc-lettering-font,var(--enc-font-lettering,'DeevadHand',cursive));font-size:var(--enc-lettering-size,var(--enc-dialogue-size,19px));line-height:var(--enc-dialogue-leading,1.12);text-align:center;text-transform:var(--enc-lettering-case,uppercase)}"
+    },
+    {
+      "name": "Whisper balloon",
+      "kind": "custom",
+      "refersTo": "balloon-whisper",
+      "description": "Real italic lettering and a dashed outline.",
+      "html": "<p class=\"ds-balloon ds-whisper\">A quiet voice.</p>",
+      "css": ".ds-balloon{display:inline-block;margin:0;padding:var(--enc-balloon-padding,15px 20px);color:var(--enc-balloon-ink,var(--enc-ink,#181715));background:var(--enc-balloon-background,var(--enc-paper,#F5F0E6));border:var(--enc-balloon-border,2px) solid var(--enc-balloon-outline,var(--enc-ink,#181715));border-radius:48% 52% 49% 51% / 47% 48% 52% 53%;font-family:var(--enc-lettering-font,var(--enc-font-lettering,'DeevadHand',cursive));font-size:var(--enc-lettering-size,var(--enc-dialogue-size,19px));line-height:var(--enc-dialogue-leading,1.12);text-align:center;text-transform:var(--enc-lettering-case,uppercase)}.ds-whisper{font-size:var(--enc-whisper-size,15px);font-style:italic;line-height:var(--enc-whisper-leading,1.15);border-style:dashed}"
+    },
+    {
+      "name": "Shout balloon (static fallback)",
+      "kind": "custom",
+      "refersTo": "balloon-shout",
+      "description": "Bold shout typography with the CSS fallback outline; the reader adds the trusted jagged SVG preset at runtime.",
+      "html": "<p class=\"ds-balloon ds-shout\">A raised voice!</p>",
+      "css": ".ds-balloon{display:inline-block;margin:0;padding:var(--enc-balloon-padding,15px 20px);color:var(--enc-balloon-ink,var(--enc-ink,#181715));background:var(--enc-balloon-background,var(--enc-paper,#F5F0E6));border:var(--enc-balloon-border,2px) solid var(--enc-balloon-outline,var(--enc-ink,#181715));border-radius:48% 52% 49% 51% / 47% 48% 52% 53%;font-family:var(--enc-lettering-font,var(--enc-font-lettering,'DeevadHand',cursive));font-size:var(--enc-lettering-size,var(--enc-dialogue-size,19px));line-height:var(--enc-dialogue-leading,1.12);text-align:center;text-transform:var(--enc-lettering-case,uppercase)}.ds-shout{padding:var(--enc-balloon-padding,18px 28px);font-size:var(--enc-shout-size,24px);font-weight:700;line-height:var(--enc-shout-leading,1.05)}"
+    },
+    {
+      "name": "Caption",
+      "kind": "custom",
+      "refersTo": "caption",
+      "description": "Parchment narration box with comic lettering.",
+      "html": "<p class=\"ds-caption\">A caption beside the action.</p>",
+      "css": ".ds-caption{display:inline-block;margin:0;padding:var(--enc-caption-padding,8px 14px);color:var(--enc-caption-ink,var(--enc-ink,#181715));background:var(--enc-caption-background,var(--enc-parchment,#E6D7B5));border:var(--enc-caption-border,2px) solid var(--enc-caption-outline,var(--enc-ink,#181715));font-family:var(--enc-lettering-font,var(--enc-font-lettering,'DeevadHand',cursive));font-size:var(--enc-lettering-size,var(--enc-caption-size,17px));line-height:var(--enc-caption-leading,1.2);text-transform:var(--enc-lettering-case,uppercase)}"
+    },
+    {
+      "name": "Floating annotation",
+      "kind": "custom",
+      "refersTo": "annotation",
+      "description": "Unboxed annotation using the authored surface text color.",
+      "html": "<p class=\"ds-caption ds-floating\">A pause.</p>",
+      "css": ".ds-caption{display:inline-block;margin:0;padding:var(--enc-caption-padding,8px 14px);color:var(--enc-caption-ink,var(--enc-ink,#181715));background:var(--enc-caption-background,var(--enc-parchment,#E6D7B5));border:var(--enc-caption-border,2px) solid var(--enc-caption-outline,var(--enc-ink,#181715));font-family:var(--enc-lettering-font,var(--enc-font-lettering,'DeevadHand',cursive));font-size:var(--enc-lettering-size,var(--enc-caption-size,17px));line-height:var(--enc-caption-leading,1.2);text-transform:var(--enc-lettering-case,uppercase)}.ds-floating{padding:0;color:var(--enc-text,#EAE5DB);background:transparent;border:0;font-size:var(--enc-annotation-size,15px);line-height:var(--enc-annotation-leading,1.25)}"
+    },
+    {
+      "name": "Messaging thread",
+      "kind": "custom",
+      "refersTo": "balloon",
+      "description": "In-story phone messaging panel using IBM Plex Sans and independent received/sent bubbles.",
+      "html": "<ol class=\"ds-messages\"><li class=\"ds-messages-header\">Emi</li><li class=\"ds-message ds-received\">You okay?</li><li class=\"ds-message ds-sent\">Just finished the jump.</li><li class=\"ds-meta\">Read 4:11 p.m.</li></ol>",
+      "css": ".ds-messages{display:flex;flex-direction:column;gap:8px;width:min(100%,320px);margin:0;padding:16px;list-style:none;background:var(--enc-canvas-bg,#1D1C1A);color:var(--enc-text,#EAE5DB);font-family:var(--enc-font-sans,'IBM Plex Sans',sans-serif);font-size:16px;line-height:1.4}.ds-messages-header{font-weight:700}.ds-message{width:fit-content;max-width:86%;padding:8px 14px;border-radius:16px}.ds-received{align-self:flex-start;background:var(--enc-graphite,#2C2A27)}.ds-sent{align-self:flex-end;background:var(--enc-accent,#C5A36C);color:var(--enc-ink,#181715)}.ds-meta{align-self:flex-end;color:var(--enc-muted,#A8A49C);font-size:12px}"
+    },
+    {
+      "name": "Personal document",
+      "kind": "custom",
+      "refersTo": "document",
+      "description": "Kalam handwriting on an independently selected Parchment surface; shown at the standalone prose scale.",
+      "html": "<div class=\"ds-document-context\"><section class=\"ds-document\"><p>A personal note in the margin.</p><p>Handwriting has its own role.</p></section></div>",
+      "css": ".ds-document-context{font-size:19px}.ds-document{padding:var(--enc-document-padding,1.5em);color:var(--enc-ink,#181715);background:var(--enc-parchment,#E6D7B5);font-family:var(--enc-font-handwritten,'Kalam',cursive);font-size:var(--enc-document-size,1.15em);line-height:1.6}.ds-document p{margin-block:0 .75em;text-indent:0}.ds-document p:last-child{margin-block-end:0}"
+    },
+    {
+      "name": "Technical transmission",
+      "kind": "custom",
+      "refersTo": "transmission",
+      "description": "IBM Plex Mono preserves whitespace and ordinary case; example at the 19px prose scale.",
+      "html": "<pre class=\"ds-transmission\">23:41:08 / SIGNAL RECEIVED\nChannel open.</pre>",
+      "css": ".ds-transmission{font-family:var(--enc-font-mono,'IBM Plex Mono',monospace);font-size:19px;font-style:normal;line-height:1.65;text-transform:none;white-space:pre-wrap;overflow-wrap:anywhere}"
+    },
+    {
+      "name": "Provisional display",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "DeevadHand bold serves the display role pending a confirmed display family.",
+      "html": "<p class=\"ds-display\">Rumble</p>",
+      "css": ".ds-display{color:var(--enc-display-color,var(--enc-text,#EAE5DB));font-family:var(--enc-font-display,'DeevadHand',cursive);font-size:var(--enc-display-size,112px);font-weight:700;line-height:var(--enc-display-leading,1)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An illustrated novel that can become a comic at any moment",
+    "overview": "Ink is the confirmed default authored vocabulary: contemporary, print-inspired, warm and restrained. Traditional comic lettering, literary typography and personal documents can share a publication without an obligatory visual transition. The guiding product language is “one visual vocabulary but multiple storytelling formats.”\n\nThe frontmatter describes authored Ink defaults, not the developer documentation interface or Squad of Four's final identity. Artistic theme (Ink/Noir), authored surface (Night/Paper/Parchment) and storytelling format (comic/Novel/Editorial) are independent. Reader environment and controls have their own system-font presentation. Surrounding app styling stays outside the package.",
+    "keyCharacteristics": [
+      "Warm dark reading surfaces and light paper documents, without default texture, gradients, artificial aging or grunge.",
+      "Six authored typography roles supplied by five locally bundled families.",
+      "Reflowing prose alongside uniformly scaled fixed compositions, with live selectable HTML text.",
+      "Story-neutral primitives; no prescribed story accent, artwork or Squad of Four identity."
+    ],
+    "rules": [
+      {
+        "name": "The Independent Axes Rule",
+        "body": "A theme supplies artistic roles, a surface supplies its local background/text relationship, and a format supplies storytelling conventions. None silently selects the others.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Text Scales Rule",
+        "body": "Standalone prose reflows at viewport width; fixed-page prose and comic lettering retain their authored proportions under one page scale.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** combine prose, comic pages and documents within one vocabulary when the story calls for it.",
+      "**Do** keep theme, surface, format and reader presentation independent.",
+      "**Do** preserve fixed composition geometry and genuinely reflow standalone prose.",
+      "**Do** use selectable semantic HTML text and reversible reader enhancements (`destroy()`).",
+      "**Do** keep system-font controls outside the authored page, announce changes and make panel and lettering bounds optional screen annotations.",
+      "**Do** treat the CSS sunrise as sample artwork for the starter and Reader Lab inspector.",
+      "**Do** record a decision's scope and link its source or fixture when updating this document."
+    ],
+    "donts": [
+      "**Don't** treat Literary as an artistic theme or require a visual transition between formats.",
+      "**Don't** recolor the docs interface or canonize Squad of Four's provisional identity through Ink tokens.",
+      "**Don't** add default textures, gradients, grunge or a compulsory story accent.",
+      "**Don't** advertise custom arbitrary SVG path masks, compound multi-panel merged frames or production print export unless their prototype gates pass.",
+      "**Don't** bundle unreviewed fonts or assets, invent comic narrative, or promote display-font placeholders into final comic art direction."
+    ]
+  }
+}

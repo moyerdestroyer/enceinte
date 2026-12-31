@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/formats-comic.scss">
+    <title>Comic formats, inset zoom and action lines fixture</title>
+  </head>
+  <body>
+    <h1>Comic formats, inset zoom and action lines fixture</h1>
+    <div class="enc-reader" id="comic-formats-reader" style="width: 1000px">
+      <article class="enc-book enc-theme-ink" lang="en" style="--enc-design-width: 1000px">
+        <section class="enc-page enc-layout--columns-50-50" id="editorial-formats-stage" aria-label="Sticky note, email and social post" style="--enc-page-height: 540px">
+          <div class="enc-panel" id="panel-note">
+            <aside class="enc-note enc-note--overlay enc-note--tape" id="sticky-note"
+                   style="--enc-note-x: 40px; --enc-note-y: 60px; --enc-note-width: 240px; --enc-note-rotation: -3deg">
+              <p>Spare key is under the mat.</p>
+            </aside>
+            <article class="enc-post enc-post--overlay" id="social-post"
+                     style="--enc-post-x: 32px; --enc-post-y: 250px; --enc-post-width: 390px">
+              <header class="enc-post-header">
+                <span class="enc-post-author">Nadia K.</span>
+                <span class="enc-post-handle">@nadiak_art</span>
+                <time class="enc-timestamp">2m</time>
+              </header>
+              <div class="enc-post-body"><p>Harbor skies cleared up.</p></div>
+              <footer class="enc-post-meta"><span>14 replies</span><span>82 likes</span></footer>
+            </article>
+          </div>
+          <div class="enc-panel" id="panel-email">
+            <article class="enc-email" id="inbox-email">
+              <header class="enc-email-header">
+                <p class="enc-email-subject">Re: Gate codes</p>
+                <dl class="enc-email-meta">
+                  <dt>From</dt><dd>mira@station4.local</dd>
+                  <dt>To</dt><dd>dispatch@station4.local</dd>
+                </dl>
+              </header>
+              <div class="enc-email-body">
+                <p>East lock cycled twice overnight.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="enc-page enc-layout--freeform" id="inset-stage" aria-label="Inset and zoom panels" style="--enc-page-height: 500px">
+          <div class="enc-panel enc-panel--absolute" id="base-panel" style="--enc-panel-x: 20px; --enc-panel-y: 20px; --enc-panel-width: 600px; --enc-panel-height: 440px">
+            <div class="enc-panel enc-panel--inset" id="nested-inset" data-enc-callout="25,60,6"
+                 style="--enc-panel-x: 55%; --enc-panel-y: 50%; --enc-panel-width: 38%; --enc-panel-height: 40%; --enc-zoom-stroke: #f5f0e6">
+              <p class="enc-caption enc-caption--bottom-end">Nested</p>
+            </div>
+          </div>
+          <div class="enc-panel enc-panel--inset enc-panel--shape-circle" id="sibling-inset" data-enc-callout="base-panel:40,30,5"
+               style="--enc-panel-x: 700px; --enc-panel-y: 120px; --enc-panel-width: 220px; --enc-panel-height: 220px; --enc-zoom-dash: 6 4">
+          </div>
+        </section>
+
+        <section class="enc-page enc-layout--columns-50-50" id="action-lines-stage" aria-label="Speed lines and focus lines" style="--enc-page-height: 360px">
+          <div class="enc-panel" id="panel-speed">
+            <div class="enc-effect enc-effect--speed-lines" id="fx-speed" aria-hidden="true"></div>
+          </div>
+          <div class="enc-panel" id="panel-focus">
+            <div class="enc-effect enc-effect--focus-lines" id="fx-focus" aria-hidden="true"></div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

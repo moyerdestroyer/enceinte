@@ -1,0 +1,17 @@
+{
+  "prompt": "Origin: User supplied uploaded_media_1796266950417.jpg (uploaded into the working session) on 2026-12-02 for the Enceinte docs opening comic, replacing the previous traveler close-up. Artist, model and generation prompt not supplied. Converted at original 1024x1024 dimensions with ffmpeg libwebp quality 86, compression_level 6. User-authorized docs presentation; no broad reuse license granted.",
+  "createdAt": "2026-12-03T03:03:05.000Z",
+  "output_sha256": "082c4a429ee048851fdecdda0eadd60b856817cfbd23e2f2bad5ef8bde3639c1",
+  "origin": "User supplied in the working session for the Enceinte documentation opening comic on 2026-12-02.",
+  "source_file": "uploaded_media_1796266950417.jpg",
+  "source_sha256": "6f89323e35c46b6d1ebb2c9daefbd9715ceb5b3c44e5e1a144b5b6ce595d7247",
+  "source_dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "artist": "Not supplied",
+  "generation_model": "Not supplied",
+  "generation_prompt": "Not supplied; no generation was performed for this task.",
+  "permission": "Created by moyerdestroyer for the Enceinte docs origin comic and released under MITNC-1.0 (SPDX-License-Identifier: LicenseRef-MITNC-1.0).",
+  "conversion": "ffmpeg libwebp, quality 86, compression_level 6, original 1024x1024 dimensions; no content edits."
+}

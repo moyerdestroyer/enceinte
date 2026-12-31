@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Independent balloon tails fixture</title></head>
+  <body>
+    <h1>Independent balloon tails fixture</h1>
+    <div class="enc-reader" id="tails" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-dialogue-size: 28px">
+        <section class="enc-page enc-layout--freeform" id="tails-stage" aria-label="Balloon tails" style="--enc-page-height: 1120px">
+          <div class="enc-panel enc-panel--absolute" id="p1" style="--enc-panel-x: 40px; --enc-panel-y: 40px; --enc-panel-width: 440px; --enc-panel-height: 360px">
+            <div class="enc-balloon" id="b-local" data-enc-tail="76,78" style="--enc-balloon-x: 24px; --enc-balloon-y: 24px; --enc-balloon-width: 240px">
+              Local speech.
+            </div>
+            <div class="enc-balloon enc-balloon--shape-rounded-rectangle enc-balloon--whisper" id="b-whisper" data-enc-tail="24,84" style="--enc-balloon-x: 180px; --enc-balloon-y: 130px; --enc-balloon-width: 230px; --enc-balloon-background: rgb(245 240 230 / 0.78)">
+              Translucent whisper.
+            </div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="p2" style="--enc-panel-x: 520px; --enc-panel-y: 40px; --enc-panel-width: 440px; --enc-panel-height: 360px">
+            <div class="enc-balloon enc-balloon--thought" id="b-thought" data-enc-tail="62,82" style="--enc-balloon-x: 24px; --enc-balloon-y: 20px; --enc-balloon-width: 220px; --enc-balloon-padding: 24px 32px">
+              Thinking.
+            </div>
+            <div class="enc-balloon enc-balloon--shout" id="b-shout" data-enc-tail="24,84" style="--enc-balloon-x: 210px; --enc-balloon-y: 120px; --enc-balloon-width: 210px; --enc-balloon-padding: 26px 34px; --enc-shout-size: 32px">
+              Now!
+            </div>
+          </div>
+
+          <div class="enc-balloon enc-balloon--shape-oval" id="b-multi" data-enc-owner="p1 p2" data-enc-tail="p1:50,88 p2:50,88" style="--enc-balloon-x: 340px; --enc-balloon-y: 420px; --enc-balloon-width: 320px">
+            Both panels at once!
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="p3" style="--enc-panel-x: 60px; --enc-panel-y: 620px; --enc-panel-width: 400px; --enc-panel-height: 320px; --enc-panel-rotation: -6deg">
+            <div class="enc-balloon enc-balloon--shape-angular" id="b-rot-local" data-enc-tail="78,80" style="--enc-balloon-x: 20px; --enc-balloon-y: 20px; --enc-balloon-width: 210px">
+              Rotated local.
+            </div>
+            <div class="enc-balloon enc-balloon--shape-oval enc-balloon--breakout" id="b-rot-breakout" data-enc-tail="30,82" style="--enc-balloon-x: 230px; --enc-balloon-y: 24px; --enc-balloon-width: 230px">
+              Hoisted breakout.
+            </div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="p4" style="--enc-panel-x: 540px; --enc-panel-y: 620px; --enc-panel-width: 400px; --enc-panel-height: 320px; --enc-panel-rotation: 5deg">
+          </div>
+
+          <div class="enc-balloon enc-balloon--shape-capsule" id="b-cross-rot" data-enc-owner="p4" data-enc-tail="p4:35,75" style="--enc-balloon-x: 590px; --enc-balloon-y: 970px; --enc-balloon-width: 300px">
+            Into rotated panel.
+          </div>
+
+          <span class="enc-anchor" id="ref-p1-local" data-enc-ref="p1:76,78" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-p1-multi" data-enc-ref="p1:50,88" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-p2-multi" data-enc-ref="p2:50,88" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-p3-local" data-enc-ref="p3:78,80" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-p3-breakout" data-enc-ref="p3:30,82" aria-hidden="true"></span>
+          <span class="enc-anchor" id="ref-p4-cross" data-enc-ref="p4:35,75" aria-hidden="true"></span>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/tails.ts"></script>
+  </body>
+</html>

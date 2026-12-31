@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tgz
+.env
+.env.*
+!.env.example
+.DS_Store
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/review/
+.impeccable/shots/
+.commandcode/
+
+# Local image-generation study batches and scratch files
+apps/*/studies/
+__pycache__/
+*.pyc

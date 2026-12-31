@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dialogue, captions, sound effects and type at design scale.">
+    <title>Lettering Lab — Enceinte specimen book</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><a href="../../">Enceinte</a><nav aria-label="Documentation"><a href="../../">Specimen book</a><a href="../../#labs">Labs</a></nav></header>
+    <main id="main">
+      <h1>Lettering Lab</h1>
+      <p>Ink pairs DeevadHand dialogue with literary annotations and technical speech. These are live HTML specimens at a 1000px design width, with separate sizes for whispers, shouts, captions and display lettering.</p>
+      <nav class="lab-nav" aria-label="Specimen labs"><a href="../layout/">Layout Lab</a><a href="../lettering/" aria-current="page">Lettering Lab</a><a href="../editorial/">Editorial Lab</a><a href="../motion/">Motion Lab</a><a href="../theme/">Theme Lab</a><a href="../reader/">Reader Lab</a></nav>
+      <nav aria-label="Lettering Lab sections"><a href="#balloons">Start with a balloon</a> · <a href="#groups">Double balloons</a> · <a href="#voices">Voices &amp; scale</a> · <a href="#tails">Balloon tails</a> · <a href="#compound">Compound balloons</a> · <a href="#shapes">Balloon shapes</a> · <a href="#contour-tokens">Contour wrap &amp; appearance</a> · <a href="#auto-size">Auto-sizing</a> · <a href="#captions">Captions</a> · <a href="#fitting">Lettering fit</a> · <a href="#appearance">Appearance study</a></nav>
+      <section class="lab-section" aria-labelledby="balloons">
+        <h2 id="balloons">Start with a balloon</h2>
+        <p>A plain <code>enc-balloon</code> has no stem. Set its position and let the text determine its size. Ink supplies the type, padding, fill and outline. Add <code>data-enc-tail</code> only when you want to identify a speaker or direction.</p>
+<div class="enc-reader" data-balloon-basics>
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-layout--columns-50-50" aria-label="Plain and short-stem balloons"
+             style="--enc-page-height: 400px">
+      <div class="enc-panel">
+        <div class="enc-balloon" style="--enc-balloon-x: 10%; --enc-balloon-y: 24px; --enc-balloon-max-width: 80%">A plain balloon.</div>
+        <p class="enc-caption enc-caption--floating" style="--enc-caption-x: 24px; --enc-caption-y: 300px">No stem</p>
+      </div>
+      <div class="enc-panel">
+        <div class="enc-balloon" data-enc-tail="50,50"
+             style="--enc-balloon-x: 10%; --enc-balloon-y: 24px; --enc-balloon-max-width: 80%; --enc-balloon-tail-length: 32px">A short stem.</div>
+        <p class="enc-caption enc-caption--floating" style="--enc-caption-x: 24px; --enc-caption-y: 300px">Point toward the center</p>
+      </div>
+    </section>
+  </article>
+</div>
+      <details><summary>View balloon basics HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en"&gt;
+    &lt;section class="enc-page enc-layout--columns-50-50" aria-label="Plain and short-stem balloons"
+             style="--enc-page-height: 400px"&gt;
+      &lt;div class="enc-panel"&gt;
+        &lt;div class="enc-balloon" style="--enc-balloon-x: 10%; --enc-balloon-y: 24px; --enc-balloon-max-width: 80%"&gt;A plain balloon.&lt;/div&gt;
+        &lt;p class="enc-caption enc-caption--floating" style="--enc-caption-x: 24px; --enc-caption-y: 300px"&gt;No stem&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel"&gt;
+        &lt;div class="enc-balloon" data-enc-tail="50,50"
+             style="--enc-balloon-x: 10%; --enc-balloon-y: 24px; --enc-balloon-max-width: 80%; --enc-balloon-tail-length: 32px"&gt;A short stem.&lt;/div&gt;
+        &lt;p class="enc-caption enc-caption--floating" style="--enc-caption-x: 24px; --enc-caption-y: 300px"&gt;Point toward the center&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <p>Here <code>50,50</code> points toward the center of the owning panel, and <code>--enc-balloon-tail-length: 32px</code> caps the stem at a short design length. Change the target to point toward your speaker. An exact target inside the balloon cannot produce a stem; the <a href="#tails">tail workbench</a> explores placement and longer tails.</p>
+      </section>
+      <section class="lab-section" aria-labelledby="groups">
+        <h2 id="groups">Directional stems and double balloons</h2>
+        <p>Can a pause in one speaker’s narration survive a change of lettering size? Give each beat a paragraph in <code>enc-balloon-group</code>. Each paragraph sizes itself. The second sits a little farther in, linked to the first by a bridge.</p>
+<div class="enc-reader" data-balloon-groups>
+  <article class="enc-book" lang="en">
+    <section class="enc-page enc-layout--columns-50-50" aria-label="Directional stems and a double balloon"
+             style="--enc-page-height: 406px">
+      <div class="enc-panel">
+        <div class="enc-balloon" data-enc-tail="top-left"
+             style="--enc-balloon-x: 42px; --enc-balloon-y: 45px">Top-left</div>
+        <div class="enc-balloon" data-enc-tail="top"
+             style="--enc-balloon-x: 202px; --enc-balloon-y: 45px">Top</div>
+        <div class="enc-balloon" data-enc-tail="top-right"
+             style="--enc-balloon-x: 338px; --enc-balloon-y: 45px">Top-right</div>
+        <div class="enc-balloon" data-enc-tail="left"
+             style="--enc-balloon-x: 44px; --enc-balloon-y: 166px">Left</div>
+        <div class="enc-balloon" data-enc-tail="right"
+             style="--enc-balloon-x: 350px; --enc-balloon-y: 166px">Right</div>
+        <div class="enc-balloon" data-enc-tail="bottom-left"
+             style="--enc-balloon-x: 24px; --enc-balloon-y: 273px">Bottom-left</div>
+        <div class="enc-balloon" data-enc-tail="bottom"
+             style="--enc-balloon-x: 184px; --enc-balloon-y: 288px">Bottom</div>
+        <div class="enc-balloon" data-enc-tail="bottom-right"
+             style="--enc-balloon-x: 330px; --enc-balloon-y: 273px">Bottom-right</div>
+      </div>
+      <div class="enc-panel">
+        <div class="enc-balloon-group" data-enc-tail="bottom-right" style="--enc-balloon-x: 115px; --enc-balloon-y: 54px">
+          <p>I counted every light along the pier, all the way to the end.</p>
+          <p>Then one more blinked on, far out at sea.</p>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+        <details><summary>View double balloon HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en"&gt;
+    &lt;section class="enc-page enc-layout--columns-50-50" aria-label="Directional stems and a double balloon"
+             style="--enc-page-height: 406px"&gt;
+      &lt;div class="enc-panel"&gt;
+        &lt;div class="enc-balloon" data-enc-tail="top-left"
+             style="--enc-balloon-x: 42px; --enc-balloon-y: 45px"&gt;Top-left&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="top"
+             style="--enc-balloon-x: 202px; --enc-balloon-y: 45px"&gt;Top&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="top-right"
+             style="--enc-balloon-x: 338px; --enc-balloon-y: 45px"&gt;Top-right&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="left"
+             style="--enc-balloon-x: 44px; --enc-balloon-y: 166px"&gt;Left&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="right"
+             style="--enc-balloon-x: 350px; --enc-balloon-y: 166px"&gt;Right&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="bottom-left"
+             style="--enc-balloon-x: 24px; --enc-balloon-y: 273px"&gt;Bottom-left&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="bottom"
+             style="--enc-balloon-x: 184px; --enc-balloon-y: 288px"&gt;Bottom&lt;/div&gt;
+        &lt;div class="enc-balloon" data-enc-tail="bottom-right"
+             style="--enc-balloon-x: 330px; --enc-balloon-y: 273px"&gt;Bottom-right&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel"&gt;
+        &lt;div class="enc-balloon-group" data-enc-tail="bottom-right" style="--enc-balloon-x: 115px; --enc-balloon-y: 54px"&gt;
+          &lt;p&gt;I counted every light along the pier, all the way to the end.&lt;/p&gt;
+          &lt;p&gt;Then one more blinked on, far out at sea.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <p>Choose <code>top</code>, <code>top-right</code>, <code>right</code>, <code>bottom-right</code>, <code>bottom</code>, <code>bottom-left</code>, <code>left</code>, <code>top-left</code>, or a compass angle such as <code>155deg</code> (<code>0deg</code> points straight up, clockwise). A short stem extends 32 design pixels from the outline by default. Set <code>--enc-balloon-tail-length</code> to change it. Top directions start on the first paragraph, the others on the last. Omit the tail for narration without a visible speaker.</p>
+        <p>Move the whole group with <code>--enc-balloon-x</code> and <code>--enc-balloon-y</code>. Add another paragraph for another beat, or use <a href="#compound">manual connections</a> to place each balloon separately.</p>
+      </section>
+      <h2 id="voices">Voices &amp; design scale</h2>
+      <p>Ink starts at 19px for dialogue, 15px for whispers, 24px for shouts, 17px for captions and 15px for annotations. Adjust <code>--enc-dialogue-size</code> to resize the voices that share dialogue type. Use <code>--enc-lettering-size</code> on an individual element for a local override.</p>
+      <fieldset class="lab-controls" data-lab-controls><legend>Study controls</legend><label class="lab-copy-control" for="dialogue">Dialogue<textarea id="dialogue" data-lettering-copy rows="2" maxlength="160">What’s happening?</textarea></label><label for="lettering-size">Dialogue size<input id="lettering-size" data-lettering-size type="range" min="16" max="56" step="1" value="19"></label></fieldset>
+      <p class="lab-status"><output data-lab-output for="lettering-size">19 design px</output></p>
+      <div class="enc-reader specimen-reader lab-lettering-reader" data-lab-reader>
+  <article class="enc-book enc-theme-ink" lang="en" data-lab-book>
+    <section class="enc-page" id="lettering-study" aria-label="Ink lettering specimen">
+      <div class="enc-panel" style="--enc-panel-height: 1880px">
+        <p class="enc-caption">Narration · 17px / 1.2</p>
+        <div class="enc-balloon" data-balloon-copy style="--enc-balloon-x: 290px; --enc-balloon-y: 150px; --enc-balloon-width: 420px">What’s happening?</div>
+        <div class="enc-balloon enc-balloon--whisper" style="--enc-balloon-x: 160px; --enc-balloon-y: 370px; --enc-balloon-width: 680px">Keep your voice down.</div>
+        <div class="enc-balloon enc-balloon--thought" style="--enc-balloon-x: 190px; --enc-balloon-y: 570px; --enc-balloon-width: 620px">There must be an explanation.</div>
+        <div class="enc-balloon enc-balloon--shout" style="--enc-balloon-x: 280px; --enc-balloon-y: 810px; --enc-balloon-width: 440px">Get back!</div>
+        <div class="enc-balloon enc-balloon--electronic" style="--enc-balloon-x: 100px; --enc-balloon-y: 1050px; --enc-balloon-width: 800px">SIGNAL RECEIVED / 23:41</div>
+        <p class="enc-caption enc-caption--floating enc-caption--literary" style="--enc-caption-x: 60px; --enc-caption-y: 1330px">Floating annotation · 15px / 1.25</p>
+        <span class="enc-sfx" style="--enc-sfx-x: 60px; --enc-sfx-y: 1460px">RUMBLE</span>
+        <p class="enc-display ink-display-plate">DISPLACEMENT</p>
+      </div>
+    </section>
+  </article>
+</div>
+      <details><summary>View specimen HTML</summary><pre><code>&lt;div class=&quot;enc-reader specimen-reader lab-lettering-reader&quot; data-lab-reader&gt;
+  &lt;article class=&quot;enc-book enc-theme-ink&quot; lang=&quot;en&quot; data-lab-book&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;lettering-study&quot; aria-label=&quot;Ink lettering specimen&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 1880px&quot;&gt;
+        &lt;p class=&quot;enc-caption&quot;&gt;Narration · 17px / 1.2&lt;/p&gt;
+        &lt;div class=&quot;enc-balloon&quot; data-balloon-copy style=&quot;--enc-balloon-x: 290px; --enc-balloon-y: 150px; --enc-balloon-width: 420px&quot;&gt;What’s happening?&lt;/div&gt;
+        &lt;div class=&quot;enc-balloon enc-balloon--whisper&quot; style=&quot;--enc-balloon-x: 160px; --enc-balloon-y: 370px; --enc-balloon-width: 680px&quot;&gt;Keep your voice down.&lt;/div&gt;
+        &lt;div class=&quot;enc-balloon enc-balloon--thought&quot; style=&quot;--enc-balloon-x: 190px; --enc-balloon-y: 570px; --enc-balloon-width: 620px&quot;&gt;There must be an explanation.&lt;/div&gt;
+        &lt;div class=&quot;enc-balloon enc-balloon--shout&quot; style=&quot;--enc-balloon-x: 280px; --enc-balloon-y: 810px; --enc-balloon-width: 440px&quot;&gt;Get back!&lt;/div&gt;
+        &lt;div class=&quot;enc-balloon enc-balloon--electronic&quot; style=&quot;--enc-balloon-x: 100px; --enc-balloon-y: 1050px; --enc-balloon-width: 800px&quot;&gt;SIGNAL RECEIVED / 23:41&lt;/div&gt;
+        &lt;p class=&quot;enc-caption enc-caption--floating enc-caption--literary&quot; style=&quot;--enc-caption-x: 60px; --enc-caption-y: 1330px&quot;&gt;Floating annotation · 15px / 1.25&lt;/p&gt;
+        &lt;span class=&quot;enc-sfx&quot; style=&quot;--enc-sfx-x: 60px; --enc-sfx-y: 1460px&quot;&gt;RUMBLE&lt;/span&gt;
+        &lt;p class=&quot;enc-display ink-display-plate&quot;&gt;DISPLACEMENT&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      <details data-specimen-css><summary>View composition CSS</summary><pre><code>.specimen-reader .enc-caption {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+}
+
+.lab-lettering-reader .enc-page {
+  --enc-page-height: 1880px;
+}
+
+.lab-lettering-reader .enc-caption {
+  --enc-caption-width: 850px;
+}
+
+.ink-display-plate {
+  position: absolute;
+  inset: 1640px 60px auto;
+  margin: 0;
+}</code></pre><p>Load <code>enceinte/style.css</code> before these rules. The HTML and CSS show the initial composition. The lab controls belong to this site.</p></details>
+      <h2>What this study proves</h2>
+      <p>Whispers use real italic lettering and dashed SVG frames. Dialogue, thought, shout and electronic balloons all share one SVG contour renderer while keeping their source text as live, selectable HTML. Sizes and outlines scale together with the page.</p>
+            <section class="lab-section" aria-labelledby="tails">
+<h2 id="tails">Balloon tails</h2>
+      <p>Pointed, curved and dotted tails anchored to authored design coordinates through <code>data-enc-tail</code>. Fill and stroke share one closed SVG path with zero doubled interior seam, keeping HTML lettering live and selectable.</p>
+      <section data-tail-study aria-label="Interactive balloon tail workbench">
+        <form class="tail-study-controls" data-tail-controls>
+          <fieldset class="lab-controls"><legend>Adjust the tail</legend>
+            <label for="tail-shape">Shape<select id="tail-shape" name="shape"><option value="oval">Oval</option><option value="rounded-rectangle">Rounded rectangle</option><option value="capsule">Capsule</option><option value="cloud">Cloud</option><option value="burst">Burst</option><option value="angular">Angular</option></select></label>
+            <label for="tail-voice">Voice<select id="tail-voice" name="voice"><option value="speech">Dialogue</option><option value="whisper">Whisper</option><option value="thought">Thought</option><option value="shout">Shout</option><option value="electronic">Electronic</option></select></label>
+            <label for="tail-style">Tail style<select id="tail-style" name="tailStyle"><option value="auto">Auto</option><option value="curved">Curved</option><option value="straight">Straight</option><option value="thought">Thought bubbles</option></select></label>
+            <label for="tail-preset">Target preset<select id="tail-preset" name="preset"><option value="72,86">South-east (72, 86)</option><option value="22,86">Bottom-left (22, 86)</option><option value="50,10">Directly north (50, 10)</option><option value="10,48">West (10, 48)</option><option value="90,48">East (90, 48)</option><option value="80,12">North-east (80, 12)</option></select></label>
+            <label for="tail-x">Target X (%)<input id="tail-x" name="targetX" type="range" min="5" max="95" value="72"></label>
+            <label for="tail-y">Target Y (%)<input id="tail-y" name="targetY" type="range" min="5" max="95" value="86"></label>
+            <label for="tail-width">Base width<input id="tail-width" name="tailWidth" type="range" min="14" max="44" value="26"></label>
+            <label for="tail-curve">Curve bend<input id="tail-curve" name="tailCurve" type="range" min="-35" max="35" value="22"></label>
+            <label for="tail-pad-block">Vertical padding<input id="tail-pad-block" name="padBlock" type="range" min="14" max="64" value="24"></label>
+            <label for="tail-pad-inline">Horizontal padding<input id="tail-pad-inline" name="padInline" type="range" min="20" max="96" value="36"></label>
+            <label class="lab-toggle" for="tail-alpha"><input id="tail-alpha" name="translucent" type="checkbox">Translucent fill (inspect seam)</label>
+            <button type="reset">Reset workbench</button>
+          </fieldset>
+        </form>
+        <p class="tail-study-status"><output data-tail-output aria-live="polite">Target 72,86 · auto (straight) tail · 26px base · padding 24px 36px.</output></p>
+
+        <figure class="tail-study-figure">
+          <div class="enc-reader enc-reader--endless tail-study-reader" data-tail-reader>
+            <article class="enc-book enc-theme-ink tail-study-book" lang="en">
+              <section class="enc-page enc-layout--freeform tail-study-page" aria-label="Interactive tail geometry workbench">
+                <div class="enc-panel enc-panel--absolute tail-study-panel" id="tail-workbench-panel">
+                  <p class="enc-caption enc-caption--floating tail-study-note">Target ring shows the exact authored coordinate (full 360°).</p>
+                  <div class="enc-balloon enc-balloon--shape-oval tail-study-balloon" id="tail-workbench-balloon" data-tail-balloon data-enc-tail="72,86">
+                    One seamless outline, no doubled seam.
+                  </div>
+                </div>
+                <span class="enc-anchor tail-study-marker" data-tail-marker data-enc-ref="tail-workbench-panel:72,86" aria-hidden="true"></span>
+              </section>
+            </article>
+          </div>
+          <figcaption>A 1000×560 stage with a centered balloon for 360° tail placement. Adjust padding for deep contours like burst/cloud, or toggle translucent fill and whisper dashes to confirm there is no interior seam.</figcaption>
+        </figure>
+      </section>
+
+      <h3>Multi-tail, thought trails and rotated breakouts</h3>
+      <p>Unqualified coordinates (<code>x,y</code>) target the balloon’s enclosing panel (or its <code>data-enc-owner</code> panel when placed outside a panel)—even after a rotated panel’s breakout is hoisted. Explicit <code>panelId:x,y</code> targets cross panel boundaries, and space-separated lists join multiple tails into one outline.</p>
+
+      <figure class="tail-study-figure">
+        <div class="enc-reader enc-reader--endless tail-study-reader" data-tail-scene-reader>
+          <article class="enc-book enc-theme-ink tail-study-book" lang="en">
+            <section class="enc-page enc-layout--freeform tail-scene-page" aria-label="Multi-tail, thought and breakout composition">
+              <div class="enc-panel enc-panel--absolute tail-scene-left" id="tail-left">
+                <p class="enc-caption enc-caption--floating tail-scene-label">Panel A · thought trail</p>
+                <div class="enc-balloon enc-balloon--thought tail-scene-thought" data-enc-tail="28,80">
+                  Is anyone else hearing that?
+                </div>
+              </div>
+
+              <div class="enc-panel enc-panel--absolute tail-scene-right" id="tail-right">
+                <p class="enc-caption enc-caption--floating tail-scene-label">Panel B · rotated −4° + breakout</p>
+                <div class="enc-balloon enc-balloon--shape-rounded-rectangle enc-balloon--breakout tail-scene-breakout" data-enc-tail="64,78">
+                  Keep your head down!
+                </div>
+              </div>
+
+              <div class="enc-balloon enc-balloon--shape-oval tail-scene-shared" data-enc-owner="tail-left tail-right" data-enc-tail="tail-left:68,78 tail-right:26,78">
+                Both of us saw it!
+              </div>
+
+              <span class="enc-anchor tail-study-marker" data-enc-ref="tail-left:28,80" aria-hidden="true"></span>
+              <span class="enc-anchor tail-study-marker" data-enc-ref="tail-left:68,78" aria-hidden="true"></span>
+              <span class="enc-anchor tail-study-marker" data-enc-ref="tail-right:26,78" aria-hidden="true"></span>
+              <span class="enc-anchor tail-study-marker" data-enc-ref="tail-right:64,78" aria-hidden="true"></span>
+            </section>
+          </article>
+        </div>
+        <figcaption>The shared center balloon owns one selectable utterance with two tails targeting Panels A and B. Panel B’s breakout balloon keeps targeting Panel B’s local coordinates after hoisting.</figcaption>
+      </figure>
+
+      <details class="tail-study-source"><summary>View tail markup and tokens</summary>
+        <pre><code>&lt;!-- Local panel target (0–100% of authored panel) --&gt;
+&lt;div class="enc-balloon"
+     data-enc-tail="72,78"
+     style="--enc-balloon-x: 12%; --enc-balloon-y: 12%;
+            --enc-balloon-width: 44%"&gt;
+  One seamless outline, no doubled seam.
+&lt;/div&gt;
+
+&lt;!-- External multi-tail balloon targeting two panels --&gt;
+&lt;div class="enc-balloon enc-balloon--shape-oval"
+     data-enc-owner="tail-left tail-right"
+     data-enc-tail="tail-left:68,78 tail-right:26,78"&gt;
+  Both of us saw it!
+&lt;/div&gt;
+
+/* Local tail and padding customization tokens (reset on each .enc-balloon) */
+--enc-balloon-tail-style: auto;   /* auto (straight, or thought on .enc-balloon--thought) | curved | straight | thought */
+--enc-balloon-tail-width: 26px;   /* study setting, default 15px */
+--enc-balloon-tail-curve: 0.22;   /* signed bend factor for curved and thought tails; 0 is straight */
+--enc-balloon-padding-block: 14px;
+--enc-balloon-padding-inline: 22px;</code></pre>
+        <p>Unknown panel IDs, malformed coordinates or targets inside the balloon’s own interior are safely omitted and emit a deduplicated <code>enc:composition-warning</code> with <code>reason: "invalid-tail-target"</code>.</p>
+      </details>
+
+      <h3>How the outline stays connected</h3>
+      <p>Enceinte draws each balloon in design pixels. The same SVG path carries the fill, outline and spliced stems, including translucent fills and dashed whispers. The words remain selectable HTML. This keeps a balloon attached to its speaker when the reader scales the page or moves a breakout above a rotated panel.</p>
+
+      <h3>Next in Lettering Lab</h3>
+      <p>Explore <a href="#compound">compound (connected/merged) balloons</a>, <a href="#fitting">lettering fit</a> or <a href="../../">return to the specimen book</a>.</p>
+      </section>
+
+      <section class="lab-section" aria-labelledby="compound">
+<h2 id="compound">Compound balloons</h2>
+      <p>Link two or more sibling balloons with <code>data-enc-connect</code>. Overlapping balloons fuse into one continuous silhouette; separated balloons join through a curved concave bridge—always with one closed SVG outline, zero interior seams and ordinary selectable HTML text in reading order.</p>
+      <section data-compound-study aria-label="Interactive compound balloon workbench">
+        <form class="compound-study-controls" data-compound-controls>
+          <fieldset class="lab-controls"><legend>Adjust compound geometry</legend>
+            <label for="compound-gap">Separation<input id="compound-gap" name="gap" type="range" min="-28" max="90" value="-12"></label>
+            <label for="compound-bridge">Bridge width<input id="compound-bridge" name="bridgeWidth" type="range" min="14" max="40" value="24"></label>
+            <label for="compound-voice">Voice<select id="compound-voice" name="voice"><option value="speech">Dialogue</option><option value="whisper">Whisper (dashed)</option><option value="thought">Thought</option></select></label>
+            <label class="lab-toggle" for="compound-alpha"><input id="compound-alpha" name="translucent" type="checkbox">Translucent fill (inspect seam)</label>
+            <button type="reset">Reset workbench</button>
+          </fieldset>
+        </form>
+        <p class="compound-study-status"><output data-compound-output aria-live="polite">Overlapping (−12px) · fused silhouette · 24px bridge width.</output></p>
+
+        <figure class="compound-study-figure">
+          <div class="enc-reader enc-reader--endless compound-study-reader" data-compound-reader>
+            <article class="enc-book enc-theme-ink compound-study-book" lang="en">
+              <section class="enc-page enc-layout--freeform compound-study-page" aria-label="Interactive compound balloon workbench">
+                <div class="enc-panel enc-panel--absolute compound-study-panel" id="compound-wb-panel">
+                  <p class="enc-caption enc-caption--floating compound-study-note">Drag Separation from negative (fused) to positive (bridged neck).</p>
+                  <div class="enc-balloon enc-balloon--shape-oval compound-wb-first" id="compound-wb-a" data-compound-a>
+                    Wait a second—
+                  </div>
+                  <div class="enc-balloon enc-balloon--shape-oval compound-wb-second" id="compound-wb-b" data-compound-b data-enc-connect="compound-wb-a" data-enc-tail="28,84">
+                    did you hear that?
+                  </div>
+                </div>
+                <span class="enc-anchor tail-study-marker" data-enc-ref="compound-wb-panel:28,84" aria-hidden="true"></span>
+              </section>
+            </article>
+          </div>
+          <figcaption>A 1000×520 stage. The DOM-earliest balloon hosts one shared SVG path behind every linked balloon’s live HTML text, so translucent fills and dashed strokes show zero interior seam.</figcaption>
+        </figure>
+      </section>
+
+      <h3>Chains, mixed shapes and rotated panels</h3>
+      <p><code>data-enc-connect</code> supports 3+ balloon chains, mixed shapes (such as an oval fused with a rounded rectangle or capsule) and compound groups inside rotated panels.</p>
+
+      <figure class="compound-study-figure">
+        <div class="enc-reader enc-reader--endless compound-study-reader" data-compound-gallery-reader>
+          <article class="enc-book enc-theme-ink compound-study-book" lang="en">
+            <section class="enc-page enc-layout--freeform compound-gallery-page" aria-label="Compound balloon patterns">
+              <div class="enc-panel enc-panel--absolute compound-gallery-left" id="cg-left">
+                <p class="enc-caption enc-caption--floating compound-gallery-label">3-balloon chain · merged + bridged</p>
+                <div class="enc-balloon enc-balloon--shape-oval cg-chain-a" id="cg-a">First beat.</div>
+                <div class="enc-balloon enc-balloon--shape-oval cg-chain-b" id="cg-b" data-enc-connect="cg-a">Second beat—</div>
+                <div class="enc-balloon enc-balloon--shape-capsule cg-chain-c" id="cg-c" data-enc-connect="cg-b" data-enc-tail="24,84">and the landing!</div>
+              </div>
+              <div class="enc-panel enc-panel--absolute compound-gallery-right" id="cg-right">
+                <p class="enc-caption enc-caption--floating compound-gallery-label">Rotated −4° · translucent whisper bridge</p>
+                <div class="enc-balloon enc-balloon--shape-oval enc-balloon--whisper cg-rot-a" id="cg-ra" data-enc-tail="22,82">Keep low—</div>
+                <div class="enc-balloon enc-balloon--shape-rounded-rectangle enc-balloon--whisper cg-rot-b" id="cg-rb" data-enc-connect="cg-ra">not a word.</div>
+              </div>
+              <span class="enc-anchor tail-study-marker" data-enc-ref="cg-left:24,84" aria-hidden="true"></span>
+              <span class="enc-anchor tail-study-marker" data-enc-ref="cg-right:22,82" aria-hidden="true"></span>
+            </section>
+          </article>
+        </div>
+        <figcaption>Left: two overlapping ovals bridged to a trailing capsule with one tail. Right: two separated whisper balloons inside a −4° rotated panel sharing one continuous dashed outline.</figcaption>
+      </figure>
+
+      <details class="compound-study-source"><summary>View compound balloon markup and tokens</summary>
+        <pre><code>&lt;div class="enc-balloon enc-balloon--shape-oval" id="beat-1"
+     style="--enc-balloon-x: 40px; --enc-balloon-y: 36px;
+            --enc-balloon-width: 280px"&gt;
+  Wait a second—
+&lt;/div&gt;
+&lt;div class="enc-balloon enc-balloon--shape-oval" id="beat-2"
+     data-enc-connect="beat-1"
+     data-enc-tail="28,84"
+     style="--enc-balloon-x: 240px; --enc-balloon-y: 120px;
+            --enc-balloon-width: 280px"&gt;
+  did you hear that?
+&lt;/div&gt;
+
+/* Local bridge width token (reset on each .enc-balloon) */
+--enc-balloon-bridge-width: 24px;</code></pre>
+        <p>Connected balloons must live in the same coordinate container, rotation and layer band. Missing IDs, cross-panel mismatches or completely swallowed balloons emit a deduplicated <code>enc:composition-warning</code> with <code>reason: "invalid-balloon-connection"</code> and render each balloon safely on its own.</p>
+      </details>
+
+      <p><a href="#tails">Explore balloon tails</a> or <a href="../../">return to the specimen book</a>.</p>
+      </section>
+
+      <section class="lab-section" aria-labelledby="shapes">
+<h2 id="shapes">Balloon shapes</h2>
+      <p>The same words, six silhouettes. Compare classic ovals and rounded rectangles with capsules, clouds, bursts and angular frames. Change the voice without changing the shape.</p>
+      <section data-shape-study aria-label="Balloon shape comparison">
+        <details class="shape-study-adjust">
+          <summary>Adjust the comparison</summary>
+        <form class="shape-study-controls" data-shape-controls>
+          <fieldset class="lab-controls"><legend>Compare the shapes</legend>
+            <label class="lab-copy-control" for="shape-copy">Words<textarea id="shape-copy" name="copy" rows="2" maxlength="100">Room for every story.</textarea></label>
+            <label for="shape-voice">Voice<select id="shape-voice" name="voice"><option value="speech">Dialogue</option><option value="whisper">Whisper</option><option value="shout">Shout</option><option value="electronic">Electronic</option></select></label>
+            <label for="shape-size">Type size<input id="shape-size" name="size" type="range" min="24" max="44" value="34"></label>
+            <label for="shape-width">Bubble width<input id="shape-width" name="width" type="range" min="320" max="440" value="420"></label>
+            <label for="shape-radius">Rectangle corner radius<input id="shape-radius" name="radius" type="range" min="0" max="80" value="28"></label>
+            <button type="reset">Reset comparison</button>
+          </fieldset>
+        </form>
+        <p class="shape-study-status"><output data-shape-output aria-live="polite">34px type · 420px bubbles · SVG geometry; shape and voice are independent.</output></p>
+        </details>
+        <div class="shape-study-gallery">
+          <figure class="shape-study-specimen">
+            <div class="enc-reader enc-reader--endless shape-study-reader" data-shape-reader>
+              <article class="enc-book shape-study-book" lang="en">
+                <section class="enc-page shape-study-page" aria-label="Classic oval specimen">
+                  <div class="enc-balloon enc-balloon--shape-oval shape-study-balloon" data-shape-balloon="oval"><span class="shape-study-copy" data-shape-copy>Room for every story.</span></div>
+                </section>
+              </article>
+            </div>
+            <figcaption><h3>Classic oval</h3><p>A continuous curved silhouette for ordinary dialogue.</p></figcaption>
+          </figure>
+          <figure class="shape-study-specimen">
+            <div class="enc-reader enc-reader--endless shape-study-reader" data-shape-reader>
+              <article class="enc-book shape-study-book" lang="en">
+                <section class="enc-page shape-study-page" aria-label="Rounded rectangle specimen">
+                  <div class="enc-balloon enc-balloon--shape-rounded-rectangle shape-study-balloon" data-shape-balloon="rounded-rectangle"><span class="shape-study-copy" data-shape-copy>Room for every story.</span></div>
+                </section>
+              </article>
+            </div>
+            <figcaption><h3>Rounded rectangle</h3><p>A broad text region with adjustable corner radius.</p></figcaption>
+          </figure>
+          <figure class="shape-study-specimen">
+            <div class="enc-reader enc-reader--endless shape-study-reader" data-shape-reader>
+              <article class="enc-book shape-study-book" lang="en">
+                <section class="enc-page shape-study-page" aria-label="Capsule specimen">
+                  <div class="enc-balloon enc-balloon--shape-capsule shape-study-balloon" data-shape-balloon="capsule"><span class="shape-study-copy" data-shape-copy>Room for every story.</span></div>
+                </section>
+              </article>
+            </div>
+            <figcaption><h3>Capsule</h3><p>Long straight edges with fully rounded ends.</p></figcaption>
+          </figure>
+          <figure class="shape-study-specimen">
+            <div class="enc-reader enc-reader--endless shape-study-reader" data-shape-reader>
+              <article class="enc-book shape-study-book" lang="en">
+                <section class="enc-page shape-study-page" aria-label="Cloud specimen">
+                  <div class="enc-balloon enc-balloon--shape-cloud shape-study-balloon" data-shape-balloon="cloud"><span class="shape-study-copy" data-shape-copy>Room for every story.</span></div>
+                </section>
+              </article>
+            </div>
+            <figcaption><h3>Cloud</h3><p>A soft, scalloped contour, independent of thought or spoken voice.</p></figcaption>
+          </figure>
+          <figure class="shape-study-specimen">
+            <div class="enc-reader enc-reader--endless shape-study-reader" data-shape-reader>
+              <article class="enc-book shape-study-book" lang="en">
+                <section class="enc-page shape-study-page" aria-label="Burst specimen">
+                  <div class="enc-balloon enc-balloon--shape-burst shape-study-balloon" data-shape-balloon="burst"><span class="shape-study-copy" data-shape-copy>Room for every story.</span></div>
+                </section>
+              </article>
+            </div>
+            <figcaption><h3>Burst</h3><p>An emphatic outline that can also carry a quiet voice.</p></figcaption>
+          </figure>
+          <figure class="shape-study-specimen">
+            <div class="enc-reader enc-reader--endless shape-study-reader" data-shape-reader>
+              <article class="enc-book shape-study-book" lang="en">
+                <section class="enc-page shape-study-page" aria-label="Angular specimen">
+                  <div class="enc-balloon enc-balloon--shape-angular shape-study-balloon" data-shape-balloon="angular"><span class="shape-study-copy" data-shape-copy>Room for every story.</span></div>
+                </section>
+              </article>
+            </div>
+            <figcaption><h3>Angular</h3><p>Clipped corners with the same HTML text and paint controls.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+      <h3>Shape and voice are separate</h3>
+      <p>Each specimen uses the public package. The shape modifier chooses geometry; whisper, shout and electronic roles choose lettering. Shape never changes the words, type size, placement or padding. Fill and stroke share one SVG path beneath selectable HTML text.</p>
+      <details class="shape-study-source"><summary>View shape markup and tokens</summary>
+        <pre><code>&lt;div class="enc-balloon enc-balloon--shape-rounded-rectangle
+            enc-balloon--whisper"
+     style="--enc-balloon-width: 420px;
+            --enc-balloon-radius: 28px"&gt;
+  Room for &lt;em&gt;every&lt;/em&gt; story.
+&lt;/div&gt;
+
+// Shape options:
+// enc-balloon--shape-oval
+// enc-balloon--shape-rounded-rectangle
+// enc-balloon--shape-capsule
+// enc-balloon--shape-cloud
+// enc-balloon--shape-burst
+// enc-balloon--shape-angular
+
+// After changing a shape or authored size:
+reader.refresh();</code></pre>
+        <p><code>--enc-balloon-radius</code> accepts a nonnegative design-pixel length and defaults to 24px. The comparison uses 28px. Shape inputs reset locally on each balloon. Colors, border width and dash pattern remain CSS paint inputs.</p>
+      </details>
+      <h3>What this step proves</h3>
+      <p><a href="#fitting">Continue to lettering fit</a> to compare text measurements and try width suggestions.</p>
+      <p>The comparison holds each balloon at a fixed height and centers the copy in a flex box. The gallery can reflow while each 500px specimen scales as a unit. To see automatic line wrapping along a curve, compare the block balloons below.</p>
+      <p>For ordinary block balloons, <code>measureLettering()</code> can estimate candidate widths using the available space on each line of the contour. The browser’s rendered lines remain the reference. <a href="../reader/#inspector">Inspect a live oval and its tail</a> or try a <a href="#fitting">fixed text region</a>.</p>
+      <p><a href="#appearance">Explore shadows, alignment and transparency</a> or <a href="../../">return to the specimen book</a>.</p>
+      </section>
+
+      <section class="lab-section" aria-labelledby="contour-tokens">
+        <h2 id="contour-tokens">Automatic contour wrap &amp; public appearance tokens</h2>
+        <p>Multi-line <code>oval</code>, <code>cloud</code> and <code>burst</code> balloons use CSS floats to narrow the lines near the top and bottom. The reader can relax or skip the curves to preserve long words. Use <code>--enc-balloon-fit: box</code> for rectangular wrapping. Public appearance tokens control contour drop-shadows (<code>--enc-balloon-shadow</code>), background translucency without fading text or ink strokes (<code>--enc-balloon-fill-opacity</code>), horizontal alignment (<code>--enc-balloon-align</code>) and fixed-box vertical alignment (<code>--enc-balloon-height</code> + <code>--enc-balloon-vertical-align</code>).</p>
+        <div class="enc-reader" aria-label="Contour wrap and balloon appearance specimen">
+          <article class="enc-book" lang="en">
+            <section class="enc-page enc-layout--freeform" aria-label="Contoured balloons with shadows and translucent fill" style="--enc-page-height: 420px">
+              <div class="enc-panel enc-panel--absolute" id="contour-demo-panel" style="--enc-panel-x: 24px; --enc-panel-y: 24px; --enc-panel-width: 952px; --enc-panel-height: 372px">
+                <img class="enc-art" src="../../assets/layout/crop-chart.svg" width="1200" height="800" alt="Calibration backdrop revealing translucent fill.">
+                <div class="enc-balloon enc-balloon--shape-oval" data-enc-tail="26,88"
+                     style="--enc-balloon-x: 32px; --enc-balloon-y: 28px; --enc-balloon-width: 420px; --enc-balloon-fill-opacity: 0.86; --enc-balloon-shadow: 6px 10px 12px rgb(0 0 0 / 38%)">
+                  Multi-line speech automatically tapers at the top and bottom arcs while keeping <em>every</em> word selectable!
+                </div>
+                <div class="enc-balloon enc-balloon--shape-cloud"
+                     style="--enc-balloon-x: 500px; --enc-balloon-y: 28px; --enc-balloon-width: 420px; --enc-balloon-shadow: 6px 10px 12px rgb(0 0 0 / 38%)">
+                  Scalloped cloud thoughts wrap widest across the middle and cast an exact contour shadow.
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View contour wrap &amp; appearance tokens HTML</summary><p>Fragment: place inside a sized <code>.enc-panel</code> on an <code>.enc-page</code> inside an <code>.enc-book</code> so absolute balloon offsets and tail coordinates resolve against the panel.</p><pre><code>&lt;div class="enc-balloon enc-balloon--shape-oval" data-enc-tail="26,88"
+     style="--enc-balloon-x: 32px; --enc-balloon-y: 28px;
+            --enc-balloon-width: 420px;
+            --enc-balloon-fill-opacity: 0.86;
+            --enc-balloon-shadow: 6px 10px 12px rgb(0 0 0 / 38%)"&gt;
+  Multi-line speech automatically tapers at the top and bottom arcs
+  while keeping &lt;em&gt;every&lt;/em&gt; word selectable!
+&lt;/div&gt;
+
+/* Additional public balloon tokens:
+   --enc-balloon-fit: auto | contour | box
+   --enc-balloon-align: center | left | right
+   --enc-balloon-height: auto | &lt;length&gt;
+   --enc-balloon-vertical-align: normal | center | start | end */</code></pre></details>
+      </section>
+
+      <section class="lab-section" aria-labelledby="auto-size">
+        <h2 id="auto-size">Automatic balloon sizing</h2>
+        <p>Start with <code>class="enc-balloon"</code> and your dialogue. The browser measures the widest unbroken run, including emphasis within a word. Pretext balances the lines, then the reader draws the outline around the rendered text. A tight width limit can force a long word to break.</p>
+        <p>Automatic sizing aims for a width-to-height ratio of <code>1.55</code> for oval, cloud and burst balloons (1.45 in compound groups) and <code>1.85</code> for other shapes. Line breaks affect the final ratio. Set <code>--enc-balloon-aspect</code> from <code>0.4</code> to <code>6</code> to change the target or use <code>none</code> or <code>off</code> to disable it. Percentages in <code>--enc-balloon-max-width</code> and <code>--enc-caption-max-width</code> use the full width of the containing block. In a 500px panel with no border, <code>60%</code> caps the box at 300 design pixels at every reader zoom.</p>
+        <p>Use a block or flow-root balloon with text and automatic <code>--enc-balloon-width</code> and <code>--enc-balloon-height</code>. An explicit inline width or height, or a direct <code>.enc-balloon-text</code> child with a constrained text width disables automatic sizing. The reader can adjust vertical padding to optically center the glyphs in auto-sized balloons. Set the padding shorthand to take full control.</p>
+        <div class="enc-reader" aria-label="Auto-sized balloons specimen">
+          <article class="enc-book" lang="en">
+            <section class="enc-page enc-layout--freeform" aria-label="Automatic and fixed-size balloons" style="--enc-page-height: 480px">
+              <div class="enc-panel enc-panel--absolute" id="autosize-demo-panel" style="--enc-panel-x: 24px; --enc-panel-y: 24px; --enc-panel-width: 952px; --enc-panel-height: 432px">
+                <div class="enc-balloon enc-balloon--shape-oval" style="--enc-balloon-x: 32px; --enc-balloon-y: 28px">Wait!</div>
+                <div class="enc-balloon" style="--enc-balloon-x: 200px; --enc-balloon-y: 28px">Quite <em>extra</em>ordinary!</div>
+                <div class="enc-balloon enc-balloon--shape-oval" style="--enc-balloon-x: 490px; --enc-balloon-y: 28px">She gets mad when I text her too much, and mad when I don’t text her enough.</div>
+                <div class="enc-balloon enc-balloon--shape-rounded-rectangle" style="--enc-balloon-x: 32px; --enc-balloon-y: 224px; --enc-balloon-aspect: 2.3">A wider shape gives the words a little more room.</div>
+                <div class="enc-balloon" style="--enc-balloon-x: 420px; --enc-balloon-y: 224px; --enc-balloon-width: 320px; --enc-balloon-height: 120px; --enc-balloon-vertical-align: center; --enc-balloon-fit: box">This one has a fixed size.</div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View auto-sizing HTML</summary><p>Fragments: place each balloon inside a sized <code>.enc-panel</code> on an <code>.enc-page</code> (space their <code>--enc-balloon-y</code> values or stagger vertically if comparing all three at once).</p><pre><code>&lt;!-- No --enc-balloon-width needed: short, medium and long dialogue size automatically. --&gt;
+&lt;div class="enc-balloon enc-balloon--shape-oval" style="--enc-balloon-x: 32px; --enc-balloon-y: 28px"&gt;
+  Wait!
+&lt;/div&gt;
+&lt;div class="enc-balloon" style="--enc-balloon-x: 200px; --enc-balloon-y: 28px"&gt;
+  Quite &lt;em&gt;extra&lt;/em&gt;ordinary!
+&lt;/div&gt;
+&lt;div class="enc-balloon enc-balloon--shape-oval" style="--enc-balloon-x: 490px; --enc-balloon-y: 28px"&gt;
+  She gets mad when I text her too much, and mad when I don’t text her enough.
+&lt;/div&gt;
+
+&lt;div class="enc-balloon enc-balloon--shape-rounded-rectangle"
+     style="--enc-balloon-x: 32px; --enc-balloon-y: 224px; --enc-balloon-aspect: 2.3"&gt;
+  A wider shape gives the words a little more room.
+&lt;/div&gt;
+&lt;div class="enc-balloon"
+     style="--enc-balloon-x: 420px; --enc-balloon-y: 224px; --enc-balloon-width: 320px;
+            --enc-balloon-height: 120px; --enc-balloon-vertical-align: center; --enc-balloon-fit: box"&gt;
+  This one has a fixed size.
+&lt;/div&gt;
+
+/* Optional tuning:
+   --enc-balloon-aspect: auto | none | &lt;number&gt;
+   --enc-balloon-max-width: none | &lt;length-percentage&gt; */</code></pre></details>
+      </section>
+
+      <section class="lab-section" aria-labelledby="captions">
+        <h2 id="captions">Caption boxes, voices &amp; edge placement</h2>
+        <p>Default <code>.enc-caption</code> boxes carry a crisp <code>2px</code> ink border (<code>--enc-caption-border</code>, <code>--enc-caption-outline</code>, <code>--enc-caption-radius</code>, <code>--enc-caption-shadow</code>) and configurable padding/width tokens (<code>--enc-caption-padding</code>, <code>--enc-caption-max-width</code>, <code>--enc-caption-align</code>). Combine voice modifiers (<code>--narration</code>, <code>--inverted</code>, <code>--literary</code>, <code>--floating</code>) with logical corner and banner anchors (<code>--top-start</code>, <code>--top-end</code>, <code>--bottom-start</code>, <code>--bottom-end</code>, <code>--top</code>, <code>--bottom</code>, plus <code>--flush</code>) to place captions without manual pixel math.</p>
+        <div class="enc-reader" aria-label="Caption voices and edge placement specimen">
+          <article class="enc-book" lang="en">
+            <section class="enc-page enc-layout--freeform" aria-label="Caption variants anchored to panel edges" style="--enc-page-height: 440px">
+              <div class="enc-panel enc-panel--absolute" id="captions-demo-left" style="--enc-panel-x: 24px; --enc-panel-y: 24px; --enc-panel-width: 464px; --enc-panel-height: 392px">
+                <p class="enc-caption enc-caption--top-start enc-caption--flush">Flush top-start default</p>
+                <p class="enc-caption enc-caption--narration enc-caption--top-end" style="--enc-caption-max-width: 200px; --enc-caption-shadow: 4px 4px 0 var(--enc-ink)">Narration voice with offset shadow.</p>
+                <p class="enc-caption enc-caption--inverted enc-caption--bottom-start">Tuesday, 4:07 p.m.</p>
+                <p class="enc-caption enc-caption--floating enc-caption--bottom-end" style="--enc-caption-ink: var(--enc-muted)">Floating note</p>
+              </div>
+              <div class="enc-panel enc-panel--absolute" id="captions-demo-right" style="--enc-panel-x: 512px; --enc-panel-y: 24px; --enc-panel-width: 464px; --enc-panel-height: 392px">
+                <p class="enc-caption enc-caption--top">Full-width top banner using --enc-caption-inset</p>
+                <p class="enc-caption enc-caption--literary enc-caption--bottom" style="--enc-caption-align: center; --enc-caption-radius: 6px">Literary prose caption anchored across the bottom edge.</p>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View caption boxes &amp; edge placement HTML</summary><p>Fragments: caption placement modifiers position absolute captions against their containing stage or panel. Place them inside a sized <code>.enc-panel</code> or <code>.enc-page</code> on an <code>.enc-book</code> (space or test them individually so overlapping corners stay legible).</p><pre><code>&lt;p class="enc-caption enc-caption--top-start enc-caption--flush"&gt;Flush top-start default&lt;/p&gt;
+&lt;p class="enc-caption enc-caption--narration enc-caption--top-end"
+   style="--enc-caption-max-width: 200px; --enc-caption-shadow: 4px 4px 0 var(--enc-ink)"&gt;
+  Narration voice with offset shadow.
+&lt;/p&gt;
+&lt;p class="enc-caption enc-caption--inverted enc-caption--bottom-start"&gt;Tuesday, 4:07 p.m.&lt;/p&gt;
+&lt;p class="enc-caption enc-caption--literary enc-caption--bottom"
+   style="--enc-caption-align: center; --enc-caption-radius: 6px"&gt;
+  Literary prose caption anchored across the bottom edge.
+&lt;/p&gt;</code></pre></details>
+      </section>
+
+      <section class="lab-section" aria-labelledby="fitting">
+<h2 id="fitting">Lettering fit &amp; measurement</h2>
+      <p>Give the words enough room. Compare Pretext’s prediction with the browser, then try a suggested width at the type size you chose.</p>
+      <p><a href="#shapes">Balloon shapes</a> · <a href="#appearance">Lettering treatments</a> · <a href="#voices">Lettering Lab</a></p>
+      <section class="fitting-study" data-fitting-study aria-label="Lettering measurement workbench">
+        <div class="fitting-workbench">
+          <figure class="fitting-preview">
+            <div class="enc-reader enc-reader--endless fitting-reader" data-fitting-reader>
+              <article class="enc-book fitting-book" lang="en" data-fitting-book>
+                <section class="enc-page fitting-page" aria-label="Live lettering fit specimen">
+                  <div class="enc-balloon enc-balloon--shape-oval fitting-balloon" data-fitting-balloon>
+                    <span class="enc-balloon-text fitting-copy" data-fitting-copy>Room for every story.</span>
+                    <div class="fitting-guide" data-fitting-guide aria-hidden="true" hidden></div>
+                  </div>
+                </section>
+              </article>
+            </div>
+            <figcaption>This study deliberately constrains a centered text block. The dashed rectangle shows the safe region returned by <code>getLetteringBounds(balloon).safe</code>. The outer contour follows the selected balloon shape.</figcaption>
+            <p class="fitting-result"><output data-fitting-status aria-live="polite">Static HTML preview. JavaScript enables measurement.</output></p>
+            <div class="fitting-suggestion"><button type="button" data-fitting-apply disabled>Use suggested width</button><output data-fitting-suggestion>No suggestion yet.</output></div>
+          </figure>
+          <form class="fitting-controls" data-fitting-controls>
+            <fieldset class="lab-controls" disabled><legend>Words and geometry</legend>
+              <label class="lab-copy-control" for="fit-copy">Dialogue<textarea id="fit-copy" name="copy" rows="3" maxlength="240">Room for every story.</textarea></label>
+              <div class="fitting-samples"><button type="button" data-fitting-sample="short">Short copy</button><button type="button" data-fitting-sample="long">Long copy</button><button type="button" data-fitting-sample="breaks">Hard breaks</button><button type="button" data-fitting-sample="emphasis">Emphasis</button></div>
+              <label for="fit-shape">Shape<select id="fit-shape" name="shape"><option value="oval">Classic oval</option><option value="rounded-rectangle">Rounded rectangle</option><option value="capsule">Capsule</option><option value="cloud">Cloud</option><option value="burst">Burst</option><option value="angular">Angular</option></select></label>
+              <label for="fit-voice">Voice<select id="fit-voice" name="voice"><option value="speech">Dialogue</option><option value="whisper">Whisper</option><option value="shout">Shout</option></select></label>
+              <label for="fit-font">Typeface<select id="fit-font" name="font"><option value="DeevadHand">DeevadHand</option><option value="Alegreya">Alegreya</option><option value="Kalam">Kalam</option><option value="IBM Plex Mono">IBM Plex Mono</option></select></label>
+              <label for="fit-size">Type size<input id="fit-size" name="size" type="range" min="24" max="64" value="40"></label>
+              <label for="fit-width">Bubble width<input id="fit-width" name="width" type="range" min="280" max="880" value="600"></label>
+              <label for="fit-height">Bubble height<input id="fit-height" name="height" type="range" min="240" max="520" value="360"></label>
+              <label for="fit-leading">Line height<input id="fit-leading" name="leading" type="range" min="1" max="1.6" step="0.05" value="1.15"></label>
+              <label for="fit-spacing">Letter spacing<input id="fit-spacing" name="spacing" type="range" min="0" max="4" step="0.5" value="0"></label>
+              <label class="fitting-check" for="fit-guide"><input id="fit-guide" name="guide" type="checkbox" checked>Show text region</label>
+              <button type="reset">Reset study</button>
+            </fieldset>
+          </form>
+        </div>
+        <details class="fitting-evidence"><summary>Measurement evidence</summary>
+          <dl><div><dt>Engine</dt><dd data-fitting-engine>Not measured.</dd></div><div><dt>Browser text height</dt><dd data-fitting-native>Not measured.</dd></div><div><dt>Predicted text height</dt><dd data-fitting-predicted>Not measured.</dd></div><div><dt>Text region</dt><dd data-fitting-region>Not measured.</dd></div></dl>
+          <p>This constrained block uses a one-design-pixel tolerance for predicted height. For contour wrapping, the measurement API allows one additional line of tolerance. Candidate widths are estimates until applied and checked again. The search keeps height and font size fixed; it finds the smallest fitting width in 280–880 design px, rather than choosing an optical balance.</p>
+        </details>
+      </section>
+      <h3>HTML is the reference</h3>
+      <p>Plain and rich inline lettering (including emphasis and links) uses Pretext to evaluate candidate widths. Unsupported CSS font features or a prediction mismatch retain native DOM measurements and disable width suggestions.</p>
+      <p>Overflow means the rendered text block exceeds the conservative region. It can still be inside parts of the full silhouette. This study does not shrink text, change line breaks, move a balloon or certify optical fit.</p>
+      <details class="fitting-source"><summary>View the measurement API</summary><pre><code>import { getLetteringBounds, measureLettering } from 'enceinte/lettering';
+
+// One direct HTML text block; no duplicate narrative DOM.
+// &lt;div class="enc-balloon enc-balloon--shape-oval"&gt;
+//   &lt;span class="enc-balloon-text"&gt;Room for every story.&lt;/span&gt;
+// &lt;/div&gt;
+
+// In this study the balloon has a fixed height, zero padding and
+// display: flex with both axes centered. Size its explicit text block.
+const copy = balloon.querySelector('.enc-balloon-text');
+const { safe } = getLetteringBounds(balloon);
+copy.style.setProperty('--enc-balloon-text-width', `${Math.floor(safe.width * 4) / 4}px`);
+reader.refresh();
+const result = await measureLettering(balloon, { minWidth: 280, maxWidth: 880 });
+
+// result reports native bounds, prediction agreement and a width estimate.
+// Applying a suggestion is an explicit author action, followed by remeasurement.</code></pre><p>The reader uses Pretext 1.0.0 for automatic sizing. The optional <code>enceinte/lettering</code> entry uses the same typography model for diagnostics and width estimates.</p></details>
+      <p><a href="#shapes">Compare all six silhouettes</a> or <a href="../../">return to the specimen book</a>.</p>
+      </section>
+
+      <section class="lab-section" data-appearance-study aria-labelledby="appearance">
+<h2 id="appearance">Lettering appearance study</h2>
+      <p><a href="#shapes">Compare six balloon shapes</a> with independent voice controls.</p>
+      <p>One scene, four questions: shadows, size, alignment and transparency. These are local lab experiments over the opening comic’s artwork; the controls do not change the comic or establish framework defaults.</p>
+      <div class="appearance-workbench">
+      <figure class="appearance-preview" id="appearance-preview" tabindex="-1">
+        <div class="enc-reader appearance-reader" data-appearance-reader>
+          <article class="enc-book enc-theme-ink appearance-book" lang="en" data-appearance-book>
+            <section class="enc-page appearance-page" aria-label="Lettering treatment specimen">
+              <div class="enc-panel appearance-panel">
+                <div class="enc-art-frame"><img class="enc-art enc-art--layer appearance-art" src="../../assets/origin/the-wall.webp" width="1024" height="1024" decoding="async" fetchpriority="high" alt="The opening fable’s traveler stands beneath a stone wall in a lightning storm. The same artwork stays fixed as the lettering treatment changes."></div>
+                <span class="enc-sfx appearance-sfx">RUMBLE</span>
+                <div class="enc-balloon appearance-balloon" data-appearance-balloon><p class="appearance-copy" data-appearance-copy>A frame to hold a world. A door to let it live.</p></div>
+                <p class="enc-caption appearance-caption">The world<br>stays put.</p>
+              </div>
+            </section>
+          </article>
+        </div>
+        <figcaption>The scene stays at a 1000px design width. Lettering remains selectable; only the reader’s outer scale follows the viewport. <a href="../../#origin-storm">Read the origin fable</a>.</figcaption>
+      </figure>
+      <section class="appearance-settings" aria-labelledby="appearance-controls">
+      <h3 id="appearance-controls" tabindex="-1">Adjust the treatment</h3>
+      <p>Start flat, isolate one change, then combine treatments. A translucent fill leaves the ink opaque; whole-group opacity fades the fill, outline, lettering and shadow together.</p>
+      <form class="appearance-controls" data-appearance-controls aria-label="Lettering treatment controls">
+        <fieldset class="lab-controls appearance-presets" data-appearance-controls-group disabled><legend>Compare treatments</legend><button type="button" data-appearance-preset="flat">Flat default</button><button type="button" data-appearance-preset="space">Type and space</button><button type="button" data-appearance-preset="shadow">Contour shadow</button><button type="button" data-appearance-preset="fill">Translucent fill</button><button type="button" data-appearance-preset="fade">Whole group fade</button></fieldset>
+        <fieldset class="lab-controls" data-appearance-controls-group disabled id="appearance-size"><legend>Size and space</legend>
+          <label class="lab-copy-control">Dialogue<textarea name="copy" rows="2" maxlength="180">A frame to hold a world. A door to let it live.</textarea></label>
+          <label>Outline<select name="outline"><option value="speech">Speech</option><option value="whisper">Whisper</option><option value="thought">Thought</option><option value="shout">Shout</option><option value="electronic">Electronic</option></select></label>
+          <label>Text size<input name="size" type="range" min="28" max="64" step="1" value="44"></label>
+          <label>Bubble width<input name="width" type="range" min="360" max="840" step="20" value="640"></label>
+          <label>Horizontal padding<input name="inline" type="range" min="20" max="72" step="4" value="36"></label>
+          <label>Vertical padding<input name="block" type="range" min="16" max="64" step="4" value="24"></label>
+          <label>Line height<input name="leading" type="range" min="1" max="1.8" step="0.05" value="1.2"></label>
+        </fieldset>
+        <fieldset class="lab-controls" data-appearance-controls-group disabled id="appearance-alignment"><legend>Alignment and centering</legend>
+          <label>Text alignment<select name="align"><option value="start">Start</option><option value="center" selected>Center</option><option value="justify">Justify</option></select></label>
+          <label>Bubble height<select name="height"><option value="fixed" selected>Fixed 360px</option><option value="natural">Natural, up to 360px</option></select></label>
+          <label>Vertical placement<select name="vertical"><option value="flex-start">Top</option><option value="center" selected>Center</option><option value="flex-end">Bottom</option></select></label>
+        </fieldset>
+        <fieldset class="lab-controls" data-appearance-controls-group disabled id="appearance-shadows"><legend>Text and shape shadows</legend>
+          <label>Text shadow<select name="textShadow"><option value="none">None</option><option value="soft">Soft offset</option></select></label>
+          <label>Shape shadow<select name="shapeShadow"><option value="none">None</option><option value="box">CSS box</option><option value="contour">Drawn outline</option></select></label>
+        </fieldset>
+        <fieldset class="lab-controls" data-appearance-controls-group disabled id="appearance-transparency"><legend>Transparency</legend>
+          <label>Fill opacity<input name="fill" type="range" min="0.2" max="1" step="0.05" value="1"></label>
+          <label>Whole group opacity<input name="opacity" type="range" min="0.2" max="1" step="0.05" value="1"></label>
+          <button type="reset">Reset study</button>
+        </fieldset>
+      </form>
+      <p class="appearance-status"><output data-appearance-output aria-live="polite">44px type · 640px bubble · 36px / 24px padding · 1.2 leading. Fixed height, centered text. Opaque fill and group; no shadows.</output></p>
+      <p><a href="#appearance-preview">Return to the scene</a></p>
+      </section>
+      </div>
+      <h3>What stays separate</h3>
+      <dl class="appearance-findings">
+        <dt>Letters, box and drawn outline</dt><dd>A text shadow follows glyphs. A CSS box shadow follows the element’s border box and radius. The <code>--enc-balloon-shadow</code> drop shadow follows the SVG contour on all six shapes.</dd>
+        <dt>Type size and available space</dt><dd>Size, width, padding and leading are independent inputs. This study overrides the preset’s size and padding deliberately; it never shrinks the copy to make it fit. Excess text gets a keyboard-scrollable text region and an explicit fit warning. This local feedback is not a framework overflow engine.</dd>
+        <dt>Alignment and optical centering</dt><dd>Start, center and justify arrange lines horizontally. Top, center and bottom place the text block in a fixed-height box; they do not move letters into the optical center of a cloud or burst. Natural height disables vertical placement because there is no extra height to distribute. Justification leaves the last line start-aligned.</dd>
+        <dt>Fill alpha and group opacity</dt><dd>Fill alpha changes the material behind the words. Group opacity fades everything together. Either can reduce contrast over artwork; opacity alone is not a contrast measurement. Filters and group opacity on a rotated panel also constrain breakout rendering, independently of balloon appearance.</dd>
+      </dl>
+      <details><summary>View the study’s initial HTML and Sass</summary><p>Fragment: wrap the balloon inside a sized <code>.enc-panel</code> on an <code>.enc-page</code> inside an <code>.enc-reader</code>, and include the disclosed Sass rules for its layout and appearance. Initializes with <code>createReader()</code> for enhanced outlines.</p><pre><code>&lt;div class="enc-balloon appearance-balloon"&gt;
+  &lt;p class="appearance-copy"&gt;Your selectable lettering.&lt;/p&gt;
+&lt;/div&gt;
+
+// All appearance-* names and controls belong to the docs experiment.
+.appearance-balloon {
+  --enc-balloon-background: rgb(245 240 230 / var(--appearance-fill));
+  font-size: var(--appearance-size);
+  padding: var(--appearance-block) var(--appearance-inline);
+  opacity: var(--appearance-opacity);
+}
+
+.appearance-copy {
+  text-align: var(--appearance-align);
+  text-shadow: var(--appearance-text-shadow);
+}
+
+.appearance-reader[data-appearance-shadow='contour'] .appearance-balloon {
+  --enc-balloon-shadow: 12px 16px 12px rgb(0 0 0 / 45%);
+}</code></pre><p>Initial source is in this page and <code>styles/appearance.scss</code>; controls are in <code>scripts/appearance.ts</code>. Existing <code>enc-*</code> primitives come through the public package. The copy shown in the source excerpt is illustrative, not a second narrative instance.</p></details>
+      <h3>Graduated vs. still experimental</h3>
+      <p>Public tokens for contour shadows (<code>--enc-balloon-shadow</code>), background translucency (<code>--enc-balloon-fill-opacity</code>), horizontal and fixed-box vertical alignment (<code>--enc-balloon-align</code>, <code>--enc-balloon-height</code>, <code>--enc-balloon-vertical-align</code>) and automatic float-rail contour wrapping (<code>--enc-balloon-fit</code>) now ship in the package (<a href="#contour-tokens">shown above</a>). The automatic optical adjustment applies to eligible auto-sized balloons. This flex study positions the text manually. Blend-mode presets, animated transparency and shadows extending beyond clipped panels remain open. Ink’s authored default stays flat and opaque.</p>
+      
+      </section>
+      <h2 id="local-settings">Local lettering adjustments</h2>
+      <details><summary>Shape, padding, text widths and curved sound effects</summary>
+        <p>Set shape and padding on the balloon. The padding shorthand overrides separate block and inline padding. The dash pattern applies to the SVG outline. For an explicit measurement block, set its text width on the child. A plain-text sound effect can follow an arc. Set <code>--enc-sfx-arc</code> on the effect itself and use <code>0deg</code> for straight lettering. The full curve scales to an explicit <code>--enc-sfx-width</code>.</p>
+        <pre><code>.enc-balloon {
+  --enc-balloon-shape: oval;
+  --enc-balloon-ink: var(--enc-ink);
+  --enc-balloon-border: 2px;
+  --enc-balloon-outline: var(--enc-ink);
+  --enc-balloon-dash: 8 6;
+  --enc-balloon-padding: 15px 20px;
+}
+.enc-balloon &gt; .enc-balloon-text { --enc-balloon-text-width: 95%; }
+.enc-caption {
+  --enc-caption-background: var(--enc-parchment);
+  --enc-caption-padding-block: 8px;
+  --enc-caption-padding-inline: 14px;
+}
+.enc-sfx {
+  --enc-sfx-width: 50%;
+  --enc-sfx-font: var(--enc-font-display);
+  --enc-sfx-arc: 30deg;
+}</code></pre>
+      </details>
+      <p><a href="../../">Return to the specimen book</a></p>
+    </main>
+    <footer>Enceinte 0.1.0 · Living specimens · Licensed MITNC-1.0</footer>
+    <script type="module" src="/scripts/main.ts"></script>
+  </body>
+</html>

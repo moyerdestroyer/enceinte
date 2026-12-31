@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Stock Enceinte viewport reveals, panel-clipped atmospheric overlays, layered parallax and reduced-motion fallbacks.">
+    <title>Motion Lab — Enceinte specimen book</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><a href="../../">Enceinte</a><nav aria-label="Documentation"><a href="../../">Specimen book</a><a href="../../#labs">Labs</a></nav></header>
+    <main id="main">
+      <h1>Motion Lab</h1>
+      <p>Initialize <code>createReader()</code> for viewport reveals, atmospheric overlays, scroll parallax and visible-only video. Motion runs independently of artwork transforms and panel rotation. Keep essential words and images readable with reduced motion enabled.</p>
+      <nav class="lab-nav" aria-label="Specimen labs"><a href="../layout/">Layout Lab</a><a href="../lettering/">Lettering Lab</a><a href="../editorial/">Editorial Lab</a><a href="../motion/" aria-current="page">Motion Lab</a><a href="../theme/">Theme Lab</a><a href="../reader/">Reader Lab</a></nav>
+      <nav aria-label="Motion Lab sections"><a href="#video">Looping video</a> · <a href="#effects">Stock effects &amp; atmosphere</a> · <a href="#action-lines">Speed &amp; focus lines</a> · <a href="#parallax">Multi-plane parallax</a> · <a href="#edge-fade">Edge fade</a> · <a href="#baseline">Explicit-play CSS study</a> · <a href="#bank-shot">First bounce</a> · <a href="#hover-reading">Balloon hover</a></nav>
+
+      <section class="lab-section" aria-labelledby="video">
+        <h2 id="video">A looping video panel</h2>
+        <p>Use <code>muted loop playsinline data-enc-play="visible"</code> for an animated panel. The native <code>loop</code> attribute controls repetition. The reader pauses playback offscreen, in a hidden tab or under reduced motion, and resumes when eligible.</p>
+<div class="enc-reader" data-loop-reader>
+  <article class="enc-book" lang="en">
+    <section class="enc-page" aria-label="Looping video panel" style="--enc-page-height: 400px">
+      <div class="enc-panel" style="--enc-panel-height: 400px">
+        <video class="enc-art" muted loop playsinline preload="none"
+               data-enc-play="visible" aria-label="A geometric motion test pattern repeating in a continuous loop."
+               poster="../../assets/motion/loop-poster.png" width="1000" height="400">
+          <source src="../../assets/motion/panel-loop.webm" type="video/webm">
+        </video>
+        <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Motion stays inside the panel.</p>
+      </div>
+    </section>
+  </article>
+</div>
+      <details><summary>View looping video HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en"&gt;
+    &lt;section class="enc-page" aria-label="Looping video panel" style="--enc-page-height: 400px"&gt;
+      &lt;div class="enc-panel" style="--enc-panel-height: 400px"&gt;
+        &lt;video class="enc-art" muted loop playsinline preload="none"
+               data-enc-play="visible" aria-label="A geometric motion test pattern repeating in a continuous loop."
+               poster="../../assets/motion/loop-poster.png" width="1000" height="400"&gt;
+          &lt;source src="../../assets/motion/panel-loop.webm" type="video/webm"&gt;
+        &lt;/video&gt;
+        &lt;p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px"&gt;Motion stays inside the panel.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <p>Replace the test pattern and its poster with your own media. Keep the poster, dimensions and essential text available without playback. The poster provides the initial still before playback; pausing an already playing video retains its current frame. This generic motion asset is MITNC-1.0 licensed.</p>
+      </section>
+      <h2 id="effects">Stock effects &amp; atmosphere</h2>
+      <p>Use <code>data-enc-effect="rise"</code> with <code>data-enc-trigger="enter"</code> to reveal an element on entry. Choose <code>stage</code> for entry of the surrounding page or spread, or <code>manual</code> for decorative effects started with <code>reader.triggerEffect(element)</code>. Add <code>data-enc-effect-replay</code> for repeated entries. Tune <code>--enc-effect-duration</code>, <code>--enc-effect-delay</code> and <code>--enc-effect-distance</code> on the element, or set <code>data-enc-effect-children</code> and <code>--enc-effect-stagger</code> on a container (with <code>data-enc-effect="none"</code> to skip individual children).</p>
+      <fieldset class="lab-controls" data-fx-controls disabled>
+        <legend>Effects workbench</legend>
+        <label>
+          Reveal preset
+          <select data-fx-reveal-select>
+            <option value="rise" selected>rise</option>
+            <option value="fade">fade</option>
+            <option value="pop">pop</option>
+            <option value="flash">flash</option>
+            <option value="shake">shake</option>
+            <option value="wipe">wipe</option>
+          </select>
+        </label>
+        <label>
+          Atmosphere overlay
+          <select data-fx-atmosphere-select>
+            <option value="rain" selected>rain</option>
+            <option value="snow">snow</option>
+            <option value="motes">motes</option>
+            <option value="sunbeams">sunbeams</option>
+            <option value="mist">mist</option>
+            <option value="vignette">vignette</option>
+            <option value="halftone">halftone</option>
+            <option value="lightning">lightning</option>
+            <option value="speed-lines">speed-lines</option>
+            <option value="focus-lines">focus-lines</option>
+            <option value="none">none</option>
+          </select>
+        </label>
+        <button type="button" data-fx-replay>Replay effect</button>
+        <button type="button" data-fx-motion-toggle aria-pressed="false">Simulate reduced motion</button>
+      </fieldset>
+      <p class="lab-status"><output data-fx-output>Effects active (motion: auto).</output></p>
+
+      <div class="enc-reader fx-study-reader" data-fx-reader>
+        <article class="enc-book enc-theme-ink fx-study-book" lang="en">
+          <section class="enc-page enc-layout--freeform fx-study-stage" id="fx-study-live" aria-label="Interactive stock effects study">
+            <div class="enc-panel enc-panel--absolute fx-study-hero" id="fx-study-panel">
+              <div class="enc-art-frame">
+                <div class="enc-art enc-art--layer fx-study-backdrop" data-enc-parallax="0.55"></div>
+              </div>
+              <div class="enc-effect enc-effect--rain" data-fx-overlay aria-hidden="true"></div>
+              <p class="enc-caption fx-study-caption" data-fx-sample data-enc-effect="rise" data-enc-effect-replay>Viewport-triggered reveal</p>
+              <div class="enc-balloon enc-balloon--shape-oval fx-study-balloon" data-fx-sample data-enc-effect="rise" data-enc-effect-replay data-enc-tail="fx-study-panel:38,68">Stock motion!</div>
+              <span class="enc-sfx fx-study-sfx" data-fx-sample data-enc-effect="rise" data-enc-effect-replay>KRAK!</span>
+            </div>
+            <div class="enc-panel enc-panel--absolute fx-study-side" id="fx-study-motes">
+              <div class="enc-effect enc-effect--sunbeams" aria-hidden="true"></div>
+              <div class="enc-effect enc-effect--motes" aria-hidden="true"></div>
+              <p class="enc-caption fx-study-note" data-enc-effect="wipe" data-enc-effect-replay>Sunbeams + golden motes clipped strictly inside panel borders.</p>
+            </div>
+            <div class="enc-panel enc-panel--absolute fx-study-side-b" id="fx-study-halftone">
+              <div class="enc-effect enc-effect--halftone" aria-hidden="true"></div>
+              <div class="enc-effect enc-effect--vignette" aria-hidden="true"></div>
+              <p class="enc-caption fx-study-note" data-enc-effect="flash" data-enc-effect-replay>Halftone + vignette + impact flash-in.</p>
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <details>
+        <summary>View stock effects HTML</summary>
+        <pre><code>&lt;div class="enc-reader" data-lab-reader&gt;
+  &lt;article class="enc-book enc-theme-ink" lang="en"&gt;
+    &lt;section class="enc-page enc-layout--freeform" style="--enc-page-height: 460px"&gt;
+      &lt;div class="enc-panel enc-panel--absolute" id="scene"
+           style="--enc-panel-x: 24px; --enc-panel-y: 24px; --enc-panel-width: 952px; --enc-panel-height: 412px"&gt;
+        &lt;div class="enc-art-frame"&gt;
+          &lt;div class="enc-art enc-art--layer" data-enc-parallax="0.6"
+               style="--enc-art-scale: 1.12; background: linear-gradient(#273447, #637e91)"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="enc-effect enc-effect--rain" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;p class="enc-caption" data-enc-effect="rise"
+           data-enc-trigger="stage"
+           style="--enc-caption-x: 36px; --enc-caption-y: 36px; --enc-effect-delay: 0.55s"&gt;It didn’t.&lt;/p&gt;
+        &lt;div class="enc-balloon enc-balloon--shape-oval"
+             style="--enc-balloon-x: 560px; --enc-balloon-y: 132px; --enc-balloon-width: 310px"
+             data-enc-effect="pop" data-enc-tail="scene:38,68"&gt;
+          Stock motion!
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+      </details>
+
+      <section class="lab-study" id="action-lines" aria-labelledby="action-lines-heading">
+        <h2 id="action-lines-heading">Speed lines &amp; radial focus lines</h2>
+        <p><code>.enc-effect--speed-lines</code> and <code>.enc-effect--focus-lines</code> add panel-clipped comic motion and impact overlays using pure CSS/SVG backgrounds and masks. Both pause automatically under <code>prefers-reduced-motion</code> or <code>reader.setMotion('reduced')</code>, and keep center subjects legible via <code>--enc-atmosphere-mask</code>.</p>
+        <div class="enc-reader specimen-reader">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page enc-layout--columns-50-50" aria-label="Speed lines and focus lines specimens" style="--enc-page-height: 440px; --enc-page-margin: 24px">
+              <div class="enc-panel" style="--enc-panel-background: #232833">
+                <div class="enc-effect enc-effect--speed-lines" aria-hidden="true"></div>
+                <p class="enc-caption enc-caption--top-start">Directional speed lines</p>
+                <span class="enc-sfx" style="--enc-sfx-x: 18%; --enc-sfx-y: 44%; --enc-sfx-rotation: -6deg">WHOOSH!</span>
+              </div>
+              <div class="enc-panel" style="--enc-panel-background: #29211d">
+                <div class="enc-effect enc-effect--focus-lines" aria-hidden="true"></div>
+                <p class="enc-caption enc-caption--top-start">Radial focus lines</p>
+                <div class="enc-balloon enc-balloon--shout enc-balloon--shape-burst" style="--enc-balloon-x: 24%; --enc-balloon-y: 34%; --enc-balloon-width: 52%">NOW!</div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <details><summary>View action lines HTML</summary><pre><code>&lt;div class=&quot;enc-panel&quot;&gt;
+  &lt;div class=&quot;enc-effect enc-effect--speed-lines&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;span class=&quot;enc-sfx&quot;&gt;WHOOSH!&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;enc-panel&quot;&gt;
+  &lt;div class=&quot;enc-effect enc-effect--focus-lines&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;enc-balloon enc-balloon--shout enc-balloon--shape-burst&quot;&gt;NOW!&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+
+      <section id="parallax" aria-labelledby="parallax-heading">
+        <h2 id="parallax-heading">Multi-plane scroll parallax</h2>
+        <p>Scroll past the diorama below to see five stacked <code>.enc-art--layer</code> planes separate in depth inside a single clipped <code>.enc-art-frame</code>, followed by a horizontal counter-pan driven by <code>data-enc-parallax-axis="x"</code>. Each layer writes only to its own <code>translate</code> channel, leaving authored scale/rotation intact and snapping to its resting composition under reduced motion.</p>
+        <fieldset class="lab-controls" data-parallax-controls disabled>
+          <legend>Parallax depth workbench</legend>
+          <label>
+            Travel range
+            <input type="range" min="30" max="140" step="2" value="96" data-parallax-range>
+          </label>
+          <button type="button" data-parallax-motion-toggle aria-pressed="false">Simulate reduced parallax</button>
+        </fieldset>
+        <p class="lab-status"><output data-parallax-output>Scroll the page to shift the five depth planes (range: 96px).</output></p>
+
+        <div class="enc-reader px-study-reader" data-parallax-reader>
+          <article class="enc-book enc-theme-ink px-study-book" lang="en">
+            <section class="enc-page enc-layout--freeform px-study-stage" id="px-study-live" aria-label="Multi-plane vertical and horizontal scroll parallax study">
+              <div class="enc-panel enc-panel--absolute px-study-diorama" id="px-diorama-panel" aria-label="Five-layer canyon diorama with vertical scroll parallax">
+                <div class="enc-art-frame">
+                  <svg class="enc-art enc-art--layer px-layer px-layer--sky" viewBox="0 0 952 780" preserveAspectRatio="xMidYMid slice" data-enc-parallax="1" data-px-layer="sky" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="px-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#19263c"/>
+                        <stop offset="46%" stop-color="#3c4c6b"/>
+                        <stop offset="76%" stop-color="#c97d56"/>
+                        <stop offset="100%" stop-color="#f4cf88"/>
+                      </linearGradient>
+                      <radialGradient id="px-sun-glow" cx="72%" cy="44%" r="30%">
+                        <stop offset="0%" stop-color="#fff8dc" stop-opacity="1"/>
+                        <stop offset="32%" stop-color="#f9cf7a" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#f9cf7a" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <rect width="952" height="780" fill="url(#px-sky-grad)"/>
+                    <rect width="952" height="780" fill="url(#px-sun-glow)"/>
+                    <circle cx="686" cy="340" r="60" fill="#fff5d4"/>
+                    <path d="M90 250q44-24 94-6t86-4q34-18 76 10H64q12-10 26 0z" fill="#f7dec0" opacity="0.28"/>
+                    <path d="M510 216q48-22 98-4t78-6q38-14 72 10H482z" fill="#f9e6cb" opacity="0.24"/>
+                  </svg>
+                  <svg class="enc-art enc-art--layer px-layer px-layer--far" viewBox="0 0 952 680" preserveAspectRatio="xMidYMid slice" data-enc-parallax="0.65" data-px-layer="far" aria-hidden="true">
+                    <path d="M0 390 112 256 218 332 352 206 486 318 612 232 756 338 868 252 952 322V680H0z" fill="#4f5670"/>
+                    <path d="M352 206 408 272 364 260 332 284zM612 232 656 286 620 276 594 294z" fill="#9ea4b8" opacity="0.34"/>
+                  </svg>
+                  <svg class="enc-art enc-art--layer px-layer px-layer--mid" viewBox="0 0 952 620" preserveAspectRatio="xMidYMid slice" data-enc-parallax="0.2" data-px-layer="mid" aria-hidden="true">
+                    <path d="M0 334 148 288 274 344 440 310 582 364 748 298 952 338V620H0z" fill="#354053"/>
+                    <rect x="0" y="348" width="952" height="22" fill="#293242"/>
+                    <path d="M0 370h952v144H0z" fill="#293242"/>
+                    <path d="M68 514v-78a44 44 0 0 1 88 0v78zm144 0v-78a44 44 0 0 1 88 0v78zm144 0v-78a44 44 0 0 1 88 0v78zm144 0v-78a44 44 0 0 1 88 0v78zm144 0v-78a44 44 0 0 1 88 0v78zm144 0v-78a44 44 0 0 1 88 0v78z" fill="#5e657a"/>
+                    <rect x="0" y="344" width="952" height="8" fill="#d49e6b" opacity="0.55"/>
+                  </svg>
+                  <svg class="enc-art enc-art--layer px-layer px-layer--near" viewBox="0 0 952 660" preserveAspectRatio="xMidYMid slice" data-enc-parallax="-0.35" data-px-layer="near" aria-hidden="true">
+                    <path d="M0 418 82 366 168 402 256 432 390 456 544 444 684 412 818 368 952 406V660H0z" fill="#1e2730"/>
+                    <path d="M56 402 76 316 96 402zm42 10 22-94 22 94zm56 14 18-76 18 76zm598 4 22-96 22 96zm54-16 24-108 24 108zm56-10 20-84 20 84z" fill="#182129"/>
+                  </svg>
+                  <svg class="enc-art enc-art--layer px-layer px-layer--fore" viewBox="0 0 952 760" preserveAspectRatio="xMidYMid slice" data-enc-parallax="-0.85" data-px-layer="fore" aria-hidden="true">
+                    <path d="M0 0h210q-64 78-96 178-22 68-14 176 8 92 78 168 62 66 206 96h194q132-24 198-92 66-68 78-166 12-104-12-182-32-104-98-178h208v760H0z" fill="#0d1218"/>
+                    <path d="M180 120c48 16 96 14 148-6-42 30-86 40-138 30zm592 20c-54 14-104 8-154-18 40 34 86 48 144 42z" fill="#0d1218"/>
+                  </svg>
+                </div>
+                <p class="enc-caption px-study-caption">Five depth planes (far +1.0 → near -0.85). One clipped frame.</p>
+              </div>
+
+              <div class="enc-panel enc-panel--absolute px-study-pan" id="px-pan-panel" aria-label="Horizontal counter-pan driven by vertical scrolling">
+                <div class="enc-art-frame">
+                  <svg class="enc-art enc-art--layer px-pan-layer px-pan-layer--bg" viewBox="0 0 1380 260" preserveAspectRatio="xMidYMid slice" data-enc-parallax="0.55" data-enc-parallax-axis="x" data-px-layer="pan-bg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="px-pan-sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#223146"/>
+                        <stop offset="68%" stop-color="#576d82"/>
+                        <stop offset="100%" stop-color="#d7a272"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="1380" height="260" fill="url(#px-pan-sky)"/>
+                    <path d="M80 78q54-26 112-8t96-6q44-16 84 14H56zM520 62q64-28 128-6t104-8q50-18 96 14H494zM960 86q48-22 102-6t86-4q38-14 70 10H936z" fill="#f6e7d4" opacity="0.34"/>
+                    <path d="M0 196h1380v64H0z" fill="#314152"/>
+                    <path d="M90 196v-64h38v64zm52 0v-86h46v86zm62 0v-52h34v52zm140 0v-94h54v94zm70 0v-68h42v68zm180 0v-104h58v104zm74 0v-62h38v62zm160 0v-88h52v88zm68 0v-54h40v54zm148 0v-78h46v78zm126 0v-92h54v92z" fill="#253242"/>
+                  </svg>
+                  <svg class="enc-art enc-art--layer px-pan-layer px-pan-layer--fg" viewBox="0 0 1640 260" preserveAspectRatio="xMidYMid slice" data-enc-parallax="-1" data-enc-parallax-axis="x" data-px-layer="pan-fg" aria-hidden="true">
+                    <rect x="0" y="198" width="1640" height="62" fill="#121820"/>
+                    <g fill="#121820">
+                      <rect x="460" y="128" width="214" height="64" rx="10"/>
+                      <rect x="686" y="128" width="214" height="64" rx="10"/>
+                      <rect x="912" y="128" width="224" height="64" rx="16"/>
+                      <rect x="670" y="148" width="20" height="32"/>
+                      <rect x="896" y="148" width="20" height="32"/>
+                    </g>
+                    <g fill="#f8d88a">
+                      <rect x="482" y="144" width="38" height="22" rx="3"/>
+                      <rect x="532" y="144" width="38" height="22" rx="3"/>
+                      <rect x="582" y="144" width="38" height="22" rx="3"/>
+                      <rect x="630" y="144" width="26" height="22" rx="3"/>
+                      <rect x="708" y="144" width="38" height="22" rx="3"/>
+                      <rect x="758" y="144" width="38" height="22" rx="3"/>
+                      <rect x="808" y="144" width="38" height="22" rx="3"/>
+                      <rect x="856" y="144" width="26" height="22" rx="3"/>
+                      <rect x="934" y="144" width="38" height="22" rx="3"/>
+                      <rect x="984" y="144" width="38" height="22" rx="3"/>
+                      <rect x="1034" y="144" width="38" height="22" rx="3"/>
+                      <path d="M1084 144h28q12 0 14 22h-42z"/>
+                    </g>
+                    <path d="M1134 166 1280 148v44l-146-14z" fill="#fff1be" opacity="0.34"/>
+                  </svg>
+                </div>
+                <p class="enc-caption px-pan-caption">Horizontal counter-pan (<code>data-enc-parallax-axis="x"</code>) driven by vertical scroll.</p>
+              </div>
+            </section>
+          </article>
+        </div>
+
+        <details>
+          <summary>View multi-plane parallax HTML</summary>
+          <p>This version uses image placeholders for the live SVGs. Supply your own files. Give each panel a height and extend the layers beyond the frame to leave room for travel. Set <code>--enc-parallax-range</code> on each layer. The package defaults to 64px.</p>
+          <pre><code>&lt;div class="enc-panel" style="--enc-panel-height: 480px"&gt;
+  &lt;div class="enc-art-frame canyon"&gt;
+    &lt;img class="enc-art enc-art--layer" src="sky.webp" data-enc-parallax="1" alt=""&gt;
+    &lt;img class="enc-art enc-art--layer" src="far-peaks.webp" data-enc-parallax="0.65" alt=""&gt;
+    &lt;img class="enc-art enc-art--layer" src="viaduct.webp" data-enc-parallax="0.2" alt=""&gt;
+    &lt;img class="enc-art enc-art--layer" src="pines.webp" data-enc-parallax="-0.35" alt=""&gt;
+    &lt;img class="enc-art enc-art--layer" src="foreground-arch.webp" data-enc-parallax="-0.85" alt=""&gt;
+  &lt;/div&gt;
+  &lt;p class="enc-caption"&gt;Five depth planes. One clipped frame.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Horizontal counter-pan driven by vertical scroll --&gt;
+&lt;div class="enc-panel" style="--enc-panel-height: 244px"&gt;
+  &lt;div class="enc-art-frame railway"&gt;
+    &lt;img class="enc-art enc-art--layer" src="skyline.webp"
+         data-enc-parallax="0.55" data-enc-parallax-axis="x" alt=""&gt;
+    &lt;img class="enc-art enc-art--layer" src="train.webp"
+         data-enc-parallax="-1" data-enc-parallax-axis="x" alt=""&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <pre><code>.canyon .enc-art--layer {
+  --enc-art-y: -32%;
+  --enc-art-height: 164%;
+  --enc-parallax-range: 96px;
+}
+.railway .enc-art--layer {
+  --enc-art-x: -36%;
+  --enc-art-width: 172%;
+  --enc-parallax-range: 230px;
+}</code></pre>
+        </details>
+      </section>
+
+      <section id="edge-fade" aria-labelledby="edge-fade-heading">
+        <h2 id="edge-fade-heading">Viewport edge fade</h2>
+        <p>Specimen question: does a soft gradient at the scrollport edges make continuous scrolling feel less abrupt — and how tall can the fade grow before near-edge captions become hard to read? Two decorative gradients are pinned to the reader's scrollport, so artwork and lettering dissolve into the reader background instead of hitting a hard crop line. The gradients stay still under reduced motion. Check both ends of the scroll range for text that remains under a fade. This is a lab-only experiment, not yet a package feature.</p>
+        <fieldset class="lab-controls" data-fade-controls disabled>
+          <legend>Edge fade workbench</legend>
+          <label>
+            Fade height
+            <input type="range" min="0" max="160" step="4" value="72" data-fade-size>
+          </label>
+          <label>
+            Gradient
+            <select data-fade-style>
+              <option value="eased" selected>Eased (multi-stop)</option>
+              <option value="linear">Linear</option>
+            </select>
+          </label>
+          <button type="button" data-fade-toggle aria-pressed="false">Hide edge fade</button>
+        </fieldset>
+        <p class="lab-status"><output data-fade-output>Fade: 72px eased. Scroll the reader to compare edge legibility.</output></p>
+        <div class="ef-study-frame" data-fade-frame>
+          <div class="enc-reader ef-study-reader" data-fade-reader>
+            <article class="enc-book enc-theme-ink ef-study-book" lang="en">
+              <section class="enc-page ef-study-page" aria-label="Edge fade study page one">
+                <div class="enc-panel ef-study-panel">
+                  <p class="enc-caption ef-study-caption-top">Page one. Top-edge captions stay readable until they enter the fade.</p>
+                  <p class="enc-caption ef-study-caption-bottom">Bottom-edge captions dissolve before the crop line.</p>
+                </div>
+              </section>
+              <section class="enc-page ef-study-page" aria-label="Edge fade study page two">
+                <div class="enc-panel ef-study-panel ef-study-panel--b">
+                  <p class="enc-caption ef-study-caption-top">Page two. Balloons keep their outline and tail inside the fade.</p>
+                  <div class="enc-balloon enc-balloon--shape-oval ef-study-balloon">Readable until the last moment.</div>
+                </div>
+              </section>
+              <section class="enc-page ef-study-page" aria-label="Edge fade study page three">
+                <div class="enc-panel ef-study-panel ef-study-panel--c">
+                  <p class="enc-caption ef-study-caption-top">Page three. Display lettering passes through the fade too.</p>
+                  <span class="enc-sfx ef-study-sfx">WHUMP</span>
+                </div>
+              </section>
+            </article>
+          </div>
+          <div class="ef-study-fade ef-study-fade--top" aria-hidden="true"></div>
+          <div class="ef-study-fade ef-study-fade--bottom" aria-hidden="true"></div>
+        </div>
+        <details>
+          <summary>View edge fade HTML</summary>
+          <pre><code>&lt;div class="ef-study-frame"&gt;
+  &lt;div class="enc-reader ef-study-reader" data-lab-reader&gt;
+    &lt;article class="enc-book enc-theme-ink" style="--enc-page-margin: 24px" lang="en"&gt;
+      &lt;section class="enc-page" style="--enc-page-height: 640px"&gt;
+        &lt;div class="enc-panel" style="--enc-panel-height: 592px; --enc-panel-background: #26303e"&gt;
+          &lt;p class="enc-caption" style="--enc-caption-y: 240px"&gt;At the trailhead&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section class="enc-page" style="--enc-page-height: 640px"&gt;
+        &lt;div class="enc-panel" style="--enc-panel-height: 592px; --enc-panel-background: #3a3040"&gt;
+          &lt;p class="enc-caption" style="--enc-caption-y: 240px"&gt;Above the trees&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section class="enc-page" style="--enc-page-height: 640px"&gt;
+        &lt;div class="enc-panel" style="--enc-panel-height: 592px; --enc-panel-background: #2e3b33"&gt;
+          &lt;p class="enc-caption" style="--enc-caption-y: 240px"&gt;The summit&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+  &lt;div class="ef-study-fade ef-study-fade--top" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="ef-study-fade ef-study-fade--bottom" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </details>
+        <details>
+          <summary>View edge fade CSS</summary>
+          <pre><code>.ef-study-frame {
+  position: relative;
+  --enc-reader-bg: #111110;
+}
+.ef-study-reader {
+  height: min(560px, 80vw);
+}
+.ef-study-fade {
+  position: absolute;
+  inset-inline: 0;
+  height: 72px;
+  pointer-events: none;
+  background: linear-gradient(var(--lab-fade-angle), var(--enc-reader-bg), transparent);
+}
+.ef-study-fade--top { top: 0; --lab-fade-angle: to bottom; }
+.ef-study-fade--bottom { bottom: 0; --lab-fade-angle: to top; }</code></pre><p>The overlays sit outside the scroll container as siblings, so they stay pinned to the scrollport without per-scroll JavaScript. This study covers a reader that scrolls its own root; the <a href="../../">specimen book opening</a> shows the window-scroll variant. It hides a fade when there is no more comic beyond that edge.</p></details>
+      </section>
+
+      <h2 id="baseline">Baseline explicit-play CSS study</h2>
+      <p>A minimal app-local CSS keyframe study on a real Enceinte surface showing explicit play/pause control and reduced-motion suppression alongside the stock motion primitives above.</p>
+      <fieldset class="lab-controls" data-lab-controls disabled>
+        <legend>Study controls</legend>
+        <button type="button" data-motion aria-pressed="false">Play motion study</button>
+      </fieldset>
+      <p class="lab-status"><output data-lab-output>Motion paused.</output></p>
+      <div class="enc-reader specimen-reader" data-lab-reader>
+        <article class="enc-book" lang="en" data-lab-book>
+          <section class="enc-page" id="motion-study" aria-label="Optional motion study">
+            <div class="enc-panel" style="--enc-panel-height: 660px">
+              <p class="enc-caption">One authored coordinate system. One optional movement.</p>
+              <span class="lab-motion-marker">Motion sample</span>
+            </div>
+          </section>
+        </article>
+      </div>
+      <details><summary>View specimen HTML</summary><pre><code>&lt;div class=&quot;enc-reader specimen-reader&quot; data-lab-reader&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; data-lab-book&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;motion-study&quot; aria-label=&quot;Optional motion study&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 660px&quot;&gt;
+        &lt;p class=&quot;enc-caption&quot;&gt;One authored coordinate system. One optional movement.&lt;/p&gt;
+        &lt;span class=&quot;lab-motion-marker&quot;&gt;Motion sample&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      <details data-specimen-css><summary>View composition CSS</summary><pre><code>.specimen-reader .enc-caption {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+}
+
+.lab-motion-marker {
+  position: absolute;
+  inset: 240px auto auto 70px;
+  padding: 28px;
+  color: #fff;
+  background: #235cc3;
+  font-family: system-ui, sans-serif;
+  font-size: 36px;
+  animation: lab-drift 3s ease-in-out infinite alternate paused;
+}
+
+.lab-motion-running .lab-motion-marker {
+  animation-play-state: running;
+}
+
+@keyframes lab-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(580px);
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .lab-motion-marker {
+    animation: none;
+  }
+}</code></pre><p>Load <code>enceinte/style.css</code> before these rules. The HTML and CSS show the initial composition. The lab controls belong to this site.</p></details>
+      <section class="lab-section" aria-labelledby="bank-shot">
+        <h2 id="bank-shot">First bounce · A diagonal impact</h2>
+        <p>Can a shared diagonal gutter convey impact with motion disabled? Follow the gold ball as it strikes the seam and skips into the second panel. Focus lines mark the collision. Scroll away and back to replay the lettering shake.</p>
+<div class="enc-reader">
+  <article class="enc-book enc-theme-ink" style="--enc-page-margin:24px; --enc-gutter:16px">
+    <section class="enc-page enc-layout--cuts" aria-label="First bounce" style="--enc-page-height:620px; --enc-canvas-bg:#fff2cf; --enc-panel-border:4px; --enc-panel-border-color:#101925; --enc-cuts:0% 300px, 100% 400px">
+        <div class="enc-panel">
+          <div role="img" aria-label="A gold ball drops toward the seam." style="position:absolute; inset:0; background:radial-gradient(circle at 18% 33%, #fff8cc 0 12px, #ffbd38 13px 32px, #101925 33px 38px, transparent 39px), repeating-linear-gradient(115deg, transparent 0 42px, #ffffff0a 42px 44px), #173c59"></div>
+          <div class="enc-effect enc-effect--focus-lines" aria-hidden="true"></div>
+        </div>
+        <div class="enc-panel">
+          <div role="img" aria-label="The ball skips away to the right." style="position:absolute; inset:0; background:radial-gradient(circle at 84% 67%, #fff8cc 0 12px, #ffbd38 13px 32px, #101925 33px 38px, transparent 39px), repeating-linear-gradient(115deg, transparent 0 42px, #ffffff0a 42px 44px), #264965"></div>
+        </div>
+        <svg viewBox="0 0 1000 620" aria-hidden="true" style="position:absolute; inset:0; z-index:2; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 0 8px rgb(245 193 74 / 65%))">
+          <path d="M200 154 L370 336 Q630 620 821 506" fill="none" stroke="#f5c14a" stroke-width="14" stroke-linecap="round" opacity="0.3"/>
+          <path d="M200 154 L370 336 Q630 620 821 506" fill="none" stroke="#fff3b8" stroke-width="4" stroke-linecap="round"/>
+          <path d="M370 336l-150 -72 M370 336l-96 -128 M370 336l-72 52 M370 336l168 -88 M370 336l-40 -136 M370 336l-160 -18 M370 336l112 -44 M370 336l-92 84" fill="none" stroke="#fff6c9" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="enc-sfx" style="--enc-sfx-color:#ffcf64; --enc-sfx-outline-width:10px; --enc-sfx-outline-color:#101925; --enc-sfx-shadow:0 6px 0 #c7371f, 0 10px 0 #101925; --enc-sfx-x:430px; --enc-sfx-y:114px; --enc-sfx-rotation:-8deg; --enc-lettering-size:102px; font-style:italic; white-space:nowrap" data-enc-effect="shake" data-enc-effect-replay>KRA-KOOM!</span>
+    </section>
+  </article>
+</div>
+        <details><summary>View the authored HTML</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book enc-theme-ink" style="--enc-page-margin:24px; --enc-gutter:16px"&gt;
+    &lt;section class="enc-page enc-layout--cuts" aria-label="First bounce" style="--enc-page-height:620px; --enc-canvas-bg:#fff2cf; --enc-panel-border:4px; --enc-panel-border-color:#101925; --enc-cuts:0% 300px, 100% 400px"&gt;
+        &lt;div class="enc-panel"&gt;
+          &lt;div role="img" aria-label="A gold ball drops toward the seam." style="position:absolute; inset:0; background:radial-gradient(circle at 18% 33%, #fff8cc 0 12px, #ffbd38 13px 32px, #101925 33px 38px, transparent 39px), repeating-linear-gradient(115deg, transparent 0 42px, #ffffff0a 42px 44px), #173c59"&gt;&lt;/div&gt;
+          &lt;div class="enc-effect enc-effect--focus-lines" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="enc-panel"&gt;
+          &lt;div role="img" aria-label="The ball skips away to the right." style="position:absolute; inset:0; background:radial-gradient(circle at 84% 67%, #fff8cc 0 12px, #ffbd38 13px 32px, #101925 33px 38px, transparent 39px), repeating-linear-gradient(115deg, transparent 0 42px, #ffffff0a 42px 44px), #264965"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;svg viewBox="0 0 1000 620" aria-hidden="true" style="position:absolute; inset:0; z-index:2; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 0 8px rgb(245 193 74 / 65%))"&gt;
+          &lt;path d="M200 154 L370 336 Q630 620 821 506" fill="none" stroke="#f5c14a" stroke-width="14" stroke-linecap="round" opacity="0.3"/&gt;
+          &lt;path d="M200 154 L370 336 Q630 620 821 506" fill="none" stroke="#fff3b8" stroke-width="4" stroke-linecap="round"/&gt;
+          &lt;path d="M370 336l-150 -72 M370 336l-96 -128 M370 336l-72 52 M370 336l168 -88 M370 336l-40 -136 M370 336l-160 -18 M370 336l112 -44 M370 336l-92 84" fill="none" stroke="#fff6c9" stroke-width="5" stroke-linecap="round"/&gt;
+        &lt;/svg&gt;
+        &lt;span class="enc-sfx" style="--enc-sfx-color:#ffcf64; --enc-sfx-outline-width:10px; --enc-sfx-outline-color:#101925; --enc-sfx-shadow:0 6px 0 #c7371f, 0 10px 0 #101925; --enc-sfx-x:430px; --enc-sfx-y:114px; --enc-sfx-rotation:-8deg; --enc-lettering-size:102px; font-style:italic; white-space:nowrap" data-enc-effect="shake" data-enc-effect-replay&gt;KRA-KOOM!&lt;/span&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      </section>
+      <section class="lab-section" aria-labelledby="hover-reading">
+        <h2 id="hover-reading">Balloon hover reading</h2>
+        <p>Built-in default on pointer-hover desktops: hovering a speech balloon or connected group gently enlarges it (105% over 280 ms with a subtle lift shadow, anchored to its stem tip when it has one) while keeping text selectable. It disables itself on touch devices, under reduced motion or while a <code>data-enc-effect</code> reveal is armed.</p>
+        <fieldset class="lab-controls" data-hover-controls disabled>
+          <legend>Balloon hover controls</legend>
+          <label>
+            Scale <output data-hover-scale-value>105%</output>
+            <input type="range" min="1" max="1.14" step="0.01" value="1.05" data-hover-scale>
+          </label>
+          <label>
+            Style
+            <select data-hover-mode-select>
+              <option value="lift" selected>Scale + lift shadow</option>
+              <option value="scale">Subtle scale</option>
+              <option value="off">Off (baseline)</option>
+            </select>
+          </label>
+          <label>
+            Origin
+            <select data-hover-origin-select>
+              <option value="stem" selected>Stem tip</option>
+              <option value="center">Center</option>
+            </select>
+          </label>
+          <label>
+            Speed
+            <select data-hover-speed-select>
+              <option value="120ms">120ms</option>
+              <option value="180ms">180ms</option>
+              <option value="280ms" selected>280ms</option>
+            </select>
+          </label>
+          <button type="button" data-hover-motion-toggle aria-pressed="false">Simulate reduced hover</button>
+        </fieldset>
+        <p class="lab-status"><output data-hover-output>Hover active (scale + lift shadow at 105%, origin: stem tip, 280ms).</output></p>
+
+        <div class="enc-reader hover-study-reader" data-hover-reader aria-label="Balloon hover reading study">
+          <article class="enc-book enc-theme-ink" lang="en">
+            <section class="enc-page hover-study-page" aria-label="Balloon hover comparison page">
+              <div class="enc-band enc-layout--columns-50-50 hover-study-top">
+                <div class="enc-panel hover-study-panel-a">
+                  <div class="enc-balloon" data-enc-tail="155deg" style="--enc-balloon-x: 18px; --enc-balloon-y: 18px; --enc-balloon-max-width: 240px">Hover me next to a neighbor—z-index lifts cleanly.</div>
+                  <div class="enc-balloon" data-enc-tail="210deg" style="--enc-balloon-x: 200px; --enc-balloon-y: 118px; --enc-balloon-max-width: 240px">Try selecting this text too to feel any wobble.</div>
+                </div>
+                <div class="enc-panel hover-study-panel-b">
+                  <div class="enc-balloon-group" data-enc-tail="bottom-right" style="--enc-balloon-x: 28px; --enc-balloon-y: 20px">
+                    <p style="--enc-balloon-max-width: 260px">Connected beats share one outline.</p>
+                    <p style="--enc-balloon-max-width: 260px">Hovering either paragraph scales the group together.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="enc-band enc-layout--cuts-column hover-study-bottom">
+                <div class="enc-panel hover-study-panel-c">
+                  <div class="enc-balloon enc-balloon--breakout" data-enc-tail="140deg" style="--enc-balloon-x: 28px; --enc-balloon-y: 28px; --enc-balloon-max-width: 280px">Breakout over a diagonal cut stays unclipped on hover.</div>
+                </div>
+                <div class="enc-panel hover-study-panel-d">
+                  <div class="enc-balloon" data-enc-effect="pop" data-enc-effect-replay data-enc-tail="200deg" style="--enc-balloon-x: 72px; --enc-balloon-y: 32px; --enc-balloon-max-width: 280px">Combines pop reveal with hover scale without colliding.</div>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+
+        <details><summary>Tune or disable balloon hover</summary>
+          <p>Override the inheritable hover tokens on <code>.enc-book</code>, a page, or an individual balloon.</p>
+          <pre><code>/* Customize hover feel across a book */
+.enc-book {
+  --enc-balloon-hover-scale: 1.05;
+  --enc-balloon-hover-shadow: drop-shadow(0 8px 16px rgb(0 0 0 / 38%));
+  --enc-balloon-hover-duration: 280ms;
+  --enc-balloon-hover-origin: center; /* omit to anchor to each balloon's stem tip */
+}
+
+/* Disable hover scaling and lift shadow */
+.enc-book {
+  --enc-balloon-hover-scale: 1;
+  --enc-balloon-hover-shadow: none;
+}</code></pre>
+        </details>
+      </section>
+      <h2 id="motion-settings">Adjust the pace of a scene</h2>
+      <details><summary>Local intensity and overlay settings</summary>
+        <p>Each overlay resets its own inputs. Speed is the duration of a cycle. Increase it for slower movement. Angle controls sunbeams, size controls halftone dots and intensity multiplies shake distance.</p>
+        <pre><code>[data-enc-effect="shake"] { --enc-effect-intensity: 0.5; }
+[data-enc-effect-children] { --enc-effect-stagger: 0.14s; }
+.enc-effect--sunbeams {
+  --enc-atmosphere-speed: 12s;
+  --enc-atmosphere-opacity: 0.4;
+  --enc-atmosphere-angle: 120deg;
+}
+.enc-effect--halftone {
+  --enc-atmosphere-color: var(--enc-ink);
+  --enc-atmosphere-size: 6px;
+}</code></pre>
+      </details>
+      <p><a href="../../">Return to the specimen book</a></p>
+    </main>
+    <footer>Enceinte 0.1.0 · Living specimens · Licensed MITNC-1.0</footer>
+    <script type="module" src="/scripts/main.ts"></script>
+  </body>
+</html>

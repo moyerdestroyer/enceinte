@@ -1,0 +1,116 @@
+.compound-study-figure {
+  margin: 20px 0 40px;
+}
+
+.compound-study-figure figcaption {
+  margin-block-start: 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.compound-study-reader {
+  scrollbar-color: #a8a49c #1d1c1a;
+}
+
+.compound-study-page {
+  --enc-page-height: 520px;
+  --enc-page-margin: 24px;
+}
+
+.compound-study-panel {
+  --enc-panel-x: 40px;
+  --enc-panel-y: 36px;
+  --enc-panel-width: 920px;
+  --enc-panel-height: 448px;
+}
+
+.compound-study-note {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 392px;
+
+  color: var(--enc-muted);
+}
+
+.compound-wb-first {
+  --enc-balloon-x: 170px;
+  --enc-balloon-y: 52px;
+  --enc-balloon-width: 300px;
+}
+
+.compound-wb-second {
+  --enc-balloon-x: 344px;
+  --enc-balloon-y: 97px;
+  --enc-balloon-width: 310px;
+}
+
+.compound-wb-first[data-compound-translucent],
+.compound-wb-second[data-compound-translucent] {
+  --enc-balloon-background: rgb(245 240 230 / 74%);
+}
+
+.compound-gallery-page {
+  --enc-page-height: 540px;
+}
+
+.compound-gallery-left {
+  --enc-panel-x: 40px;
+  --enc-panel-y: 36px;
+  --enc-panel-width: 440px;
+  --enc-panel-height: 468px;
+}
+
+.compound-gallery-right {
+  --enc-panel-x: 520px;
+  --enc-panel-y: 44px;
+  --enc-panel-width: 432px;
+  --enc-panel-height: 452px;
+  --enc-panel-rotation: -4deg;
+}
+
+.compound-gallery-label {
+  --enc-caption-x: 20px;
+  --enc-caption-y: 410px;
+
+  color: var(--enc-muted);
+}
+
+.cg-chain-a {
+  --enc-balloon-x: 24px;
+  --enc-balloon-y: 24px;
+  --enc-balloon-width: 210px;
+}
+
+.cg-chain-b {
+  --enc-balloon-x: 168px;
+  --enc-balloon-y: 80px;
+  --enc-balloon-width: 230px;
+}
+
+.cg-chain-c {
+  --enc-balloon-x: 140px;
+  --enc-balloon-y: 218px;
+  --enc-balloon-width: 256px;
+}
+
+.cg-rot-a {
+  --enc-balloon-x: 28px;
+  --enc-balloon-y: 34px;
+  --enc-balloon-width: 220px;
+  --enc-balloon-background: rgb(245 240 230 / 78%);
+}
+
+.cg-rot-b {
+  --enc-balloon-x: 170px;
+  --enc-balloon-y: 196px;
+  --enc-balloon-width: 230px;
+  --enc-balloon-background: rgb(245 240 230 / 78%);
+}
+
+.compound-study-status {
+  min-height: 1.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.compound-study-source {
+  margin-block: 0 40px;
+}

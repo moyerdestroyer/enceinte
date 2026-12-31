@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Breakout and geometry fixture</title></head>
+  <body>
+    <h1>Breakout and geometry fixture</h1>
+    <p>M0 gate page: transformed artwork in a fixed mask, a shaped panel with a matched frame, a rotated panel, nested breakout art and lettering, and an external multi-owner balloon. All geometry is authored at a 1000px design width.</p>
+    <div class="enc-reader" id="breakout" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px">
+        <section class="enc-page" id="gate-page" aria-label="Geometry gate page" style="--enc-page-height: 1400px">
+
+          <div class="enc-panel enc-panel--absolute" id="p1" style="--enc-panel-x: 40px; --enc-panel-y: 40px; --enc-panel-width: 440px; --enc-panel-height: 300px">
+            <div class="enc-art-frame" style="--enc-art-x: 20px; --enc-art-y: 20px; --enc-art-width: 400px; --enc-art-height: 220px">
+              <img class="enc-art enc-art--layer" id="tilted-art" src="./assets/plate.svg" alt="Abstract plate artwork, tilted inside a fixed frame." style="--enc-art-rotation: -6deg; --enc-art-scale: 1.15">
+            </div>
+            <p class="enc-caption" style="--enc-caption-x: 20px; --enc-caption-y: 252px">Masked art</p>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute enc-panel--shaped" id="p2" style="--enc-panel-x: 520px; --enc-panel-y: 40px; --enc-panel-width: 440px; --enc-panel-height: 300px; --enc-panel-border-color: var(--enc-paper); --enc-panel-shape: polygon(10% 0, 100% 0, 100% 75%, 88% 100%, 0 100%, 0 20%)">
+            <p class="enc-caption" style="--enc-caption-x: 64px; --enc-caption-y: 40px">Shaped panel</p>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="p3" style="--enc-panel-x: 40px; --enc-panel-y: 400px; --enc-panel-width: 440px; --enc-panel-height: 320px; --enc-panel-rotation: -3deg">
+            <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Rotated panel</p>
+            <div class="enc-balloon enc-balloon--breakout" id="b-transformed" style="--enc-balloon-x: 55%; --enc-balloon-y: 55%; --enc-balloon-width: 70%">Trapped overhang? <a href="#gate-page">note</a></div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="p4" style="--enc-panel-x: 520px; --enc-panel-y: 400px; --enc-panel-width: 440px; --enc-panel-height: 320px">
+            <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Flat panel</p>
+            <img class="enc-art enc-art--layer enc-art--breakout" id="overhang-art" src="./assets/overhang.svg" alt="Starburst overlay crossing the gutter onto the lower panel." style="--enc-art-x: 45%; --enc-art-y: 70%; --enc-art-width: 55%; --enc-art-height: 60%">
+            <div class="enc-balloon enc-balloon--breakout" id="b-flat" style="--enc-balloon-x: 30%; --enc-balloon-y: 105%; --enc-balloon-width: 55%">Over the neighbor <a href="#gate-page">note</a></div>
+          </div>
+
+          <div class="enc-panel enc-panel--absolute" id="p5" style="--enc-panel-x: 520px; --enc-panel-y: 780px; --enc-panel-width: 440px; --enc-panel-height: 300px">
+            <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Lower neighbor</p>
+          </div>
+
+          <div class="enc-balloon" id="b-external" data-enc-owner="p4 p5" style="--enc-balloon-x: 560px; --enc-balloon-y: 690px; --enc-balloon-width: 300px">Shared line over both <a href="#gate-page">note</a></div>
+          <span class="enc-anchor" id="anchor-flat" data-enc-ref="p4:100,50" aria-hidden="true"></span>
+          <span class="enc-anchor" id="anchor-rotated" data-enc-ref="p3:100,50" aria-hidden="true"></span>
+
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/breakout.ts"></script>
+  </body>
+</html>

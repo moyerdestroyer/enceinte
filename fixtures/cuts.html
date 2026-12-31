@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/cuts.scss">
+    <title>Planar cuts and shared diagonal gutters fixture</title>
+  </head>
+  <body>
+    <h1>Planar cuts and shared diagonal gutters fixture</h1>
+    <div class="enc-reader" id="cuts-reader" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-gutter: 24px">
+        <section class="enc-page" id="cuts-page" aria-label="Planar cuts composition" style="--enc-page-margin: 32px">
+          <div class="enc-band enc-layout--cuts-row" id="preset-row" style="--enc-band-height: 440px; --enc-cut-tilt: 10%">
+            <div class="enc-panel" id="row-top" style="--enc-panel-border-color: var(--enc-paper)">
+              <img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Upper slanted row panel.">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Row top</p>
+            </div>
+            <div class="enc-panel" id="row-bottom" style="--enc-panel-border-color: var(--enc-paper)">
+              <img class="enc-art" src="./assets/plate.svg" width="1200" height="800" alt="Lower slanted row panel.">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 120px">Row bottom</p>
+            </div>
+          </div>
+
+          <div class="enc-band enc-layout--cuts-column" id="preset-col" style="--enc-band-height: 360px; --enc-band-gap-before: 24px; --enc-cut-tilt: -8%">
+            <div class="enc-panel" id="col-left" style="--enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Column left</p>
+            </div>
+            <div class="enc-panel" id="col-right" style="--enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 100px; --enc-caption-y: 24px">Column right</p>
+            </div>
+          </div>
+
+          <div class="enc-band enc-layout--cuts" id="t-meet-band" style="--enc-band-height: 680px; --enc-band-gap-before: 24px; --enc-cuts: 0% 160px, 100% 340px / 50% 100%, 50% 0% meet">
+            <div class="enc-panel" id="t-upper" style="--enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">T-junction upper</p>
+              <div class="enc-balloon enc-balloon--breakout" id="t-breakout" data-enc-tail="t-left:50,45" style="--enc-balloon-x: 12%; --enc-balloon-y: 140px; --enc-balloon-width: 34%">Crosses diagonal gutter <a href="#cuts-page">note</a></div>
+            </div>
+            <div class="enc-panel" id="t-left" style="--enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 220px">T-junction left</p>
+            </div>
+            <div class="enc-panel" id="t-right" style="--enc-panel-border-color: var(--enc-paper)">
+              <p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 120px">T-junction right</p>
+            </div>
+          </div>
+
+          <div class="enc-band enc-layout--cuts" id="bent-band" style="--enc-band-height: 680px; --enc-band-gap-before: 24px; --enc-cuts: 0% 180px, 50% 340px, 100% 340px / 50% 340px, 50% 100%">
+            <div class="enc-panel" id="bent-upper" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Bent upper</p></div>
+            <div class="enc-panel" id="bent-left" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 220px">Bent left</p></div>
+            <div class="enc-panel" id="bent-right" style="--enc-panel-border-color: var(--enc-paper)"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">Bent right</p></div>
+          </div>
+
+          <span class="enc-anchor" id="t-anchor" data-enc-ref="t-left:50,50" aria-hidden="true"></span>
+        </section>
+
+        <section class="enc-page enc-layout--cuts" id="sparse-stage" aria-label="Stage-level cuts with safe margin and explicit regions" style="--enc-page-height: 500px; --enc-page-margin: 40px; --enc-cuts: 36% 0%, 24% 100% / 72% 0%, 60% 100%">
+          <div class="enc-panel" id="sparse-first" style="--enc-panel-region: 1"><p class="enc-caption" style="--enc-caption-x: 20px; --enc-caption-y: 20px">Region 1</p></div>
+          <div class="enc-panel" id="sparse-third" style="--enc-panel-region: 3"><p class="enc-caption" style="--enc-caption-x: 80px; --enc-caption-y: 20px">Region 3</p></div>
+        </section>
+      </article>
+    </div>
+
+    <div class="enc-reader" id="rtl-cuts-reader" data-enc-direction="rtl" style="width: 1000px">
+      <article class="enc-book" lang="en" style="--enc-design-width: 1000px; --enc-gutter: 20px">
+        <section class="enc-page enc-layout--cuts" id="rtl-slashes" aria-label="RTL parallel slashes" style="--enc-page-height: 460px; --enc-cuts: 38% 0%, 26% 100% / 74% 0%, 62% 100%">
+          <div class="enc-panel" id="rtl-1"><p class="enc-caption" style="--enc-caption-x: 80px; --enc-caption-y: 24px">RTL First</p></div>
+          <div class="enc-panel" id="rtl-2"><p class="enc-caption" style="--enc-caption-x: 80px; --enc-caption-y: 24px">RTL Second</p></div>
+          <div class="enc-panel" id="rtl-3"><p class="enc-caption" style="--enc-caption-x: 24px; --enc-caption-y: 24px">RTL Third</p></div>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="/reader.ts"></script>
+  </body>
+</html>

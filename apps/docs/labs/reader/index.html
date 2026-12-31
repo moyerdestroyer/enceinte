@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Continuous, page, spread and panel modes, zoom presets, RTL direction, fit-width scaling, reversible enhancement and document anatomy.">
+    <title>Reader Lab — Enceinte specimen book</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header><a href="../../">Enceinte</a><nav aria-label="Documentation"><a href="../../">Specimen book</a><a href="../../#labs">Labs</a></nav></header>
+    <main id="main">
+      <h1>Reader Lab</h1>
+      <p>Read one HTML book in five modes. Compare scrolling pages, scrolling pairs, single pages, spreads and a guided view of individual panels. The <a href="#anatomy">anatomy map</a> shows which parts of the book scale and which reflow.</p>
+      <nav class="lab-nav" aria-label="Specimen labs"><a href="../layout/">Layout Lab</a><a href="../lettering/">Lettering Lab</a><a href="../editorial/">Editorial Lab</a><a href="../motion/">Motion Lab</a><a href="../theme/">Theme Lab</a><a href="../reader/" aria-current="page">Reader Lab</a></nav>
+      <nav aria-label="Reader Lab sections"><a href="#scaling">Fit-width scaling</a> · <a href="#modes">Modes, spreads &amp; zoom</a> · <a href="#anatomy">Document anatomy</a> · <a href="#sass-map">Sass responsibility map</a> · <a href="#inspector">Page inspector</a></nav>
+
+      <h2 id="scaling">Fit-width scaling</h2>
+      <p>Limit the available width and inspect two complete authored surfaces; the reader scales each stage uniformly without rearranging its content.</p>
+      <fieldset class="lab-controls" data-lab-controls>
+        <legend>Study controls</legend>
+        <label for="reader-width">Available width limit<input id="reader-width" data-reader-width type="range" min="320" max="1000" step="20" value="800"></label>
+        <label for="seamless">Remove reader gaps<input id="seamless" data-reader-gap type="checkbox"></label>
+      </fieldset>
+      <p class="lab-status"><output data-lab-output for="reader-width">Width limit: 800px. The viewport may be narrower.</output></p>
+      <div class="enc-reader specimen-reader lab-reader-viewport" data-lab-reader>
+        <article class="enc-book" lang="en" data-lab-book>
+          <section class="enc-page enc-layout--split-vertical" id="reader-first" aria-label="First reader study surface">
+            <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">First panel</p></div>
+            <div class="enc-panel lab-panel-b" style="--enc-panel-area: b"><p class="enc-caption">Second panel</p></div>
+          </section>
+          <section class="enc-page" id="reader-second" aria-label="Second reader study surface">
+            <div class="enc-panel" style="--enc-panel-height: 440px"><p class="enc-caption">The next surface retains its own coordinates.</p></div>
+          </section>
+        </article>
+      </div>
+      <details><summary>View specimen HTML</summary><pre><code>&lt;div class=&quot;enc-reader specimen-reader lab-reader-viewport&quot; data-lab-reader&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; data-lab-book&gt;
+    &lt;section class=&quot;enc-page enc-layout--split-vertical&quot; id=&quot;reader-first&quot; aria-label=&quot;First reader study surface&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-area: a&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;First panel&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;enc-panel lab-panel-b&quot; style=&quot;--enc-panel-area: b&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Second panel&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;reader-second&quot; aria-label=&quot;Second reader study surface&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 440px&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;The next surface retains its own coordinates.&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+      <details data-specimen-css><summary>View composition CSS</summary><pre><code>.specimen-reader .enc-caption {
+  --enc-caption-x: 28px;
+  --enc-caption-y: 28px;
+}
+
+.specimen-reader .lab-panel-b {
+  --enc-panel-background: var(--enc-canvas-bg);
+}
+
+.lab-reader-viewport {
+  max-width: var(--lab-reader-width, 800px);
+}
+
+.lab-reader-viewport .enc-page {
+  --enc-page-height: 440px;
+}</code></pre><p>Load <code>enceinte/style.css</code> before these rules. The HTML and CSS show the initial composition. The lab controls belong to this site.</p></details>
+
+      <section id="modes" data-reader-modes-study aria-label="Interactive reader modes workbench">
+        <h2>Modes, spreads &amp; zoom</h2>
+        <p>Continuous and Page modes fit each stage to the available width without enlarging past 100% (so Fit width matches Actual size on wide screens for single pages). Spread and Continuous spreads keep one consistent two-page scale across covers, paired pages and wide spreads. Fit composition also fits the height, except on very tall stages like the 1:3 example. Try Page 1 in Panel mode to step through its four panels automatically.</p>
+        <form class="reader-modes-controls" data-reader-modes-controls>
+          <fieldset class="lab-controls"><legend>Presentation controls</legend>
+            <label for="rm-mode">Mode<select id="rm-mode" name="mode"><option value="continuous">Continuous</option><option value="continuous-spread">Continuous spreads</option><option value="page">Page</option><option value="spread">Spread (synthetic + true)</option><option value="panel">Panel (guided)</option></select></label>
+            <label for="rm-zoom">Zoom<select id="rm-zoom" name="zoom"><option value="fit-width">Fit width</option><option value="fit-composition">Fit composition</option><option value="actual">Actual size (1:1)</option><option value="1.25">125%</option></select></label>
+            <label for="rm-dir">Direction<select id="rm-dir" name="direction"><option value="ltr">LTR (left to right)</option><option value="rtl">RTL (right to left)</option></select></label>
+            <label for="rm-jump">Jump to<select id="rm-jump" name="stage"><option value="rm-cover">Cover</option><option value="rm-p1">Page 1</option><option value="rm-p2">Page 2</option><option value="rm-logbook">Logbook (prose)</option><option value="rm-long">Long stage (1:3)</option><option value="rm-spread">True spread</option><option value="rm-p3">Page 3</option><option value="rm-p4">Page 4</option></select></label>
+            <button type="button" data-rm-prev>Previous</button>
+            <button type="button" data-rm-next>Next</button>
+            <button type="button" data-rm-save>Save position</button>
+            <button type="button" data-rm-resume>Resume</button>
+            <output data-rm-saved aria-live="polite"></output>
+          </fieldset>
+        </form>
+        <p class="reader-modes-status"><output data-rm-output aria-live="polite">Continuous · fit-width · LTR · stage 1/7 (rm-cover).</output></p>
+        <figure class="reader-modes-figure">
+          <div class="enc-reader reader-modes-viewport" tabindex="0" data-rm-reader>
+            <article class="enc-book enc-theme-ink enc-format--graphic-novel reader-modes-book" lang="en" data-enc-direction="ltr" data-rm-book>
+              <section class="enc-page reader-modes-cover" id="rm-cover" data-enc-type="cover" aria-label="Cover">
+                <div class="enc-prose">
+                  <p class="enc-caption">COVER · STANDALONE</p>
+                  <h3 class="enc-display">One Source,<br>Five Modes</h3>
+                  <p>Covers stay standalone in spread mode.</p>
+                </div>
+              </section>
+              <section class="enc-page enc-layout--grid-2x2" id="rm-p1" data-enc-number="1" aria-label="Page 1">
+                <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">Page 1 · A</p></div>
+                <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption">Page 1 · B</p></div>
+                <div class="enc-panel" style="--enc-panel-area: c"><p class="enc-caption">Page 1 · C</p></div>
+                <div class="enc-panel" style="--enc-panel-area: d"><p class="enc-caption">Page 1 · D</p></div>
+              </section>
+              <section class="enc-page enc-layout--hero-top" id="rm-p2" data-enc-number="2" aria-label="Page 2">
+                <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">Page 2 · paired with Page 1</p></div>
+                <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption">RTL flips side visually</p></div>
+                <div class="enc-panel" style="--enc-panel-area: c"><p class="enc-caption">DOM order stays intact</p></div>
+              </section>
+              <section class="enc-prose enc-prose--editorial enc-surface-paper" id="rm-logbook" aria-label="Logbook">
+                <h3>Logbook</h3>
+                <p>This entry sits between page 2 and the long comic stage. Change the zoom or narrow the window. The text wraps to the available width and keeps its 19px reading size.</p>
+              </section>
+              <section class="enc-page enc-format--webtoon" id="rm-long" data-enc-placement="standalone" aria-label="Elongated 1:3 stage">
+                <div class="enc-panel reader-modes-tall"><p class="enc-caption">Elongated 1:3 stage · stays fit-width and scrollable under Fit composition</p></div>
+              </section>
+              <section class="enc-spread enc-layout--columns-50-50 reader-modes-true-spread" id="rm-spread" aria-label="True panoramic spread">
+                <div class="enc-panel"><p class="enc-caption">True authored spread (2× design width)</p></div>
+                <div class="enc-panel"><p class="enc-caption">Never split or paired with another page</p></div>
+              </section>
+              <section class="enc-page enc-layout--split-vertical" id="rm-p3" data-enc-number="3" aria-label="Page 3">
+                <div class="enc-panel" style="--enc-panel-area: a"><p class="enc-caption">Page 3 · left in LTR</p></div>
+                <div class="enc-panel" style="--enc-panel-area: b"><p class="enc-caption">Right in RTL</p></div>
+              </section>
+              <section class="enc-page enc-layout--columns-full" id="rm-p4" data-enc-number="4" aria-label="Page 4">
+                <div class="enc-panel"><p class="enc-caption">Page 4 · closing spread partner</p></div>
+              </section>
+            </article>
+          </div>
+          <figcaption>Both spread modes turn by row. Prose gets its own turn and keeps its reading size. Focus the reader to use the arrow keys in Page, Spread or Panel mode. In RTL, Left advances and paired pages swap sides. Both scrolling modes keep native scrolling.</figcaption>
+        </figure>
+        <p>Save position stores the current section ID and vertical offset in this browser. Resume uses the current mode. In Panel mode a jump returns to the first panel of the saved stage.</p>
+        <p>This reader sets <code>--enc-spread-gap: 16px</code> between paired pages. The default is zero. A true spread is one authored stage and has no reader gap down its middle.</p>
+        <details class="reader-modes-source"><summary>View reader API and events</summary>
+          <pre><code>import { createReader } from 'enceinte';
+
+const reader = createReader(root, {
+  mode: 'continuous', // 'continuous' | 'continuous-spread' | 'page' | 'spread' | 'panel'
+  zoom: 'fit-width',  // 'fit-width' | 'fit-composition' | 'actual' | number
+  hash: false,        // use true for #stage-id or #stage-id@50 and history
+});
+
+reader.next();
+reader.previous();
+reader.goTo('rm-spread');
+reader.setMode('spread');
+reader.setZoom('fit-composition');</code></pre>
+        </details>
+        <details><summary>Connect a toolbar to one reader</summary>
+          <p>Keep navigation in the host application. Give the reader <code>tabindex="0"</code> for keyboard navigation. This example uses the existing reader and the previous, next and status elements from the study. A stage count includes covers and authored spreads. Standalone prose gets its own turn in page and spread modes. Give each section an ID for <code>reader.goTo('rm-logbook')</code> and hash links. Its text still reflows. Numeric jumps continue to count only fixed stages.</p>
+          <pre><code>const events = new AbortController();
+const options = { signal: events.signal };
+const report = () =&gt; {
+  const { canPrevious, canNext, stopIndex, stopCount, visibleIds } = reader.position;
+  prev.disabled = !canPrevious;
+  next.disabled = !canNext;
+  output.value = `Stop ${stopIndex + 1} / ${stopCount} · ${visibleIds.join(' + ')}`;
+};
+prev.addEventListener('click', () =&gt; reader.previous(), options);
+next.addEventListener('click', () =&gt; reader.next(), options);
+root.addEventListener('enc:position-change', report, options);
+report();
+
+function dispose() {
+  events.abort();
+  reader.destroy();
+}</code></pre>
+        </details>
+      </section>
+
+      <section id="anatomy" aria-labelledby="anatomy-heading">
+        <h2 id="anatomy-heading">Document, comic &amp; reader anatomy</h2>
+        <p>A shared naming map, built from the current package. The document holds the content; comic stages own authored geometry; the reader fits those stages to the available width.</p>
+        <fieldset class="lab-controls" data-lab-controls>
+          <legend>Inspect the boundaries</legend>
+          <label for="anatomy-focus">Highlight responsibility
+            <select id="anatomy-focus" data-anatomy-focus-control>
+              <option value="all">All labels</option>
+              <option value="document">Document</option>
+              <option value="comic">Comic composition</option>
+              <option value="reader">Reader presentation</option>
+            </select>
+          </label>
+          <label for="anatomy-width">Anatomy width limit<input id="anatomy-width" data-anatomy-width type="range" min="320" max="1000" step="20" value="1000"></label>
+        </fieldset>
+        <p class="lab-status"><output data-anatomy-output for="anatomy-width">Width limit: 1000px. The viewport may be narrower.</output></p>
+
+        <div class="anatomy-study" data-anatomy-study data-anatomy-focus="all">
+          <div class="anatomy-canvas">
+            <div class="enc-reader anatomy-reader" data-anatomy-reader aria-label="Annotated mixed-format publication">
+              <p class="anatomy-region-label" data-anatomy-owner="reader">Reader · <code>.enc-reader</code></p>
+              <article class="enc-book anatomy-book" lang="en" aria-label="Anatomy specimen">
+                <p class="anatomy-region-label" data-anatomy-owner="document">Document root · <code>.enc-book</code></p>
+                <section class="enc-prose enc-prose--editorial enc-surface-paper anatomy-prose" aria-labelledby="anatomy-prose-title">
+                  <h3 id="anatomy-prose-title">Prose reflows.</h3>
+                  <p>This is <code>.enc-prose</code>: ordinary text in the book, outside the fixed comic stage. Its default 19px type keeps its size as the available width changes.</p>
+                </section>
+                <section class="enc-page enc-layout--split-vertical anatomy-page" id="anatomy-page" aria-label="Fixed comic stage with two panels">
+                  <p class="anatomy-region-label" data-anatomy-owner="comic">Comic stage · <code>.enc-page</code> · 1000 × 460</p>
+                  <div class="enc-panel anatomy-panel" style="--enc-panel-area: a">
+                    <p class="anatomy-region-label" data-anatomy-owner="comic">Panel · <code>.enc-panel</code></p>
+                    <p class="enc-balloon anatomy-balloon">This text stays selectable.</p>
+                    <p class="anatomy-region-label anatomy-caption-label" data-anatomy-owner="comic">Dialogue · <code>.enc-balloon</code></p>
+                  </div>
+                  <div class="enc-panel anatomy-panel" style="--enc-panel-area: b">
+                    <p class="anatomy-region-label" data-anatomy-owner="comic">Panel · <code>.enc-panel</code></p>
+                    <p class="enc-caption anatomy-caption">Two panels. One coordinate system.</p>
+                    <p class="anatomy-region-label anatomy-caption-label" data-anatomy-owner="comic">Narration · <code>.enc-caption</code></p>
+                  </div>
+                </section>
+                <div class="enc-prose enc-surface-parchment anatomy-prose">
+                  <p class="anatomy-region-label" data-anatomy-owner="document">In-story note · <code>.enc-document</code></p>
+                  <blockquote class="enc-document anatomy-document">
+                    <p>A document inside the document: this class supplies the handwritten voice of a letter or note.</p>
+                  </blockquote>
+                </div>
+              </article>
+            </div>
+          </div>
+          <dl class="anatomy-key" aria-label="Ownership key">
+            <div class="anatomy-key-document">
+              <dt>Document</dt>
+              <dd><code>.enc-book</code> is the publication root. Language, reading order, theme and type roles belong here. <code>.enc-prose</code> flows naturally. Give each chapter or issue its own document with its own <code>.enc-book</code>.</dd>
+            </div>
+            <div class="anatomy-key-comic">
+              <dt>Comic composition</dt>
+              <dd><code>.enc-page</code> and <code>.enc-spread</code> are fixed authored stages. <code>.enc-band</code> groups flow; <code>.enc-panel</code> defines a region. Art, lettering and frames keep separate responsibilities.</dd>
+            </div>
+            <div class="anatomy-key-reader">
+              <dt>Reader presentation</dt>
+              <dd><code>.enc-reader</code> supplies the viewport. <code>createReader()</code> scales complete stages and reserves their scroll footprint. These study controls belong to the docs app.</dd>
+            </div>
+            <div>
+              <dt>Read the labels at any width</dt>
+              <dd>The comic labels scale with the comic. This key stays at interface size. Width changes preserve both panels and their proportions.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <details><summary>View mixed prose and comic HTML without study labels</summary><pre><code>&lt;div class="enc-reader"&gt;
+  &lt;article class="enc-book" lang="en"&gt;
+    &lt;section class="enc-prose enc-prose--editorial enc-surface-paper"&gt;
+      &lt;h3&gt;Prose reflows.&lt;/h3&gt;
+      &lt;p&gt;The text keeps its reading size as the available width changes.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="enc-page enc-layout--split-vertical" style="--enc-page-height: 460px"&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: a"&gt;
+        &lt;p class="enc-balloon" style="--enc-balloon-x: 12%; --enc-balloon-y: 25%"&gt;This text stays selectable.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="enc-panel" style="--enc-panel-area: b"&gt;
+        &lt;p class="enc-caption"&gt;Two panels. One coordinate system.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;div class="enc-prose enc-surface-parchment"&gt;
+      &lt;blockquote class="enc-document"&gt;&lt;p&gt;A handwritten note.&lt;/p&gt;&lt;/blockquote&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details><details><summary>View declarative initial reader attributes HTML</summary><p>Authoring <code>data-enc-mode</code>, <code>data-enc-zoom</code> and <code>data-enc-motion</code> are dual attributes: read once at initialization, then updated through <code>setMode()</code>, <code>setZoom()</code> and <code>setMotion()</code>. <code>data-enc-hash</code> opts into URL hash deep links and Back/Forward restoration, and book <code>data-enc-direction</code> sets reading order independently of text direction. JavaScript options still override initial attributes.</p><pre><code>&lt;div class=&quot;enc-reader&quot; tabindex=&quot;0&quot; aria-label=&quot;Declarative initial options&quot; data-enc-mode=&quot;page&quot; data-enc-zoom=&quot;fit-width&quot; data-enc-motion=&quot;auto&quot; data-enc-hash&gt;
+  &lt;article class=&quot;enc-book&quot; lang=&quot;en&quot; data-enc-direction=&quot;ltr&quot;&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;first-stop&quot; style=&quot;--enc-page-height: 600px&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 400px&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Initial page from data-enc-mode&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;enc-page&quot; id=&quot;second-stop&quot; style=&quot;--enc-page-height: 600px&quot;&gt;
+      &lt;div class=&quot;enc-panel&quot; style=&quot;--enc-panel-height: 400px&quot;&gt;&lt;p class=&quot;enc-caption&quot;&gt;Turn with keyboard or next()&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></details>
+        <h3 id="sass-map">Sass responsibility map</h3>
+        <div class="anatomy-table-wrap" tabindex="0" role="region" aria-label="Sass responsibility map, horizontally scrollable on small screens">
+          <table class="anatomy-table">
+            <thead><tr><th scope="col">Responsibility</th><th scope="col">Current module</th><th scope="col">Names and ownership</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Book defaults</th><td><code>_tokens.scss</code><br><code>themes/_ink.scss</code><br><code>themes/_noir.scss</code></td><td><code>.enc-book</code>, <code>.enc-theme-ink</code>, <code>.enc-theme-noir</code>. Sass defaults and inherited authored color/type roles; the book declares <code>--enc-design-width</code>.</td></tr>
+              <tr><th scope="row">Surface</th><td><code>_surfaces.scss</code></td><td><code>.enc-surface-night</code>, <code>.enc-surface-paper</code>, <code>.enc-surface-parchment</code>. Color roles, independent of format and reader chrome.</td></tr>
+              <tr><th scope="row">Composition</th><td><code>_composition.scss</code></td><td>Pages, spreads, bands, panels and art. Stage sizing, local bounds, art modes (<code>--flow</code>/<code>--fill</code>/<code>--layer</code>), <code>.enc-fit-*</code>, <code>.enc-sr-only</code> and <code>--enc-art-position</code>. Layered art owns the composed <code>transform</code>.</td></tr>
+              <tr><th scope="row">Geometry &amp; frames</th><td><code>_geometry.scss</code></td><td><code>.enc-panel--absolute</code>, <code>.enc-panel--inset</code>, <code>.enc-panel--shaped</code>, <code>.enc-panel--shape-circle/ellipse/rounded</code>, <code>.enc-zoom-callout</code> (<code>data-enc-callout</code>), <code>.enc-anchor</code> (<code>data-enc-ref</code>), <code>.enc-art-frame</code> and additive breakout placement. Panel <code>rotate</code> stays separate from artwork and reader transforms.</td></tr>
+              <tr><th scope="row">Layout preset</th><td><code>layouts/_presets.scss</code></td><td><code>.enc-layout--grid</code>, <code>--freeform</code>, <code>--cuts</code>/<code>--cuts-row</code>/<code>--cuts-column</code>, row/column fractions, plus classic grid-2x2/hero-top/split-vertical.</td></tr>
+              <tr><th scope="row">Lettering</th><td><code>_lettering.scss</code></td><td><code>.enc-balloon</code>, <code>.enc-caption</code>, <code>.enc-sfx</code>, shapes, tails, compound bridges and voice modifiers.</td></tr>
+              <tr><th scope="row">Prose &amp; correspondence</th><td><code>_prose.scss</code>, <code>documents/</code></td><td><code>.enc-prose</code>, novel/editorial conventions, <code>.enc-prose--columns</code>, figures, <code>.enc-document</code>, <code>.enc-transmission</code>/<code>.enc-timestamp</code>, <code>.enc-messages</code>, <code>.enc-note</code>, <code>.enc-email</code> and <code>.enc-post</code>. Standalone prose reflows; prose inside a stage scales with it.</td></tr>
+              <tr><th scope="row">Effects &amp; parallax</th><td><code>_effects.scss</code></td><td><code>.enc-effect--*</code> panel-clipped overlays, <code>data-enc-effect</code> reveals/impacts and <code>data-enc-parallax</code> depth.</td></tr>
+              <tr><th scope="row">Reader</th><td><code>_reader.scss</code></td><td><code>.enc-reader</code>, <code>.enc-reader--endless</code>, <code>--enc-page-gap</code>, <code>--enc-spread-gap</code>, <code>.enc-spread-row</code>. Runtime owns stage scaling; <code>.enc-stage-slot</code> is generated, never authored.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="inspector">
+        <h2>Page inspector</h2>
+        <p>Experimental · Cyan dashes mark the panels. Gold dashes trace the balloon’s SVG contour, its tail and the rectangular caption. The report gives the balloon body’s width and height in design pixels, excluding the tail.</p>
+        <p>Pretext helps balance the lines. The browser wraps the original words and the reader draws the outline. The fit check flags text beyond the balloon’s box. It cannot certify that every glyph clears the curve. Compare the <a href="../lettering/#fitting">constrained text region</a> in Lettering Lab.</p>
+        <form id="inspector-controls">
+          <fieldset class="lab-controls" disabled>
+            <legend>Inspect the page</legend>
+            <label>Sample state
+              <select name="scenario">
+                <option value="clean">Clean composition</option>
+                <option value="overflow">Overflowing dialogue</option>
+                <option value="bad-tail">Missing tail target</option>
+              </select>
+            </label>
+            <label>Show panel bounds<input name="bounds" type="checkbox"></label>
+            <label>Show lettering bounds<input name="lettering" type="checkbox"></label>
+          </fieldset>
+        </form>
+        <div id="inspector-preview">
+          <div class="enc-reader">
+            <article class="enc-book" style="--enc-gutter: 16px">
+              <section class="enc-page" aria-label="Sunrise" style="--enc-page-height: 600px">
+                <div class="enc-panel" style="--enc-panel-height: 440px; background: radial-gradient(circle at 72% 65%, #fff0bf 0 12%, transparent 12.2%), linear-gradient(#283754, #ed8657)">
+                  <div class="enc-balloon enc-balloon--shape-oval inspector-balloon" data-enc-tail="72,68">We made it. Just in time to see the sun rise.</div>
+                </div>
+                <div class="enc-panel" style="--enc-panel-gap-before: var(--enc-gutter); --enc-panel-height: calc(160px - var(--enc-gutter)); background: #283754">
+                  <p class="enc-caption">First light.</p>
+                </div>
+              </section>
+            </article>
+          </div>
+        </div>
+        <p><output id="inspector-report" aria-live="polite"></output></p>
+        <details><summary>View balloon and inspection rules</summary><pre><code>&lt;div class="enc-balloon enc-balloon--shape-oval inspector-balloon" data-enc-tail="72,68"&gt;We made it. Just in time to see the sun rise.&lt;/div&gt;</code></pre>
+          <pre><code>.enc-balloon.inspector-balloon {
+  --enc-balloon-x: 8%;
+  --enc-balloon-y: 12%;
+  --enc-balloon-aspect: 2;
+  --enc-balloon-max-width: 320px;
+  --enc-lettering-size: 28px;
+}
+
+.inspector-lettering .enc-balloon {
+  --enc-balloon-outline: #ffb454;
+  --enc-balloon-dash: 10 5;
+}</code></pre>
+          <p>The checkbox toggles <code>inspector-lettering</code> on the preview. The two paint tokens follow the existing path without changing the text or dimensions.</p>
+        </details>
+      </section>
+
+      <p><a href="../../">Return to the specimen book</a> · <a href="../layout/">Explore composition in Layout Lab</a></p>
+    </main>
+    <footer>Enceinte 0.1.0 · Living specimens · Licensed MITNC-1.0</footer>
+    <script type="module" src="/scripts/main.ts"></script>
+    <script type="module" src="/scripts/inspector.ts"></script>
+  </body>
+</html>

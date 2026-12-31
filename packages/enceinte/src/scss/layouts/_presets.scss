@@ -1,0 +1,109 @@
+// Freeform is a layout capability, not band-specific: a local positioning
+// context for absolute children. Overlap and overflow are allowed on bands;
+// stages still clip digital painting at their trim box. DOM order stays the
+// reading order. Authors must give the container a definite height or aspect
+// ratio when every child is absolutely positioned. No JS required.
+.enc-layout--freeform {
+  position: relative;
+}
+
+// Planar cut containers slice their content box into gutter-separated polygons via enhanceCuts().
+.enc-layout--cuts,
+.enc-layout--cuts-row,
+.enc-layout--cuts-column {
+  --enc-cuts: none;
+  --enc-cut-tilt: 8%;
+
+  position: relative;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--enc-gutter-block, var(--enc-gutter)) var(--enc-gutter-inline, var(--enc-gutter));
+  min-width: 0;
+  min-height: 0;
+}
+
+.enc-layout--cuts-row {
+  --enc-cuts: 0% calc(50% - var(--enc-cut-tilt)), 100% calc(50% + var(--enc-cut-tilt));
+
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.enc-layout--cuts-column {
+  --enc-cuts: calc(50% + var(--enc-cut-tilt)) 0%, calc(50% - var(--enc-cut-tilt)) 100%;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.enc-layout--grid-2x2,
+.enc-layout--hero-top,
+.enc-layout--split-vertical {
+  --enc-grid-columns: minmax(0, 1fr);
+  --enc-grid-rows: none;
+  --enc-grid-areas: none;
+
+  display: grid;
+  gap: var(--enc-gutter-block, var(--enc-gutter)) var(--enc-gutter-inline, var(--enc-gutter));
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.enc-layout--grid-2x2 {
+  grid-template-areas: 'a b' 'c d';
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.enc-layout--hero-top {
+  grid-template-areas: 'a a' 'b c';
+  grid-template-rows: 2fr 1fr;
+}
+
+.enc-layout--split-vertical {
+  grid-template-areas: 'a b';
+}
+
+// Each layout container resets its own track inputs. Nested column bands
+// must not inherit a parent's row tracks or named-area topology.
+.enc-layout--grid,
+.enc-layout--columns-full,
+.enc-layout--columns-50-50,
+.enc-layout--columns-25-75,
+.enc-layout--columns-75-25,
+.enc-layout--rows-25-75,
+.enc-layout--rows-50-50,
+.enc-layout--rows-75-25 {
+  --enc-grid-columns: minmax(0, 1fr);
+  --enc-grid-rows: none;
+  --enc-grid-areas: none;
+
+  display: grid;
+  gap: var(--enc-gutter-block, var(--enc-gutter)) var(--enc-gutter-inline, var(--enc-gutter));
+  min-width: 0;
+  min-height: 0;
+  grid-template: var(--enc-grid-rows) / var(--enc-grid-columns);
+  grid-template-areas: var(--enc-grid-areas);
+}
+
+$column-tracks: (
+  'full': minmax(0, 1fr),
+  '50-50': (minmax(0, 1fr) minmax(0, 1fr)),
+  '25-75': (minmax(0, 1fr) minmax(0, 3fr)),
+  '75-25': (minmax(0, 3fr) minmax(0, 1fr))
+);
+$row-tracks: (
+  '25-75': (minmax(0, 1fr) minmax(0, 3fr)),
+  '50-50': (minmax(0, 1fr) minmax(0, 1fr)),
+  '75-25': (minmax(0, 3fr) minmax(0, 1fr))
+);
+
+@each $name, $tracks in $column-tracks {
+  .enc-layout--columns-#{$name} {
+    --enc-grid-columns: #{$tracks};
+  }
+}
+
+@each $name, $tracks in $row-tracks {
+  .enc-layout--rows-#{$name} {
+    --enc-grid-rows: #{$tracks};
+  }
+}

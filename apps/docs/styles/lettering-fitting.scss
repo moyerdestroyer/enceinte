@@ -1,0 +1,151 @@
+.fitting-preview {
+  min-width: 0;
+  margin: 0;
+}
+
+.fitting-book {
+  --enc-design-width: 1000px;
+  --enc-dialogue-size: var(--fitting-size, 40px);
+  --enc-whisper-size: var(--fitting-size, 40px);
+  --enc-shout-size: var(--fitting-size, 40px);
+  --enc-dialogue-leading: var(--fitting-leading, 1.15);
+  --enc-whisper-leading: var(--fitting-leading, 1.15);
+  --enc-shout-leading: var(--fitting-leading, 1.15);
+  --enc-lettering-font: var(--fitting-font, 'DeevadHand');
+}
+
+.fitting-page {
+  --enc-page-height: 640px;
+}
+
+.fitting-balloon {
+  --enc-balloon-width: var(--fitting-width, 600px);
+  --enc-balloon-x: calc((1000px - var(--fitting-width, 600px)) / 2);
+  --enc-balloon-y: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--fitting-height, 360px);
+  padding: 0;
+}
+
+.fitting-balloon > .fitting-copy {
+  --enc-balloon-text-width: 56%;
+
+  white-space: pre-line;
+  letter-spacing: var(--fitting-spacing, 0);
+  scrollbar-color: var(--enc-stone) var(--enc-paper);
+}
+
+.fitting-guide {
+  position: absolute;
+  pointer-events: none;
+  border: 2px dashed #896d42;
+}
+
+.fitting-preview figcaption {
+  margin-block: 14px 20px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.fitting-result {
+  min-height: 3.4em;
+  margin-block: 20px 16px;
+}
+
+.fitting-suggestion,
+.fitting-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.fitting-suggestion button {
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: #243345;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #899bb3;
+  border-radius: 6px;
+}
+
+.fitting-suggestion button:hover {
+  background: #e7eefb;
+}
+
+.fitting-suggestion button:disabled {
+  color: #59687b;
+  cursor: default;
+  background: #edf0f5;
+}
+
+.fitting-controls .lab-controls {
+  margin-block-start: 0;
+}
+
+.fitting-check {
+  display: flex;
+  align-items: center;
+}
+
+.fitting-evidence {
+  margin-block: 40px;
+}
+
+.fitting-evidence dl > div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid #ccd6e4;
+}
+
+.fitting-evidence dt {
+  font-weight: 650;
+}
+
+.fitting-evidence dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width >= 1100px) {
+  .fitting-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(350px, 1fr);
+    align-items: start;
+    gap: 32px;
+  }
+
+  .fitting-preview {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+@media (width <= 600px) {
+  // Keep preview, result and the author action in the first viewport without
+  // reordering them; the wide-screen rhythm resumes below the fold.
+  .fitting-preview figcaption {
+    margin-block: 8px 10px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .fitting-result {
+    min-height: 0;
+    margin-block: 10px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .fitting-evidence dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}

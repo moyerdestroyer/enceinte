@@ -1,0 +1,171 @@
+.anatomy-study {
+  --anatomy-line: #899bb3;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 28px;
+  margin-block: 24px 40px;
+}
+
+.anatomy-canvas {
+  min-width: 0;
+}
+
+.anatomy-reader {
+  --enc-reader-bg: #e7eefb;
+
+  max-width: var(--lab-reader-width, 1000px);
+  border: 2px solid var(--anatomy-line);
+  scrollbar-color: #59687b #e7eefb;
+}
+
+.anatomy-book {
+  --enc-design-width: 1000px;
+  --enc-gutter: 20px;
+
+  outline: 2px solid var(--anatomy-line);
+  outline-offset: -2px;
+}
+
+.anatomy-region-label {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  color: #243345;
+  background: #e7eefb;
+  font: 600 14px / 1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.anatomy-prose {
+  margin-block: 0;
+}
+
+.anatomy-prose > h2 {
+  margin-block: 0 8px;
+  font-size: 28px;
+}
+
+.anatomy-page {
+  --enc-page-height: 460px;
+
+  padding: 56px 20px 20px;
+}
+
+.anatomy-page > .anatomy-region-label {
+  position: absolute;
+  inset: 8px auto auto 20px;
+  font-size: 24px;
+}
+
+.anatomy-panel > .anatomy-region-label {
+  position: relative;
+  z-index: 3;
+  font-size: 24px;
+}
+
+.anatomy-balloon {
+  --enc-balloon-x: 34px;
+  --enc-balloon-y: 100px;
+  --enc-balloon-width: 370px;
+}
+
+.anatomy-caption {
+  --enc-caption-x: 32px;
+  --enc-caption-y: 112px;
+  --enc-caption-width: 376px;
+}
+
+.anatomy-panel > .anatomy-caption-label {
+  position: absolute;
+  inset: 284px auto auto 32px;
+  font-size: 24px;
+}
+
+.anatomy-document {
+  margin: 0;
+}
+
+.anatomy-key {
+  margin: 0;
+}
+
+.anatomy-key > div {
+  padding: 12px 0;
+  border-bottom: 1px solid #ccd6e4;
+}
+
+.anatomy-key dt {
+  margin-block-end: 6px;
+  font-weight: 700;
+}
+
+.anatomy-key dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.anatomy-key code,
+.anatomy-table code {
+  overflow-wrap: anywhere;
+}
+
+.anatomy-study[data-anatomy-focus='document'] .anatomy-book,
+.anatomy-study[data-anatomy-focus='comic'] .anatomy-page,
+.anatomy-study[data-anatomy-focus='reader'] .anatomy-reader {
+  outline: 3px solid #235cc3;
+  outline-offset: -3px;
+}
+
+.anatomy-study[data-anatomy-focus='document'] [data-anatomy-owner='document'],
+.anatomy-study[data-anatomy-focus='comic'] [data-anatomy-owner='comic'],
+.anatomy-study[data-anatomy-focus='reader'] [data-anatomy-owner='reader'] {
+  color: #fff;
+  background: #235cc3;
+}
+
+.anatomy-study[data-anatomy-focus='document'] .anatomy-key-document,
+.anatomy-study[data-anatomy-focus='comic'] .anatomy-key-comic,
+.anatomy-study[data-anatomy-focus='reader'] .anatomy-key-reader {
+  padding-inline: 12px;
+  background: #e7eefb;
+}
+
+.anatomy-table-wrap {
+  overflow-x: auto;
+  scrollbar-color: #59687b #e7eefb;
+}
+
+.anatomy-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.anatomy-table :where(th, td) {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid #ccd6e4;
+  vertical-align: top;
+}
+
+.anatomy-table th {
+  font-weight: 650;
+}
+
+.anatomy-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+@media (width <= 800px) {
+  .anatomy-study {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

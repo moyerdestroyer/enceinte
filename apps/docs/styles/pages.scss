@@ -1,0 +1,66 @@
+.pages-study-reader {
+  margin-block: 24px 32px;
+  scrollbar-color: #59687b #e7eefb;
+}
+
+.pages-study-book {
+  --enc-page-margin: 48px;
+  --enc-gutter: 24px;
+}
+
+.pages-cover-plate {
+  margin-block-start: 160px;
+  background: rgb(29 28 26 / 88%);
+  border: 3px solid var(--enc-paper);
+}
+
+.pages-eyebrow {
+  font-family: var(--enc-font-mono);
+  font-size: 24px;
+  color: var(--enc-muted);
+}
+
+.pages-divider {
+  display: flex;
+  align-items: center;
+}
+
+.pages-caption {
+  --enc-caption-x: 24px;
+  --enc-caption-y: 24px;
+  --enc-caption-width: calc(100% - 48px);
+}
+
+.pages-spread {
+  --enc-page-ratio: 3 / 2;
+}
+
+.pages-spread-panel {
+  --enc-panel-background: rgb(29 28 26 / 84%);
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.pages-table-wrap {
+  margin-block: 20px 32px;
+  overflow-x: auto;
+}
+
+.pages-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.pages-table :where(th, td) {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid #ccd6e4;
+  vertical-align: top;
+}
+
+.pages-table th {
+  font-weight: 650;
+  white-space: nowrap;
+}

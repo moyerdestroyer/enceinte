@@ -1,0 +1,108 @@
+@use 'sass:math';
+
+// Band-relative freeform: panel boxes use % / calc; Sass keeps the parallel
+// diagonal in local panel % so a wider design width redistributes the stage.
+$design-width: 1000px;
+$stage-padding: 32px;
+$content-width: $design-width - 2 * $stage-padding;
+$gutter: 24px;
+$run: 468px;
+$rise: 200px;
+$slope: math.div($rise, $run);
+$start: 180px;
+$offset: $gutter * math.sqrt(1 + $slope * $slope);
+$left-width: math.div($content-width - $gutter, 2);
+$band-height: 760px;
+$upper-height: 380px;
+
+.proof-book {
+  --enc-design-width: #{$design-width};
+  --enc-gutter: #{$gutter};
+}
+
+.proof-page {
+  --enc-page-height: 1200px;
+
+  padding: $stage-padding;
+}
+
+.proof-page .enc-caption {
+  --enc-caption-x: 24px;
+  --enc-caption-y: 24px;
+  --enc-caption-width: calc(100% - 48px);
+  --enc-caption-size: 28px;
+
+  padding: 10px 12px;
+}
+
+.proof-grid {
+  --enc-grid-columns: repeat(3, minmax(0, 1fr));
+  --enc-grid-rows: repeat(3, minmax(0, 1fr));
+  --enc-grid-areas: 'a a b' 'c d b' 'c e e';
+}
+
+.proof-diagonal-band {
+  --enc-band-height: #{$band-height};
+}
+
+.proof-upper {
+  --enc-panel-x: 0;
+  --enc-panel-y: 0;
+  --enc-panel-width: 100%;
+  --enc-panel-height: #{$upper-height};
+  --enc-panel-shape: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    #{math.div($run, $content-width) * 100%} 100%,
+    0% #{math.div($start, $upper-height) * 100%}
+  );
+}
+
+.proof-left {
+  --enc-panel-x: 0;
+  --enc-panel-y: 0;
+  --enc-panel-width: calc((100% - #{$gutter}) / 2);
+  --enc-panel-height: 100%;
+  --enc-panel-shape: polygon(
+    0% #{math.div($start + $offset, $band-height) * 100%},
+    100% #{math.div($start + $offset + $left-width * $slope, $band-height) * 100%},
+    100% 100%,
+    0% 100%
+  );
+}
+
+.proof-page .proof-left > .enc-caption {
+  --enc-caption-y: #{math.div(460px, $band-height) * 100%};
+}
+
+.proof-right {
+  --enc-panel-x: calc((100% - #{$gutter}) / 2 + #{$gutter});
+  --enc-panel-y: #{math.div(404px, $band-height) * 100%};
+  --enc-panel-width: calc((100% - #{$gutter}) / 2);
+  --enc-panel-height: #{math.div(356px, $band-height) * 100%};
+}
+
+.proof-diagonal-band > .enc-panel {
+  --enc-panel-border-color: var(--enc-paper);
+}
+
+.proof-bottom {
+  --enc-band-height: 352px;
+  --enc-band-gap-before: 24px;
+  --enc-grid-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.proof-nested {
+  --enc-grid-columns: 1fr 1fr;
+  --enc-grid-rows: 1fr 1fr;
+  --enc-grid-areas: 'a a' 'b c';
+  --enc-gutter: 20px;
+
+  width: 400px;
+  height: 300px;
+}
+
+.proof-nested-band {
+  --enc-band-area: a;
+}

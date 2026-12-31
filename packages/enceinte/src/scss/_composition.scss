@@ -1,0 +1,268 @@
+.enc-book {
+  --enc-page-margin: 0px;
+  --enc-page-margin-inner: initial;
+  --enc-page-margin-outer: initial;
+  --enc-page-bleed: 0px;
+  --enc-balloon-shadow: none;
+  --enc-balloon-fill-opacity: 1;
+  --enc-balloon-align: center;
+  --enc-balloon-radius: 24px;
+  --enc-balloon-padding: initial;
+  --enc-balloon-padding-block: 15px;
+  --enc-balloon-padding-inline: 20px;
+  --enc-balloon-tail-style: auto;
+  --enc-balloon-tail-width: 15px;
+  --enc-balloon-tail-curve: 0.22;
+  --enc-balloon-tail-length: auto;
+  --enc-balloon-bridge-width: 24px;
+  --enc-balloon-hover-scale: 1.05;
+  --enc-balloon-hover-shadow: drop-shadow(0 8px 16px rgb(0 0 0 / 38%));
+  --enc-balloon-hover-duration: 280ms;
+  --enc-balloon-hover-origin: initial;
+
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+}
+
+.enc-book *,
+.enc-book *::before,
+.enc-book *::after {
+  box-sizing: border-box;
+}
+
+.enc-page,
+.enc-spread {
+  position: relative;
+  display: flow-root;
+  width: var(--enc-design-width);
+  max-width: none;
+  height: var(--enc-page-height, auto);
+  margin: 0;
+  padding: var(--enc-page-margin, 0);
+  overflow: clip;
+  aspect-ratio: var(--enc-page-ratio, auto);
+  background: var(--enc-stage-bg, var(--enc-canvas-bg));
+}
+
+.enc-spread {
+  width: calc(var(--enc-design-width) * 2);
+}
+
+.enc-band {
+  --enc-band-x: 0px;
+  --enc-band-y: 0px;
+  --enc-band-width: auto;
+  --enc-band-height: auto;
+  --enc-band-ratio: auto;
+  --enc-band-gap-before: 0px;
+  --enc-band-area: auto;
+
+  position: relative;
+  display: flow-root;
+  grid-area: var(--enc-band-area);
+  width: var(--enc-band-width);
+  height: var(--enc-band-height);
+  margin-block-start: var(--enc-band-gap-before);
+  aspect-ratio: var(--enc-band-ratio);
+}
+
+.enc-panel {
+  --enc-panel-width: auto;
+  --enc-panel-height: auto;
+  --enc-panel-gap-before: 0px;
+  --enc-panel-area: auto;
+  --enc-panel-region: auto;
+  --enc-panel-x: 0px;
+  --enc-panel-y: 0px;
+  --enc-panel-ratio: auto;
+  --enc-panel-rotation: none;
+  --enc-panel-shape: none;
+
+  position: relative;
+  grid-area: var(--enc-panel-area);
+  width: var(--enc-panel-width);
+  height: var(--enc-panel-height);
+  margin-block-start: var(--enc-panel-gap-before);
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: var(--enc-panel-ratio);
+  background: var(--enc-panel-background, var(--enc-graphite));
+  border: var(--enc-panel-border) solid var(--enc-panel-border-color, var(--enc-ink));
+  border-radius: var(--enc-panel-radius);
+  rotate: var(--enc-panel-rotation);
+}
+
+// A lone panel fills a definite band. A percentage against auto height
+// still lets normal-flow artwork supply its intrinsic height.
+// Sibling decoration and hoisted breakouts must not change that height.
+:where(.enc-band) > .enc-panel:where(:first-child:not(:has(~ :not(
+  [data-enc-generated], .enc-balloon--breakout, .enc-art--breakout
+)))) {
+  --enc-panel-height: 100%;
+}
+
+.enc-panel--align-left {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.enc-panel--align-center {
+  margin-inline: auto;
+}
+
+.enc-panel--align-right {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.enc-panel--bleed {
+  margin:
+    calc(-1 * (var(--_enc-stage-pad-top, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)))
+    calc(-1 * (var(--_enc-stage-pad-right, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)))
+    calc(-1 * (var(--_enc-stage-pad-bottom, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)))
+    calc(-1 * (var(--_enc-stage-pad-left, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+.enc-panel--bleed-inline {
+  margin-right: calc(-1 * (var(--_enc-stage-pad-right, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+  margin-left: calc(-1 * (var(--_enc-stage-pad-left, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+.enc-panel--bleed-block {
+  margin-top: calc(-1 * (var(--_enc-stage-pad-top, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+  margin-bottom: calc(-1 * (var(--_enc-stage-pad-bottom, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+.enc-panel--bleed-top {
+  margin-top: calc(-1 * (var(--_enc-stage-pad-top, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+.enc-panel--bleed-right {
+  margin-right: calc(-1 * (var(--_enc-stage-pad-right, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+.enc-panel--bleed-bottom {
+  margin-bottom: calc(-1 * (var(--_enc-stage-pad-bottom, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+.enc-panel--bleed-left {
+  margin-left: calc(-1 * (var(--_enc-stage-pad-left, var(--enc-page-margin, 0px)) + var(--enc-page-bleed, 0px)));
+}
+
+// Default art fills a definite panel; on an auto-height panel, percentage
+// height resolves to auto so the image contributes its intrinsic size.
+.enc-art {
+  --enc-art-position: center;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--enc-art-position);
+}
+
+.enc-art--fill {
+  width: 100%;
+  height: 100%;
+}
+
+.enc-art--flow {
+  height: auto;
+}
+
+.enc-art--layer {
+  --enc-art-crop: none;
+  --enc-art-x: 0%;
+  --enc-art-y: 0%;
+  --enc-art-width: 100%;
+  --enc-art-height: 100%;
+  --enc-art-scale: 1;
+  --enc-art-scale-x: 1;
+  --enc-art-scale-y: 1;
+  --enc-art-skew-x: 0deg;
+  --enc-art-skew-y: 0deg;
+  --enc-art-rotation: 0deg;
+  --enc-art-origin: 50% 50%;
+
+  position: absolute;
+  inset-inline-start: var(--_enc-art-crop-x, var(--enc-art-x));
+  inset-block-start: var(--_enc-art-crop-y, var(--enc-art-y));
+  width: var(--_enc-art-crop-w, var(--enc-art-width));
+  height: var(--_enc-art-crop-h, var(--enc-art-height));
+  transform-origin: var(--enc-art-origin);
+  transform:
+    rotate(var(--enc-art-rotation))
+    skew(var(--enc-art-skew-x), var(--enc-art-skew-y))
+    scale(
+      calc(var(--enc-art-scale) * var(--enc-art-scale-x)),
+      calc(var(--enc-art-scale) * var(--enc-art-scale-y))
+    );
+}
+
+.enc-fit-cover {
+  object-fit: cover;
+}
+
+.enc-fit-contain {
+  object-fit: contain;
+}
+
+.enc-fit-stretch {
+  object-fit: fill;
+}
+
+.enc-fit-none {
+  object-fit: none;
+}
+
+.enc-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: inherit;
+  object-position: inherit;
+}
+
+// Optional preferred ratios. They can inherit from the book; explicit
+// stage height still wins, and unformatted stages retain natural flow.
+$page-formats: (
+  'comic': '2 / 3',
+  'graphic-novel': '3 / 4',
+  'manga': '5 / 8',
+  'a4': '210 / 297',
+  'square': 1,
+  'landscape': '3 / 2',
+  'webtoon': '1 / 3'
+);
+
+@each $name, $ratio in $page-formats {
+  .enc-format--#{$name} {
+    --enc-page-ratio: #{$ratio};
+  }
+}
+
+.enc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.enc-book :where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--enc-accent);
+  outline-offset: 3px;
+}
+
+.enc-book ::selection {
+  color: var(--enc-ink);
+  background: var(--enc-accent);
+}

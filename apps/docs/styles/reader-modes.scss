@@ -1,0 +1,48 @@
+.reader-modes-figure {
+  margin: 20px 0 40px;
+}
+
+.reader-modes-figure figcaption {
+  margin-block-start: 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.reader-modes-viewport {
+  --enc-spread-gap: 16px;
+
+  height: 580px;
+  padding: 20px;
+  border: 1px solid #d5deea;
+  border-radius: 6px;
+  scrollbar-color: #a8a49c #1d1c1a;
+}
+
+.reader-modes-book {
+  --enc-design-width: 1000px;
+  --enc-page-margin: 32px;
+  --enc-gutter: 20px;
+}
+
+.reader-modes-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reader-modes-tall {
+  --enc-panel-height: 2800px;
+}
+
+.reader-modes-true-spread {
+  --enc-page-height: 1000px;
+}
+
+.reader-modes-status {
+  min-height: 1.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-modes-source {
+  margin-block: 0 40px;
+}
